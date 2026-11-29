@@ -1,0 +1,1435 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="author" content="Ing. Josué Guillermo Zúñiga Hernández" />
+  <title>EXECUTIVE SURVIVAL: Misión 60 Segundos en el Dashboard</title>
+
+  <!-- Tailwind CSS vía CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Press Start 2P (Nintendo HUD) + Chakra Petch (Lectura técnica clara) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=Press+Start+2P&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            pixel: ['"Press Start 2P"', 'monospace'],
+            sans: ['"Chakra Petch"', 'system-ui', 'sans-serif']
+          },
+          colors: {
+            hyruleDeep: '#0B3D2E',
+            hyruleForest: '#14532D',
+            royalNight: '#0F172A',
+            triforceGold: '#FACC15',
+            triforceAmber: '#D97706',
+            parchment: '#FEFCE8',
+            heartRed: '#EF4444',
+            rupeeGreen: '#10B981'
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* ==================== ESTÉTICA NINTENDO / THE LEGEND OF ZELDA ==================== */
+    body {
+      font-family: 'Chakra Petch', system-ui, sans-serif;
+      background-color: #091E1A;
+      background-image:
+        radial-gradient(circle at 20% 15%, rgba(250, 204, 21, 0.14) 0%, transparent 45%),
+        radial-gradient(circle at 80% 85%, rgba(16, 185, 129, 0.16) 0%, transparent 50%),
+        linear-gradient(rgba(250, 204, 21, 0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(250, 204, 21, 0.035) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 28px 28px, 28px 28px;
+      color: #FEFCE8;
+      overflow-x: hidden;
+    }
+
+    /* Caja estilo pergamino / diálogo de castillo Zelda */
+    .zelda-parchment {
+      background: #FEFCE8;
+      color: #1E293B;
+      border: 4px solid #78350F;
+      box-shadow:
+        inset 0 0 0 3px #FACC15,
+        inset 0 0 0 6px #92400E,
+        0 8px 0 #051310;
+      border-radius: 12px;
+    }
+
+    /* Caja oscura estilo HUD / Menú de Mazmorra */
+    .zelda-panel-dark {
+      background: linear-gradient(180deg, #0F172A 0%, #0B2A22 100%);
+      border: 3px solid #D97706;
+      box-shadow:
+        inset 0 0 0 2px #091E1A,
+        0 5px 0 #040D0B;
+      border-radius: 10px;
+    }
+
+    /* Botones táctiles dorados/esmeralda */
+    .zelda-btn {
+      position: relative;
+      border: 3px solid #78350F;
+      box-shadow: 0 5px 0 #451A03, inset 0 2px 0 rgba(255, 255, 255, 0.4);
+      transition: transform 0.08s ease, box-shadow 0.08s ease, filter 0.15s ease;
+    }
+    .zelda-btn:hover:not(:disabled) {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 0 #451A03, inset 0 2px 0 rgba(255, 255, 255, 0.5);
+    }
+    .zelda-btn:active:not(:disabled) {
+      transform: translateY(4px);
+      box-shadow: 0 1px 0 #451A03;
+    }
+    .zelda-btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    /* Botón de opción de decisión */
+    .choice-btn {
+      background: #FFFBEB;
+      border: 3px solid #92400E;
+      box-shadow: 0 4px 0 #451A03;
+      transition: all 0.12s ease;
+    }
+    .choice-btn:hover:not(:disabled) {
+      background: #FEF3C7;
+      border-color: #D97706;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 0 #451A03;
+    }
+    .choice-btn:active:not(:disabled) {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 #451A03;
+    }
+    .choice-btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    /* Animaciones */
+    @keyframes triforceGlow {
+      0%, 100% { filter: drop-shadow(0 0 8px rgba(250, 204, 21, 0.65)); transform: translateY(0); }
+      50% { filter: drop-shadow(0 0 18px rgba(250, 204, 21, 1)); transform: translateY(-3px); }
+    }
+    .triforce-glow {
+      animation: triforceGlow 2.4s ease-in-out infinite;
+    }
+
+    @keyframes screenShake {
+      0%, 100% { transform: translateX(0); }
+      15% { transform: translateX(-8px) rotate(-0.5deg); }
+      30% { transform: translateX(8px) rotate(0.5deg); }
+      45% { transform: translateX(-6px); }
+      60% { transform: translateX(6px); }
+      75% { transform: translateX(-3px); }
+    }
+    .shake-hit {
+      animation: screenShake 0.42s ease-in-out;
+    }
+
+    @keyframes heartLowPulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.16); opacity: 0.7; }
+    }
+    .heart-danger {
+      animation: heartLowPulse 0.55s ease-in-out infinite;
+    }
+
+    @keyframes cursorBlink {
+      0%, 49% { opacity: 1; transform: translateX(0); }
+      50%, 100% { opacity: 0.25; transform: translateX(3px); }
+    }
+    .zelda-cursor {
+      display: inline-block;
+      animation: cursorBlink 0.75s steps(2, start) infinite;
+    }
+
+    /* Ecualizador pixelado */
+    @keyframes eqStep {
+      0%, 100% { transform: scaleY(0.25); }
+      50% { transform: scaleY(1); }
+    }
+    .eq-bar { transform-origin: bottom; transform: scaleY(0.25); }
+    .eq-playing .eq-1 { animation: eqStep 0.5s steps(4) infinite; }
+    .eq-playing .eq-2 { animation: eqStep 0.38s steps(4) 0.12s infinite; }
+    .eq-playing .eq-3 { animation: eqStep 0.58s steps(4) 0.24s infinite; }
+
+    /* Slider de volumen estilo Hyrule */
+    input[type="range"].hyrule-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 6px;
+      background: #1E293B;
+      border: 1px solid #D97706;
+      border-radius: 3px;
+      outline: none;
+    }
+    input[type="range"].hyrule-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 12px;
+      height: 14px;
+      background: #FACC15;
+      border: 2px solid #78350F;
+      border-radius: 2px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between select-none">
+
+  <!-- ==================== HUD SUPERIOR ESTILO ZELDA (SNES / GBA) ==================== -->
+  <header class="sticky top-0 z-30 bg-[#071A15]/95 backdrop-blur border-b-4 border-triforceAmber px-3 py-2 shadow-xl">
+    <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2.5">
+
+      <!-- Izquierda: Contenedores de Corazón (Paciencia de la CEO) -->
+      <div class="flex items-center gap-3">
+        <div class="flex flex-col">
+          <div class="flex items-center gap-1.5 mb-1">
+            <span class="font-pixel text-[8px] sm:text-[9px] text-triforceGold tracking-wide">PACIENCIA CEO</span>
+            <span id="hud-patience-pct" class="font-pixel text-[8px] sm:text-[9px] text-emerald-400">100%</span>
+          </div>
+          <div id="hearts-container" class="flex items-center gap-1" aria-label="Corazones de paciencia">
+            <!-- 5 Corazones SVG renderizados dinámicamente -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Centro: Mini Trifuerza + Rupias (Puntos) + Récord -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <!-- Mini Trifuerza -->
+        <div class="zelda-panel-dark px-2.5 py-1 flex items-center gap-2" title="Trifuerza Ejecutiva (3 Retos)">
+          <svg viewBox="0 0 44 38" class="w-7 h-6">
+            <!-- Triángulo Superior: Poder (Reto 1) -->
+            <polygon id="mini-tri-0" points="22,2 32,19 12,19" fill="#334155" stroke="#D97706" stroke-width="1.5"/>
+            <!-- Triángulo Izquierdo: Sabiduría (Reto 2) -->
+            <polygon id="mini-tri-1" points="12,19 22,36 2,36" fill="#334155" stroke="#D97706" stroke-width="1.5"/>
+            <!-- Triángulo Derecho: Valor (Reto 3) -->
+            <polygon id="mini-tri-2" points="32,19 42,36 22,36" fill="#334155" stroke="#D97706" stroke-width="1.5"/>
+          </svg>
+          <span id="hud-quest-num" class="font-pixel text-[8px] sm:text-[9px] text-triforceGold">RETO 0/3</span>
+        </div>
+
+        <!-- Contador de Rupias -->
+        <div class="zelda-panel-dark px-2.5 py-1 flex items-center gap-1.5" title="Coeficiente de Agudeza Ejecutiva (Rupias)">
+          <svg viewBox="0 0 16 22" class="w-3.5 h-5 shrink-0">
+            <polygon points="8,1 15,6 15,16 8,21 1,16 1,6" fill="#10B981" stroke="#A7F3D0" stroke-width="1.4"/>
+            <polygon points="8,4 12,7 12,15 8,18 4,15 4,7" fill="#34D399" opacity="0.7"/>
+          </svg>
+          <span id="hud-rupees" class="font-pixel text-[10px] sm:text-xs text-emerald-300 tabular-nums">000</span>
+        </div>
+
+        <!-- Récord Local -->
+        <div class="hidden md:flex zelda-panel-dark px-2.5 py-1 items-center gap-1.5">
+          <span class="font-pixel text-[8px] text-amber-300">HI</span>
+          <span id="hud-hi" class="font-pixel text-[10px] text-triforceGold tabular-nums">000</span>
+        </div>
+      </div>
+
+      <!-- Derecha: Controles de Audio y Reinicio -->
+      <div class="flex items-center gap-1.5">
+        <div class="flex items-center gap-1.5 bg-royalNight border-2 border-triforceAmber rounded-lg px-2 py-1">
+          <button id="btn-music" onclick="game.toggleMusic()" title="Música Chiptune ON/OFF"
+            class="flex items-center gap-1.5 hover:text-triforceGold transition">
+            <div id="music-eq" class="flex items-end gap-[2px] h-3.5 w-3.5">
+              <span class="eq-bar eq-1 w-[3px] h-full bg-triforceGold"></span>
+              <span class="eq-bar eq-2 w-[3px] h-full bg-triforceGold"></span>
+              <span class="eq-bar eq-3 w-[3px] h-full bg-triforceGold"></span>
+            </div>
+            <span id="music-label" class="font-pixel text-[8px] hidden sm:inline">BGM</span>
+          </button>
+          <input id="music-vol" type="range" min="0" max="100" value="35"
+            oninput="game.setMusicVolume(this.value)"
+            title="Volumen de Música"
+            class="hyrule-slider w-12 sm:w-14" />
+        </div>
+
+        <button id="btn-sfx" onclick="game.toggleSfx()" title="Efectos SFX ON/OFF"
+          class="px-2 py-1.5 rounded-lg bg-royalNight hover:bg-slate-800 border-2 border-triforceAmber font-pixel text-[8px] flex items-center gap-1 transition">
+          <span id="sfx-icon">🔊</span>
+          <span class="hidden sm:inline">SFX</span>
+        </button>
+
+        <button onclick="game.returnToTitle()" title="Volver a la Pantalla de Título"
+          class="px-2 py-1.5 rounded-lg bg-royalNight hover:bg-slate-800 border-2 border-triforceAmber font-pixel text-[8px] text-triforceGold transition">
+          ↺
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== CONTENEDOR PRINCIPAL ==================== -->
+  <main class="flex-1 w-full max-w-6xl mx-auto px-3 sm:px-4 py-4 flex flex-col justify-center">
+
+    <!-- ==================== PANTALLA 1: TÍTULO ESTILO ZELDA ==================== -->
+    <section id="screen-title" class="zelda-parchment p-5 sm:p-8 text-center relative overflow-hidden">
+      <div class="flex items-center justify-between text-[9px] font-pixel text-amber-900/80 mb-3 pb-2 border-b-2 border-amber-300">
+        <span>CERTIPROF DSTPC · CAP. 4 Y 5</span>
+        <span class="text-hyruleForest">● EDICIÓN HYRULE BI</span>
+      </div>
+
+      <!-- Trifuerza Brillante SVG -->
+      <div class="flex justify-center my-3">
+        <svg viewBox="0 0 120 105" class="w-24 h-20 sm:w-28 sm:h-24 triforce-glow">
+          <defs>
+            <linearGradient id="goldGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#FEF08A"/>
+              <stop offset="50%" stop-color="#FACC15"/>
+              <stop offset="100%" stop-color="#B45309"/>
+            </linearGradient>
+          </defs>
+          <polygon points="60,5 88,53 32,53" fill="url(#goldGrad)" stroke="#78350F" stroke-width="2.5"/>
+          <polygon points="32,53 60,100 4,100" fill="url(#goldGrad)" stroke="#78350F" stroke-width="2.5"/>
+          <polygon points="88,53 116,100 60,100" fill="url(#goldGrad)" stroke="#78350F" stroke-width="2.5"/>
+        </svg>
+      </div>
+
+      <h1 class="font-pixel text-lg sm:text-2xl md:text-3xl text-hyruleDeep tracking-tight leading-snug drop-shadow-[2px_2px_0_#FACC15]">
+        EXECUTIVE SURVIVAL
+      </h1>
+      <p class="text-base sm:text-xl font-bold text-amber-800 mt-1">
+        Misión 60 Segundos en el Dashboard
+      </p>
+      <p class="text-xs sm:text-sm text-slate-700 max-w-2xl mx-auto mt-2 leading-relaxed">
+        Has sido convocado a una <strong>Reunión de Directorio Inesperada</strong>. La CEO tiene solo <strong>60 segundos</strong> de batería atencional.
+        Supera 3 pruebas de <em>Triage Ejecutivo</em> para forjar la <strong>Trifuerza del Data Storytelling</strong> antes de que cierre su laptop.
+      </p>
+
+      <!-- Tabla Comparativa Visual (Dykes, 2019 / CertiProf) -->
+      <div class="my-5 max-w-3xl mx-auto overflow-hidden rounded-xl border-2 border-amber-800 bg-white shadow-sm text-left">
+        <div class="grid grid-cols-2 bg-hyruleDeep text-triforceGold font-pixel text-[8px] sm:text-[9px] py-2.5 px-3">
+          <div>DASHBOARD TRADICIONAL</div>
+          <div>DEMANDA DEL EJECUTIVO</div>
+        </div>
+        <div class="divide-y divide-amber-200 text-xs sm:text-sm">
+          <div class="grid grid-cols-2 px-3 py-1.5"><span class="text-slate-600">• Exploratorio (busca tú)</span><span class="font-bold text-hyruleForest">• Explicativo (qué significa)</span></div>
+          <div class="grid grid-cols-2 px-3 py-1.5 bg-amber-50/50"><span class="text-slate-600">• Continuo (efímero)</span><span class="font-bold text-hyruleForest">• Finito (ventana congelada)</span></div>
+          <div class="grid grid-cols-2 px-3 py-1.5"><span class="text-slate-600">• Informativo (hechos)</span><span class="font-bold text-hyruleForest">• Iluminador (accionable)</span></div>
+          <div class="grid grid-cols-2 px-3 py-1.5 bg-amber-50/50"><span class="text-slate-600">• Automatizado (sin criterio)</span><span class="font-bold text-hyruleForest">• Curado (criterio de negocio)</span></div>
+          <div class="grid grid-cols-2 px-3 py-1.5"><span class="text-slate-600">• Abstracto (desvinculado)</span><span class="font-bold text-hyruleForest">• Concreto (impacto en P&amp;L)</span></div>
+        </div>
+      </div>
+
+      <!-- Botón Iniciar Misión -->
+      <button onclick="game.startMission()"
+        class="zelda-btn bg-gradient-to-b from-triforceGold to-triforceAmber text-royalNight font-pixel text-xs sm:text-sm px-7 py-4 rounded-xl inline-flex items-center gap-3">
+        <span class="zelda-cursor">▶</span>
+        <span>INICIAR MISIÓN</span>
+      </button>
+
+      <p class="text-[11px] text-slate-500 mt-3 font-medium">
+        Atajos de teclado: <kbd class="px-1.5 py-0.5 bg-amber-200 rounded font-bold">A</kbd> <kbd class="px-1.5 py-0.5 bg-amber-200 rounded font-bold">B</kbd> <kbd class="px-1.5 py-0.5 bg-amber-200 rounded font-bold">C</kbd> o <kbd class="px-1.5 py-0.5 bg-amber-200 rounded font-bold">1</kbd> <kbd class="px-1.5 py-0.5 bg-amber-200 rounded font-bold">2</kbd> <kbd class="px-1.5 py-0.5 bg-amber-200 rounded font-bold">3</kbd>
+      </p>
+
+      <!-- Autoría Obligatoria -->
+      <div class="mt-5 pt-3 border-t-2 border-amber-300 flex flex-wrap items-center justify-center gap-2">
+        <span class="font-pixel text-[8px] text-amber-900">CREADO POR</span>
+        <span class="text-xs sm:text-sm font-bold text-hyruleDeep bg-amber-200/80 border border-amber-500 px-3 py-0.5 rounded-lg">
+          Ing. Josué Guillermo Zúñiga Hernández
+        </span>
+      </div>
+    </section>
+
+    <!-- ==================== PANTALLA 2: SALA DEL DIRECTORIO (JUEGO) ==================== -->
+    <section id="screen-mission" class="hidden flex flex-col gap-3">
+
+      <!-- Barra de Tiempo de 60 Segundos -->
+      <div class="zelda-panel-dark px-4 py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div class="flex items-center justify-between sm:justify-start gap-2.5">
+          <span id="mission-badge" class="font-pixel text-[8px] sm:text-[9px] bg-triforceGold text-royalNight px-2 py-1 rounded">
+            RETO 1/3
+          </span>
+          <span id="mission-subtitle" class="text-xs sm:text-sm font-bold text-amber-100">
+            La Trampa de la Exploración
+          </span>
+        </div>
+
+        <div class="flex items-center gap-3 flex-1 sm:max-w-md">
+          <div class="flex-1 h-3.5 bg-slate-900 border-2 border-triforceAmber rounded-full overflow-hidden p-0.5">
+            <div id="timer-bar" class="h-full rounded-full bg-rupeeGreen transition-all duration-100" style="width: 100%;"></div>
+          </div>
+          <span id="timer-clock" class="font-pixel text-[10px] sm:text-xs text-triforceGold tabular-nums min-w-[68px] text-right">
+            01:00
+          </span>
+        </div>
+      </div>
+
+      <!-- Escenario Principal: Avatar CEO + Pergamino del Castillo -->
+      <div id="mission-arena" class="zelda-parchment p-4 sm:p-5 grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
+
+        <!-- Columna Izquierda: Avatar Pixel-Art CEO / VP + Diálogo -->
+        <div class="lg:col-span-4 flex flex-col items-center text-center bg-amber-100/70 border-2 border-amber-700/40 rounded-xl p-3.5 h-full justify-between">
+          <div class="w-full flex items-center justify-between text-[10px] font-bold uppercase text-amber-900 mb-1">
+            <span id="exec-role">CEO · SALA DEL TRONO</span>
+            <span id="exec-mood-pill" class="px-2 py-0.5 rounded-full bg-emerald-200 text-emerald-900 text-[10px]">TRANQUILA</span>
+          </div>
+
+          <!-- Avatar Pixel-Art SVG Reactivo -->
+          <div id="exec-avatar-box" class="my-2 p-2 rounded-xl border-2 border-emerald-500 bg-emerald-50/80 transition-all">
+            <svg id="exec-avatar-svg" viewBox="0 0 64 64" class="w-24 h-24 sm:w-28 sm:h-28">
+              <!-- Renderizado dinámicamente según emoción -->
+            </svg>
+          </div>
+
+          <!-- Burbuja de Situación -->
+          <div class="w-full bg-royalNight text-parchment rounded-lg p-3 border-2 border-triforceAmber text-left">
+            <p id="mission-context" class="text-xs sm:text-sm leading-snug font-medium">
+              "Tengo 2 minutos antes de abordar un vuelo. ¿Qué pasó con el margen del Q3?"
+            </p>
+          </div>
+        </div>
+
+        <!-- Columna Derecha: Pantalla del Castillo (Gráfico SVG del Escenario) -->
+        <div class="lg:col-span-8 flex flex-col h-full">
+          <div class="flex items-center justify-between mb-2">
+            <span class="font-pixel text-[8px] sm:text-[9px] text-hyruleDeep">PANTALLA DEL DIRECTORIO</span>
+            <span id="mission-triforce-hint" class="text-[11px] font-bold text-amber-800 bg-amber-200/70 px-2 py-0.5 rounded">
+              Fragmento en juego: Poder
+            </span>
+          </div>
+          <div id="mission-svg-stage" class="flex-1 bg-white border-2 border-amber-800/50 rounded-xl p-2 flex items-center justify-center min-h-[210px] sm:min-h-[240px] shadow-inner">
+            <!-- Gráfico SVG ilustrativo del reto -->
+          </div>
+        </div>
+      </div>
+
+      <!-- 3 Opciones de Triage Ejecutivo -->
+      <div class="zelda-panel-dark p-3.5 sm:p-4">
+        <div class="font-pixel text-[8px] sm:text-[9px] text-triforceGold mb-2.5 flex items-center gap-2">
+          <span class="zelda-cursor">▶</span>
+          <span>¿QUÉ DESPLIEGAS EN LA PANTALLA ANTE EL EJECUTIVO?</span>
+        </div>
+
+        <div id="choices-grid" class="grid grid-cols-1 md:grid-cols-3 gap-2.5">
+          <!-- Botones A, B, C renderizados dinámicamente -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PANTALLA 3: SALA DEL TRONO (RESULTADOS FINALES) ==================== -->
+    <section id="screen-end" class="hidden zelda-parchment p-5 sm:p-8 text-center">
+      <div class="flex items-center justify-between text-[9px] font-pixel text-amber-900/80 mb-3 pb-2 border-b-2 border-amber-300">
+        <span>SALA DEL TRONO · DIAGNÓSTICO</span>
+        <span class="text-hyruleForest">CERTIPROF DSTPC</span>
+      </div>
+
+      <!-- Trifuerza Final -->
+      <div class="flex justify-center my-3">
+        <svg viewBox="0 0 120 105" class="w-28 h-24 triforce-glow">
+          <polygon id="final-tri-0" points="60,5 88,53 32,53" fill="#CBD5E1" stroke="#78350F" stroke-width="2.5"/>
+          <polygon id="final-tri-1" points="32,53 60,100 4,100" fill="#CBD5E1" stroke="#78350F" stroke-width="2.5"/>
+          <polygon id="final-tri-2" points="88,53 116,100 60,100" fill="#CBD5E1" stroke="#78350F" stroke-width="2.5"/>
+        </svg>
+      </div>
+
+      <div class="font-pixel text-[9px] text-amber-800 uppercase">Coeficiente de Agudeza Ejecutiva</div>
+      <h2 id="end-verdict-title" class="font-pixel text-xs sm:text-base text-hyruleDeep mt-2 leading-relaxed">
+        🏆 HÉROE DEL DIRECTORIO — Presupuesto Aprobado
+      </h2>
+      <p id="end-verdict-desc" class="text-xs sm:text-sm text-slate-700 mt-1.5 max-w-xl mx-auto">
+        Has demostrado dominio de los requerimientos ejecutivos en Data Storytelling.
+      </p>
+
+      <!-- Métricas -->
+      <div class="grid grid-cols-3 gap-2.5 max-w-lg mx-auto my-5">
+        <div class="bg-white border-2 border-amber-700 rounded-xl p-3">
+          <div class="font-pixel text-[8px] text-slate-500">RUPIAS</div>
+          <div id="end-rupees" class="font-pixel text-base sm:text-lg text-rupeeGreen mt-1">300</div>
+        </div>
+        <div class="bg-white border-2 border-amber-700 rounded-xl p-3">
+          <div class="font-pixel text-[8px] text-slate-500">TRIFUERZA</div>
+          <div id="end-fragments" class="font-pixel text-base sm:text-lg text-triforceAmber mt-1">3/3</div>
+        </div>
+        <div class="bg-white border-2 border-amber-700 rounded-xl p-3">
+          <div class="font-pixel text-[8px] text-slate-500">RÉCORD</div>
+          <div id="end-hi" class="font-pixel text-base sm:text-lg text-hyruleDeep mt-1">300</div>
+        </div>
+      </div>
+
+      <!-- Las 3 Reglas de Oro -->
+      <div class="bg-royalNight text-parchment rounded-xl p-4 border-2 border-triforceAmber text-left max-w-2xl mx-auto mb-5">
+        <div class="font-pixel text-[9px] text-triforceGold mb-2.5">3 REGLAS DE ORO PARA EJECUTIVOS (DYKES, 2019)</div>
+        <ul class="space-y-1.5 text-xs sm:text-sm text-amber-50">
+          <li><strong>1. No quieren explorar:</strong> Entrégalo curado, finito y explicativo con criterio de negocio.</li>
+          <li><strong>2. Respeta su tiempo (Data Trailer):</strong> Ganar 30 segundos de atención desbloquea la historia completa.</li>
+          <li><strong>3. Supera el Test del "¿Y qué?":</strong> Vincula cada hallazgo a una acción concreta y a su impacto en P&amp;L.</li>
+        </ul>
+      </div>
+
+      <button onclick="game.startMission()"
+        class="zelda-btn bg-gradient-to-b from-triforceGold to-triforceAmber text-royalNight font-pixel text-xs px-7 py-3.5 rounded-xl">
+        🔄 NUEVA MISIÓN
+      </button>
+
+      <!-- Firma del Autor -->
+      <div class="mt-6 pt-3 border-t-2 border-amber-300">
+        <p class="text-xs sm:text-sm font-bold text-hyruleDeep">
+          Diseñado y creado por <span class="text-amber-800">Ing. Josué Guillermo Zúñiga Hernández</span>
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== MODAL DE COFRE / RETROALIMENTACIÓN ZELDA ==================== -->
+  <div id="modal-feedback" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4">
+    <div class="zelda-parchment max-w-lg w-full p-5 sm:p-6">
+      <div class="flex items-start justify-between gap-3 mb-3">
+        <div class="flex items-center gap-3">
+          <div id="fb-icon" class="w-12 h-12 rounded-xl border-2 border-amber-800 flex items-center justify-center text-2xl bg-emerald-100 shrink-0">
+            ✨
+          </div>
+          <div>
+            <div id="fb-title" class="font-pixel text-[10px] sm:text-xs text-hyruleForest leading-snug">
+              ¡FRAGMENTO OBTENIDO!
+            </div>
+            <div id="fb-reaction" class="text-xs font-bold text-slate-700 mt-1">
+              La CEO pide los siguientes pasos.
+            </div>
+          </div>
+        </div>
+        <div id="fb-points" class="font-pixel text-xs px-2.5 py-1.5 rounded-lg bg-emerald-100 text-emerald-800 border-2 border-emerald-500 shrink-0">
+          +100
+        </div>
+      </div>
+
+      <div class="bg-royalNight text-parchment rounded-xl p-3.5 border-2 border-triforceAmber mb-4">
+        <div id="fb-cite" class="font-pixel text-[8px] text-triforceGold mb-1.5">
+          CERTIPROF DSTPC · BRENT DYKES (2019)
+        </div>
+        <p id="fb-explanation" class="text-xs sm:text-sm leading-relaxed text-amber-50">
+          Explicación técnica.
+        </p>
+      </div>
+
+      <button id="btn-fb-next" onclick="game.nextChallenge()"
+        class="zelda-btn w-full bg-gradient-to-b from-triforceGold to-triforceAmber text-royalNight font-pixel text-[10px] sm:text-xs py-3 rounded-xl">
+        ▶ CONTINUAR MISIÓN
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== PIE DE PÁGINA FIJO ==================== -->
+  <footer class="bg-[#071A15]/95 border-t-2 border-triforceAmber/60 px-4 py-2 text-center text-amber-100/90">
+    <p class="text-[11px] sm:text-xs font-medium">
+      <span class="font-pixel text-[9px] text-triforceGold mr-1.5">EXECUTIVE SURVIVAL</span>
+      · Creado por <strong class="text-white">Ing. Josué Guillermo Zúñiga Hernández</strong>
+    </p>
+  </footer>
+
+  <!-- ==================== MOTOR DE AUDIO ZELDA + LÓGICA DEL JUEGO ==================== -->
+  <script>
+    /**
+     * MOTOR DE MÚSICA Y SFX 8-BIT/16-BIT INSPIRADO EN THE LEGEND OF ZELDA (Web Audio API)
+     */
+    class ZeldaAudioEngine {
+      constructor() {
+        this.ctx = null;
+        this.compressor = null;
+        this.musicGain = null;
+        this.sfxGain = null;
+
+        this.musicEnabled = true;
+        this.sfxEnabled = true;
+        this.musicVolume = 0.35;
+        this.isPlaying = false;
+        this.isDanger = false;
+
+        this.step = 0;
+        this.timer = null;
+
+        // Melodía heroica original estilo aventura/castillo (Dorian / Bb-C-D épico)
+        this.lead = [
+          440.00, 0, 523.25, 587.33, 659.25, 0, 587.33, 523.25,
+          587.33, 0, 440.00, 392.00, 440.00, 0, 0, 0,
+          523.25, 0, 587.33, 659.25, 783.99, 0, 659.25, 587.33,
+          659.25, 587.33, 523.25, 440.00, 493.88, 0, 440.00, 0
+        ];
+        // Bajo marcial estilo SNES
+        this.bass = [
+          146.83, 146.83, 220.00, 146.83, 174.61, 174.61, 261.63, 174.61,
+          196.00, 196.00, 293.66, 196.00, 146.83, 146.83, 220.00, 164.81,
+          130.81, 130.81, 196.00, 130.81, 146.83, 146.83, 220.00, 146.83,
+          164.81, 164.81, 246.94, 164.81, 146.83, 164.81, 146.83, 110.00
+        ];
+      }
+
+      init() {
+        if (!this.ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return;
+          this.ctx = new AudioCtx();
+
+          this.compressor = this.ctx.createDynamicsCompressor();
+          this.compressor.threshold.setValueAtTime(-16, this.ctx.currentTime);
+          this.compressor.ratio.setValueAtTime(6, this.ctx.currentTime);
+          this.compressor.connect(this.ctx.destination);
+
+          this.musicGain = this.ctx.createGain();
+          this.musicGain.gain.setValueAtTime(0.0001, this.ctx.currentTime);
+          this.musicGain.connect(this.compressor);
+
+          this.sfxGain = this.ctx.createGain();
+          this.sfxGain.gain.setValueAtTime(this.sfxEnabled ? 0.9 : 0, this.ctx.currentTime);
+          this.sfxGain.connect(this.compressor);
+        }
+        if (this.ctx && this.ctx.state === 'suspended') {
+          this.ctx.resume();
+        }
+      }
+
+      startMusic() {
+        this.init();
+        if (!this.ctx || !this.musicEnabled) return;
+        if (this.isPlaying) {
+          this.updateGain();
+          return;
+        }
+        this.isPlaying = true;
+        this.updateGain();
+        this.tick();
+      }
+
+      stopMusic() {
+        this.isPlaying = false;
+        if (this.timer) {
+          clearTimeout(this.timer);
+          this.timer = null;
+        }
+        if (this.ctx && this.musicGain) {
+          this.musicGain.gain.setTargetAtTime(0.0001, this.ctx.currentTime, 0.08);
+        }
+      }
+
+      setVolume(v) {
+        this.musicVolume = Math.max(0, Math.min(1, v));
+        this.updateGain();
+      }
+
+      updateGain() {
+        if (!this.ctx || !this.musicGain) return;
+        const target = (this.musicEnabled && this.isPlaying)
+          ? Math.max(0.0001, this.musicVolume * 0.34)
+          : 0.0001;
+        this.musicGain.gain.setTargetAtTime(target, this.ctx.currentTime, 0.08);
+      }
+
+      setDanger(active) {
+        this.isDanger = active;
+      }
+
+      duck(sec = 0.9) {
+        if (!this.ctx || !this.musicGain || !this.isPlaying) return;
+        const now = this.ctx.currentTime;
+        const base = this.musicEnabled ? Math.max(0.0001, this.musicVolume * 0.34) : 0.0001;
+        this.musicGain.gain.setTargetAtTime(base * 0.22, now, 0.04);
+        this.musicGain.gain.setTargetAtTime(base, now + sec, 0.25);
+      }
+
+      tick() {
+        if (!this.isPlaying) return;
+        const bpm = this.isDanger ? 148 : 122;
+        const stepMs = (60 / bpm / 2) * 1000;
+
+        if (this.musicEnabled && this.ctx && this.ctx.state === 'running') {
+          this.playStep(this.step, stepMs / 1000);
+          this.step = (this.step + 1) % this.lead.length;
+        }
+        this.timer = setTimeout(() => this.tick(), stepMs);
+      }
+
+      playStep(idx, dur) {
+        const now = this.ctx.currentTime;
+
+        // Melodía principal (Square suave)
+        const n = this.lead[idx];
+        if (n > 0) {
+          const osc = this.ctx.createOscillator();
+          const g = this.ctx.createGain();
+          osc.type = 'square';
+          osc.frequency.setValueAtTime(n, now);
+          g.gain.setValueAtTime(0.0001, now);
+          g.gain.linearRampToValueAtTime(0.095, now + 0.012);
+          g.gain.exponentialRampToValueAtTime(0.0001, now + dur * 0.88);
+          osc.connect(g);
+          g.connect(this.musicGain);
+          osc.start(now);
+          osc.stop(now + dur * 0.92);
+        }
+
+        // Bajo marcial (Triangle)
+        const b = this.bass[idx];
+        if (b > 0) {
+          const osc = this.ctx.createOscillator();
+          const g = this.ctx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(b, now);
+          g.gain.setValueAtTime(0.0001, now);
+          g.gain.linearRampToValueAtTime(0.22, now + 0.01);
+          g.gain.exponentialRampToValueAtTime(0.0001, now + dur * 0.9);
+          osc.connect(g);
+          g.connect(this.musicGain);
+          osc.start(now);
+          osc.stop(now + dur);
+        }
+
+        // Pitido sutil de "Corazón Bajo" estilo Zelda cuando paciencia < 35% o tiempo < 15s
+        if (this.isDanger && idx % 4 === 0) {
+          const osc = this.ctx.createOscillator();
+          const g = this.ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(1174.66, now);
+          osc.frequency.setValueAtTime(987.77, now + 0.055);
+          g.gain.setValueAtTime(0.06, now);
+          g.gain.exponentialRampToValueAtTime(0.0001, now + 0.11);
+          osc.connect(g);
+          g.connect(this.musicGain);
+          osc.start(now);
+          osc.stop(now + 0.12);
+        }
+      }
+
+      /* ---------- EFECTOS DE SONIDO ZELDA ---------- */
+      playSelect() {
+        if (!this.sfxEnabled) return;
+        this.init();
+        if (!this.ctx) return;
+        const now = this.ctx.currentTime;
+        const osc = this.ctx.createOscillator();
+        const g = this.ctx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(660, now);
+        osc.frequency.setValueAtTime(880, now + 0.035);
+        g.gain.setValueAtTime(0.12, now);
+        g.gain.exponentialRampToValueAtTime(0.0001, now + 0.09);
+        osc.connect(g);
+        g.connect(this.sfxGain);
+        osc.start(now);
+        osc.stop(now + 0.1);
+      }
+
+      // Clásico sonido de "secreto descubierto / cofre" + rupia
+      playSecretFound() {
+        this.duck(1.0);
+        if (!this.sfxEnabled) return;
+        this.init();
+        if (!this.ctx) return;
+        const now = this.ctx.currentTime;
+        const notes = [783.99, 739.99, 622.25, 440.00, 415.30, 659.25, 830.61, 1046.50];
+        notes.forEach((f, i) => {
+          const osc = this.ctx.createOscillator();
+          const g = this.ctx.createGain();
+          osc.type = 'square';
+          osc.frequency.setValueAtTime(f, now + i * 0.07);
+          g.gain.setValueAtTime(0.095, now + i * 0.07);
+          g.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.07 + 0.14);
+          osc.connect(g);
+          g.connect(this.sfxGain);
+          osc.start(now + i * 0.07);
+          osc.stop(now + i * 0.07 + 0.15);
+        });
+      }
+
+      playHitError() {
+        this.duck(0.6);
+        if (!this.sfxEnabled) return;
+        this.init();
+        if (!this.ctx) return;
+        const now = this.ctx.currentTime;
+        const osc = this.ctx.createOscillator();
+        const g = this.ctx.createGain();
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(190, now);
+        osc.frequency.linearRampToValueAtTime(75, now + 0.28);
+        g.gain.setValueAtTime(0.15, now);
+        g.gain.exponentialRampToValueAtTime(0.0001, now + 0.3);
+        osc.connect(g);
+        g.connect(this.sfxGain);
+        osc.start(now);
+        osc.stop(now + 0.32);
+      }
+
+      playTriforceFanfare() {
+        this.duck(1.8);
+        if (!this.sfxEnabled) return;
+        this.init();
+        if (!this.ctx) return;
+        const now = this.ctx.currentTime;
+        const seq = [
+          { f: 523.25, t: 0, d: 0.12 },
+          { f: 659.25, t: 0.13, d: 0.12 },
+          { f: 783.99, t: 0.26, d: 0.12 },
+          { f: 1046.50, t: 0.40, d: 0.45 }
+        ];
+        seq.forEach(n => {
+          const osc = this.ctx.createOscillator();
+          const g = this.ctx.createGain();
+          osc.type = 'square';
+          osc.frequency.setValueAtTime(n.f, now + n.t);
+          g.gain.setValueAtTime(0.11, now + n.t);
+          g.gain.exponentialRampToValueAtTime(0.0001, now + n.t + n.d);
+          osc.connect(g);
+          g.connect(this.sfxGain);
+          osc.start(now + n.t);
+          osc.stop(now + n.t + n.d + 0.03);
+        });
+      }
+    }
+
+    /**
+     * LOS 3 RETOS SECUENCIALES (CERTIPROF DSTPC CAP. 4 Y 5 — BRENT DYKES, 2019)
+     */
+    const CHALLENGES = [
+      {
+        id: 1,
+        badge: 'RETO 1/3',
+        title: 'La Trampa de la Exploración',
+        fragment: 'Poder (Explicativo / Finito)',
+        execRole: 'CEO · REUNIÓN 08:00 AM',
+        context: '"Tengo 2 minutos antes de abordar un vuelo a Nueva York. ¿Qué pasó con la campaña digital y el margen del Q3?"',
+        cite: 'CertiProf Cap. 4 · Brent Dykes (2019): Exploratorio vs. Explicativo y Continuo vs. Finito',
+        explanation: 'Delegar la búsqueda del insight al ejecutivo viola la comunicación explicativa. El dashboard es exploratorio y continuo; el ejecutivo exige una ventana finita congelada, curada y con el porqué monetizado.',
+        options: [
+          {
+            key: 'A',
+            text: 'Abrir Power BI en vivo con 14 filtros de segmentación para que la CEO explore el CTR por edad y canal.',
+            correct: false,
+            points: -100,
+            patienceDelta: -45,
+            reaction: 'La CEO bufa: "¡No tengo tiempo para jugar con 14 filtros! Dime qué significa."'
+          },
+          {
+            key: 'B',
+            text: 'Mostrar un PDF de 20 páginas con tablas estadísticas completas de todas las líneas de costo.',
+            correct: false,
+            points: -50,
+            patienceDelta: -30,
+            reaction: 'La CEO frunce el ceño: "No voy a leer 20 páginas antes de abordar el avión."'
+          },
+          {
+            key: 'C',
+            text: 'Congelar los últimos 60 días y mostrar una gráfica anotada: "El CPA móvil subió 42% por saturación, evaporando $180K".',
+            correct: true,
+            points: 100,
+            patienceDelta: 20,
+            reaction: '¡Excelente! La CEO asiente: "Clarísimo. Pásame el plan de ajuste antes de despegar."'
+          }
+        ],
+        renderSVG: () => `
+          <svg viewBox="0 0 560 220" class="w-full h-auto max-h-[230px]">
+            <!-- Lado Izquierdo: Dashboard saturado -->
+            <rect x="10" y="12" width="245" height="196" rx="8" fill="#F1F5F9" stroke="#94A3B8" stroke-width="2"/>
+            <text x="132" y="32" text-anchor="middle" font-size="11" font-weight="800" fill="#475569">DASHBOARD (14 FILTROS)</text>
+            <rect x="22" y="42" width="50" height="16" rx="3" fill="#CBD5E1"/>
+            <rect x="78" y="42" width="50" height="16" rx="3" fill="#CBD5E1"/>
+            <rect x="134" y="42" width="50" height="16" rx="3" fill="#CBD5E1"/>
+            <rect x="190" y="42" width="52" height="16" rx="3" fill="#CBD5E1"/>
+            <rect x="22" y="64" width="50" height="16" rx="3" fill="#CBD5E1"/>
+            <rect x="78" y="64" width="50" height="16" rx="3" fill="#CBD5E1"/>
+            <rect x="134" y="64" width="108" height="16" rx="3" fill="#CBD5E1"/>
+            <rect x="22" y="90" width="105" height="50" rx="4" fill="#E2E8F0"/>
+            <rect x="135" y="90" width="107" height="50" rx="4" fill="#E2E8F0"/>
+            <rect x="22" y="148" width="220" height="48" rx="4" fill="#E2E8F0"/>
+            <text x="132" y="176" text-anchor="middle" font-size="11" font-weight="700" fill="#64748B">¿Dónde está el problema?</text>
+
+            <!-- VS -->
+            <circle cx="280" cy="110" r="18" fill="#0B3D2E" stroke="#FACC15" stroke-width="2"/>
+            <text x="280" y="114" text-anchor="middle" font-size="11" font-weight="800" fill="#FACC15">VS</text>
+
+            <!-- Lado Derecho: Vista Ejecutiva Curada -->
+            <rect x="305" y="12" width="245" height="196" rx="8" fill="#FFFBEB" stroke="#D97706" stroke-width="2.5"/>
+            <text x="427" y="32" text-anchor="middle" font-size="11" font-weight="800" fill="#0B3D2E">INSIGHT CONGELADO (60 DÍAS)</text>
+            <line x1="330" y1="158" x2="525" y2="158" stroke="#CBD5E1" stroke-width="1.5"/>
+            <polyline points="335,140 385,135 435,100 485,68 520,58" fill="none" stroke="#EF4444" stroke-width="4" stroke-linecap="round"/>
+            <circle cx="520" cy="58" r="5" fill="#EF4444"/>
+            <rect x="330" y="166" width="195" height="32" rx="6" fill="#FEE2E2" stroke="#EF4444" stroke-width="1.5"/>
+            <text x="427" y="180" text-anchor="middle" font-size="10.5" font-weight="800" fill="#B91C1C">CPA Móvil +42% = -$180K</text>
+            <text x="427" y="193" text-anchor="middle" font-size="9" font-weight="600" fill="#7F1D1D">Causa: Saturación de pauta</text>
+          </svg>
+        `
+      },
+      {
+        id: 2,
+        badge: 'RETO 2/3',
+        title: 'El Dilema del Tiempo y el Data Trailer',
+        fragment: 'Sabiduría (Curado / Data Trailer)',
+        execRole: 'VICEPRESIDENTE · ALTO RANGO',
+        context: '"Tengo otra junta en 5 minutos. Vayan directo al grano, no me cuenten historias largas ni tecnicismos."',
+        cite: 'CertiProf Cap. 5 · Brent Dykes (2019): Automatizado vs. Curado y El Data Trailer',
+        explanation: 'El ejecutivo no compra el viaje metodológico del analista (SQL ni limpieza). El Data Trailer (Setting congelado + Hook + Momento Aha monetizado en 30 seg) gana el permiso para contar la historia completa.',
+        options: [
+          {
+            key: 'A',
+            text: 'Iniciar en la lámina 1 explicando la extracción de datos en SQL y la limpieza de valores atípicos.',
+            correct: false,
+            points: -100,
+            patienceDelta: -45,
+            reaction: 'El VP te interrumpe a los 15 segundos: "No me importa el SQL. Reunión cancelada."'
+          },
+          {
+            key: 'B',
+            text: 'Proyectar un tablero automatizado en tiempo real con 12 KPIs operativos sin contexto financiero.',
+            correct: false,
+            points: -50,
+            patienceDelta: -30,
+            reaction: 'El VP suspira: "Esos números cambian cada minuto y no me dicen qué decisión tomar."'
+          },
+          {
+            key: 'C',
+            text: 'Lanzar un Data Trailer en 30 seg: Setting congelado, Hook (brecha contra meta) y Momento Aha anualizado en dólares.',
+            correct: true,
+            points: 100,
+            patienceDelta: 20,
+            reaction: 'El VP se inclina hacia adelante: "Tienes mi atención. Cuéntame el detalle y cómo lo resolvemos."'
+          }
+        ],
+        renderSVG: () => `
+          <svg viewBox="0 0 560 220" class="w-full h-auto max-h-[230px]">
+            <rect x="0" y="0" width="560" height="220" fill="#FFFFFF"/>
+            <text x="280" y="26" text-anchor="middle" font-size="13" font-weight="800" fill="#0B3D2E">ARQUITECTURA DEL DATA TRAILER (30 SEGUNDOS)</text>
+
+            <!-- Paso 1: Setting -->
+            <rect x="24" y="54" width="145" height="118" rx="10" fill="#ECFDF5" stroke="#10B981" stroke-width="2.5"/>
+            <text x="96" y="78" text-anchor="middle" font-size="11" font-weight="800" fill="#065F46">1. SETTING</text>
+            <text x="96" y="102" text-anchor="middle" font-size="22">⏳</text>
+            <text x="96" y="128" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1E293B">Contexto Finito</text>
+            <text x="96" y="144" text-anchor="middle" font-size="9.5" fill="#475569">Línea base congelada</text>
+
+            <!-- Flecha 1 -->
+            <path d="M174 113 L198 113" stroke="#D97706" stroke-width="3.5" stroke-linecap="round"/>
+            <polygon points="196,106 208,113 196,120" fill="#D97706"/>
+
+            <!-- Paso 2: Hook -->
+            <rect x="210" y="54" width="145" height="118" rx="10" fill="#FFFBEB" stroke="#F59E0B" stroke-width="2.5"/>
+            <text x="282" y="78" text-anchor="middle" font-size="11" font-weight="800" fill="#92400E">2. HOOK (ANZUELO)</text>
+            <text x="282" y="102" text-anchor="middle" font-size="22">🎯</text>
+            <text x="282" y="128" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1E293B">Brecha vs. Meta</text>
+            <text x="282" y="144" text-anchor="middle" font-size="9.5" fill="#475569">Conflicto de negocio</text>
+
+            <!-- Flecha 2 -->
+            <path d="M360 113 L384 113" stroke="#D97706" stroke-width="3.5" stroke-linecap="round"/>
+            <polygon points="382,106 394,113 382,120" fill="#D97706"/>
+
+            <!-- Paso 3: Momento Aha -->
+            <rect x="396" y="54" width="145" height="118" rx="10" fill="#FEF3C7" stroke="#D97706" stroke-width="3"/>
+            <text x="468" y="78" text-anchor="middle" font-size="11" font-weight="800" fill="#78350F">3. MOMENTO AHA</text>
+            <text x="468" y="102" text-anchor="middle" font-size="22">💰</text>
+            <text x="468" y="128" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1E293B">Impacto en USD</text>
+            <text x="468" y="144" text-anchor="middle" font-size="9.5" fill="#475569">Desbloquea atención</text>
+
+            <text x="280" y="200" text-anchor="middle" font-size="10.5" font-weight="700" fill="#64748B">
+              Objetivo: Ganar el permiso ejecutivo antes de profundizar en el análisis
+            </text>
+          </svg>
+        `
+      },
+      {
+        id: 3,
+        badge: 'RETO 3/3',
+        title: 'El Test del "¿Y qué?" (So What? Test)',
+        fragment: 'Valor (Concreto / P&L)',
+        execRole: 'JUNTA DIRECTIVA · DECISIÓN FINAL',
+        context: 'Hallazgo estadístico: "El 78% de los usuarios visitan nuestra web los martes entre 2 y 4 PM". ¿Cómo lo presentas?',
+        cite: 'CertiProf Cap. 5 · Abstracto vs. Concreto y las 3 Preguntas de Oro del Test "¿Y qué?"',
+        explanation: 'Un dato curioso sin acción genera debates estériles. Para aprobar el Test del "¿Y qué?" debe responder: 1) ¿Por qué me importa?, 2) ¿Qué debo hacer? y 3) ¿Cuál es el impacto financiero en P&L ($45K)?',
+        options: [
+          {
+            key: 'A',
+            text: 'Llevar el gráfico al reporte ejecutivo tal cual porque el patrón horario es "curioso e interesante".',
+            correct: false,
+            points: -50,
+            patienceDelta: -35,
+            reaction: 'La junta pregunta: "¿Y qué hacemos con eso? ¿Nos genera ingresos o reduce costos?"'
+          },
+          {
+            key: 'B',
+            text: 'Añadir 10 métricas demográficas abstractas para adornar la diapositiva y que se vea más completa.',
+            correct: false,
+            points: -50,
+            patienceDelta: -35,
+            reaction: 'El director financiero niega con la cabeza: "Más ruido abstracto, cero impacto en P&L."'
+          },
+          {
+            key: 'C',
+            text: 'Vincular el pico a una falla en los servidores de pago que causó pérdidas de $45K y proponer mantenimiento correctivo.',
+            correct: true,
+            points: 100,
+            patienceDelta: 20,
+            reaction: '¡Aprobación unánime! El dato superó las 3 compuertas del Test "¿Y qué?" y se autoriza el presupuesto.'
+          }
+        ],
+        renderSVG: () => `
+          <svg viewBox="0 0 560 220" class="w-full h-auto max-h-[230px]">
+            <rect x="0" y="0" width="560" height="220" fill="#FFFFFF"/>
+            <text x="30" y="26" font-size="12.5" font-weight="800" fill="#0B3D2E">Tráfico Web por Día vs. Impacto Operativo</text>
+
+            <line x1="40" y1="175" x2="340" y2="175" stroke="#94A3B8" stroke-width="1.5"/>
+            <!-- Barras Lun-Vie -->
+            <rect x="55" y="135" width="38" height="40" rx="4" fill="#CBD5E1"/>
+            <text x="74" y="192" text-anchor="middle" font-size="10" fill="#64748B">Lun</text>
+
+            <rect x="115" y="52" width="38" height="123" rx="4" fill="#EF4444"/>
+            <text x="134" y="45" text-anchor="middle" font-size="11" font-weight="800" fill="#EF4444">78%</text>
+            <text x="134" y="192" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0F172A">Mar 2-4p</text>
+
+            <rect x="175" y="128" width="38" height="47" rx="4" fill="#CBD5E1"/>
+            <text x="194" y="192" text-anchor="middle" font-size="10" fill="#64748B">Mié</text>
+
+            <rect x="235" y="138" width="38" height="37" rx="4" fill="#CBD5E1"/>
+            <text x="254" y="192" text-anchor="middle" font-size="10" fill="#64748B">Jue</text>
+
+            <rect x="295" y="130" width="38" height="45" rx="4" fill="#CBD5E1"/>
+            <text x="314" y="192" text-anchor="middle" font-size="10" fill="#64748B">Vie</text>
+
+            <!-- Caja del Test ¿Y Qué? -->
+            <rect x="365" y="42" width="180" height="145" rx="10" fill="#FFFBEB" stroke="#D97706" stroke-width="2.5"/>
+            <text x="455" y="64" text-anchor="middle" font-size="11.5" font-weight="800" fill="#92400E">TEST DEL "¿Y QUÉ?"</text>
+            <text x="378" y="90" font-size="10.5" font-weight="700" fill="#1E293B">1. ¿Por qué importa?</text>
+            <text x="378" y="114" font-size="10.5" font-weight="700" fill="#1E293B">2. ¿Qué debo hacer?</text>
+            <text x="378" y="138" font-size="10.5" font-weight="700" fill="#1E293B">3. ¿Impacto en P&amp;L?</text>
+            <rect x="380" y="150" width="150" height="26" rx="6" fill="#FEE2E2" stroke="#EF4444"/>
+            <text x="455" y="167" text-anchor="middle" font-size="10.5" font-weight="800" fill="#B91C1C">Pérdida: -$45,000 USD</text>
+          </svg>
+        `
+      }
+    ];
+
+    /**
+     * CONTROLADOR PRINCIPAL DEL JUEGO
+     */
+    class ExecutiveSurvivalGame {
+      constructor() {
+        this.audio = new ZeldaAudioEngine();
+        this.currentIdx = 0;
+        this.rupees = 0;
+        this.patience = 100;
+        this.fragments = [false, false, false];
+        this.timeLeft = 60.0;
+        this.roundActive = false;
+        this.timerId = null;
+
+        this.hiScore = this.loadHiScore();
+        this.renderHearts();
+        this.updateHUD();
+        this.bindKeyboard();
+      }
+
+      loadHiScore() {
+        try {
+          return parseInt(localStorage.getItem('exec_survival_hi') || '0', 10) || 0;
+        } catch {
+          return 0;
+        }
+      }
+
+      saveHiScore(val) {
+        if (val > this.hiScore) {
+          this.hiScore = val;
+          try {
+            localStorage.setItem('exec_survival_hi', String(val));
+          } catch {}
+        }
+      }
+
+      bindKeyboard() {
+        window.addEventListener('keydown', (e) => {
+          const modalOpen = !document.getElementById('modal-feedback').classList.contains('hidden');
+          if (modalOpen && (e.key === 'Enter' || e.key === ' ')) {
+            e.preventDefault();
+            this.nextChallenge();
+            return;
+          }
+          if (!this.roundActive) return;
+          const k = e.key.toUpperCase();
+          if (k === 'A' || k === '1') this.chooseOption(0);
+          if (k === 'B' || k === '2') this.chooseOption(1);
+          if (k === 'C' || k === '3') this.chooseOption(2);
+        });
+      }
+
+      /* ---------- AUDIO UI ---------- */
+      toggleMusic() {
+        this.audio.init();
+        this.audio.musicEnabled = !this.audio.musicEnabled;
+        if (this.audio.musicEnabled) this.audio.startMusic();
+        else this.audio.stopMusic();
+        this.audio.playSelect();
+        this.updateAudioUI();
+      }
+
+      setMusicVolume(v) {
+        const vol = Number(v) / 100;
+        this.audio.setVolume(vol);
+        if (vol > 0 && !this.audio.musicEnabled) {
+          this.audio.musicEnabled = true;
+          this.audio.startMusic();
+        }
+        this.updateAudioUI();
+      }
+
+      toggleSfx() {
+        this.audio.sfxEnabled = !this.audio.sfxEnabled;
+        if (this.audio.ctx && this.audio.sfxGain) {
+          this.audio.sfxGain.gain.setTargetAtTime(this.audio.sfxEnabled ? 0.9 : 0, this.audio.ctx.currentTime, 0.02);
+        }
+        document.getElementById('sfx-icon').textContent = this.audio.sfxEnabled ? '🔊' : '🔇';
+        if (this.audio.sfxEnabled) this.audio.playSelect();
+      }
+
+      updateAudioUI() {
+        const eq = document.getElementById('music-eq');
+        const lbl = document.getElementById('music-label');
+        const active = this.audio.musicEnabled && this.audio.isPlaying && this.audio.musicVolume > 0;
+        eq.classList.toggle('eq-playing', active);
+        lbl.textContent = this.audio.musicEnabled ? 'BGM' : 'OFF';
+        lbl.classList.toggle('text-slate-500', !this.audio.musicEnabled);
+      }
+
+      /* ---------- RENDERIZADO DE 5 CORAZONES ZELDA ---------- */
+      renderHearts() {
+        const container = document.getElementById('hearts-container');
+        const low = this.patience <= 35;
+        let html = '';
+        for (let i = 0; i < 5; i++) {
+          const thresholdFull = (i + 1) * 20;
+          const thresholdHalf = i * 20 + 10;
+          let state = 'empty';
+          if (this.patience >= thresholdFull) state = 'full';
+          else if (this.patience >= thresholdHalf) state = 'half';
+
+          const pulseCls = low && state !== 'empty' ? 'heart-danger' : '';
+          html += `
+            <svg viewBox="0 0 24 22" class="w-5 h-5 sm:w-6 sm:h-6 ${pulseCls}">
+              <path d="M12 20.5L10.55 19.18C5.4 14.5 2 11.42 2 7.65C2 4.57 4.42 2.15 7.5 2.15C9.24 2.15 10.91 2.96 12 4.24C13.09 2.96 14.76 2.15 16.5 2.15C19.58 2.15 22 4.57 22 7.65C22 11.42 18.6 14.5 13.45 19.18L12 20.5Z"
+                fill="${state === 'full' ? '#EF4444' : '#1E293B'}" stroke="#FACC15" stroke-width="1.6"/>
+              ${state === 'half' ? `
+                <clipPath id="half-${i}"><rect x="0" y="0" width="12" height="22"/></clipPath>
+                <path clip-path="url(#half-${i})" d="M12 20.5L10.55 19.18C5.4 14.5 2 11.42 2 7.65C2 4.57 4.42 2.15 7.5 2.15C9.24 2.15 10.91 2.96 12 4.24C13.09 2.96 14.76 2.15 16.5 2.15C19.58 2.15 22 4.57 22 7.65C22 11.42 18.6 14.5 13.45 19.18L12 20.5Z" fill="#EF4444"/>
+              ` : ''}
+            </svg>
+          `;
+        }
+        container.innerHTML = html;
+
+        const pctEl = document.getElementById('hud-patience-pct');
+        pctEl.textContent = `${Math.round(this.patience)}%`;
+        pctEl.className = `font-pixel text-[8px] sm:text-[9px] ${
+          this.patience > 60 ? 'text-emerald-400' : (this.patience > 35 ? 'text-triforceGold' : 'text-heartRed')
+        }`;
+      }
+
+      /* ---------- AVATAR PIXEL-ART CEO REACTIVO ---------- */
+      renderAvatar() {
+        const svg = document.getElementById('exec-avatar-svg');
+        const box = document.getElementById('exec-avatar-box');
+        const pill = document.getElementById('exec-mood-pill');
+
+        let mood = 'calm';
+        if (this.patience <= 35) mood = 'angry';
+        else if (this.patience <= 65) mood = 'impatient';
+
+        if (mood === 'calm') {
+          box.className = 'my-2 p-2 rounded-xl border-2 border-emerald-500 bg-emerald-50/90 transition-all';
+          pill.className = 'px-2 py-0.5 rounded-full bg-emerald-200 text-emerald-900 text-[10px] font-bold';
+          pill.textContent = 'TRANQUILA';
+        } else if (mood === 'impatient') {
+          box.className = 'my-2 p-2 rounded-xl border-2 border-amber-500 bg-amber-50/90 transition-all';
+          pill.className = 'px-2 py-0.5 rounded-full bg-amber-200 text-amber-900 text-[10px] font-bold';
+          pill.textContent = 'IMPACIENTE';
+        } else {
+          box.className = 'my-2 p-2 rounded-xl border-2 border-rose-600 bg-rose-50/90 transition-all';
+          pill.className = 'px-2 py-0.5 rounded-full bg-rose-200 text-rose-900 text-[10px] font-bold';
+          pill.textContent = 'FURIOSA';
+        }
+
+        const faceExtra = mood === 'calm'
+          ? `<path d="M26 36 Q32 41 38 36" fill="none" stroke="#1E293B" stroke-width="2.5" stroke-linecap="round"/>`
+          : mood === 'impatient'
+            ? `<line x1="26" y1="38" x2="38" y2="38" stroke="#1E293B" stroke-width="2.5" stroke-linecap="round"/>
+               <path d="M50 18 Q54 24 50 28 Q46 24 50 18Z" fill="#38BDF8"/>`
+            : `<path d="M25 40 Q32 34 39 40" fill="none" stroke="#B91C1C" stroke-width="2.5" stroke-linecap="round"/>
+               <line x1="22" y1="24" x2="29" y2="27" stroke="#7F1D1D" stroke-width="2.5"/>
+               <line x1="42" y1="24" x2="35" y2="27" stroke="#7F1D1D" stroke-width="2.5"/>
+               <polygon points="52,10 47,20 52,20 48,30 58,17 53,17" fill="#EF4444"/>`;
+
+        svg.innerHTML = `
+          <!-- Corona ejecutiva / cabello -->
+          <rect x="16" y="10" width="32" height="12" rx="4" fill="#1E293B"/>
+          <polygon points="24,10 28,4 32,10 36,4 40,10" fill="#FACC15" stroke="#78350F" stroke-width="1"/>
+          <!-- Rostro -->
+          <rect x="18" y="18" width="28" height="26" rx="6" fill="#FDE68A" stroke="#78350F" stroke-width="2"/>
+          <!-- Ojos -->
+          <rect x="24" y="27" width="4" height="5" rx="1" fill="#0F172A"/>
+          <rect x="36" y="27" width="4" height="5" rx="1" fill="#0F172A"/>
+          ${faceExtra}
+          <!-- Traje ejecutivo Hyrule -->
+          <path d="M12 60 L16 45 L48 45 L52 60 Z" fill="#0B3D2E" stroke="#FACC15" stroke-width="2"/>
+          <polygon points="32,45 27,54 32,60 37,54" fill="#FACC15"/>
+        `;
+      }
+
+      updateHUD() {
+        document.getElementById('hud-rupees').textContent = String(Math.max(0, this.rupees)).padStart(3, '0');
+        document.getElementById('hud-hi').textContent = String(this.hiScore).padStart(3, '0');
+        const unlockedCount = this.fragments.filter(Boolean).length;
+        document.getElementById('hud-quest-num').textContent = `RETO ${Math.min(this.currentIdx + 1, 3)}/3`;
+
+        for (let i = 0; i < 3; i++) {
+          const poly = document.getElementById(`mini-tri-${i}`);
+          poly.setAttribute('fill', this.fragments[i] ? '#FACC15' : '#334155');
+        }
+        this.renderHearts();
+      }
+
+      /* ---------- FLUJO DE MISIÓN ---------- */
+      startMission() {
+        this.audio.init();
+        this.audio.playSelect();
+        if (this.audio.musicEnabled) this.audio.startMusic();
+        this.updateAudioUI();
+
+        this.currentIdx = 0;
+        this.rupees = 0;
+        this.patience = 100;
+        this.fragments = [false, false, false];
+
+        document.getElementById('screen-title').classList.add('hidden');
+        document.getElementById('screen-end').classList.add('hidden');
+        document.getElementById('modal-feedback').classList.add('hidden');
+        document.getElementById('screen-mission').classList.remove('hidden');
+
+        this.loadChallenge(0);
+      }
+
+      returnToTitle() {
+        this.audio.playSelect();
+        clearInterval(this.timerId);
+        this.roundActive = false;
+        this.audio.setDanger(false);
+
+        document.getElementById('screen-mission').classList.add('hidden');
+        document.getElementById('screen-end').classList.add('hidden');
+        document.getElementById('modal-feedback').classList.add('hidden');
+        document.getElementById('screen-title').classList.remove('hidden');
+      }
+
+      loadChallenge(idx) {
+        this.currentIdx = idx;
+        const c = CHALLENGES[idx];
+        this.timeLeft = 60.0;
+        this.roundActive = true;
+
+        document.getElementById('mission-badge').textContent = c.badge;
+        document.getElementById('mission-subtitle').textContent = c.title;
+        document.getElementById('exec-role').textContent = c.execRole;
+        document.getElementById('mission-context').textContent = c.context;
+        document.getElementById('mission-triforce-hint').textContent = `Fragmento: ${c.fragment}`;
+        document.getElementById('mission-svg-stage').innerHTML = c.renderSVG();
+
+        const grid = document.getElementById('choices-grid');
+        grid.innerHTML = c.options.map((opt, i) => `
+          <button id="opt-btn-${i}" onclick="game.chooseOption(${i})"
+            class="choice-btn rounded-xl p-3.5 text-left flex flex-col justify-between gap-2">
+            <div class="flex items-center justify-between">
+              <span class="font-pixel text-[10px] bg-hyruleDeep text-triforceGold px-2 py-1 rounded">OPCIÓN ${opt.key}</span>
+              <span class="font-pixel text-[8px] text-amber-800">[${i + 1}]</span>
+            </div>
+            <p class="text-xs sm:text-sm font-semibold text-slate-800 leading-snug">${opt.text}</p>
+          </button>
+        `).join('');
+
+        this.updateHUD();
+        this.renderAvatar();
+        this.updateTimerUI();
+        this.startTimer();
+      }
+
+      startTimer() {
+        clearInterval(this.timerId);
+        let lastTs = performance.now();
+        this.timerId = setInterval(() => {
+          if (!this.roundActive) return;
+          const now = performance.now();
+          const dt = (now - lastTs) / 1000;
+          lastTs = now;
+
+          this.timeLeft = Math.max(0, this.timeLeft - dt);
+          // Drenaje gradual de paciencia mientras el ejecutivo espera
+          this.patience = Math.max(0, this.patience - dt * 1.1);
+
+          this.updateTimerUI();
+          this.renderHearts();
+          this.renderAvatar();
+
+          const danger = this.patience <= 35 || this.timeLeft <= 15;
+          this.audio.setDanger(danger);
+
+          if (this.timeLeft <= 0 || this.patience <= 0) {
+            this.handleTimeout();
+          }
+        }, 100);
+      }
+
+      updateTimerUI() {
+        const pct = (this.timeLeft / 60) * 100;
+        const bar = document.getElementById('timer-bar');
+        const clock = document.getElementById('timer-clock');
+        const secs = Math.ceil(this.timeLeft);
+        const mm = String(Math.floor(secs / 60)).padStart(2, '0');
+        const ss = String(secs % 60).padStart(2, '0');
+        clock.textContent = `${mm}:${ss}`;
+        bar.style.width = `${pct}%`;
+
+        if (this.timeLeft > 25) bar.className = 'h-full rounded-full bg-rupeeGreen transition-all duration-100';
+        else if (this.timeLeft > 15) bar.className = 'h-full rounded-full bg-triforceGold transition-all duration-100';
+        else bar.className = 'h-full rounded-full bg-heartRed transition-all duration-100';
+      }
+
+      chooseOption(optIdx) {
+        if (!this.roundActive) return;
+        this.roundActive = false;
+        clearInterval(this.timerId);
+        this.audio.setDanger(false);
+
+        const c = CHALLENGES[this.currentIdx];
+        const opt = c.options[optIdx];
+
+        for (let i = 0; i < 3; i++) {
+          const btn = document.getElementById(`opt-btn-${i}`);
+          if (btn) btn.disabled = true;
+        }
+
+        const arena = document.getElementById('mission-arena');
+        arena.classList.remove('shake-hit');
+        void arena.offsetWidth;
+
+        if (opt.correct) {
+          this.rupees = Math.min(300, this.rupees + opt.points);
+          this.patience = Math.min(100, this.patience + opt.patienceDelta);
+          this.fragments[this.currentIdx] = true;
+          this.audio.playSecretFound();
+        } else {
+          this.rupees = Math.max(0, this.rupees + opt.points);
+          this.patience = Math.max(5, this.patience + opt.patienceDelta);
+          arena.classList.add('shake-hit');
+          this.audio.playHitError();
+        }
+
+        this.saveHiScore(this.rupees);
+        this.updateHUD();
+        this.renderAvatar();
+
+        setTimeout(() => {
+          this.showFeedback(opt.correct, opt.points, opt.reaction, c);
+        }, 280);
+      }
+
+      handleTimeout() {
+        this.roundActive = false;
+        clearInterval(this.timerId);
+        this.audio.setDanger(false);
+        this.audio.playHitError();
+
+        const c = CHALLENGES[this.currentIdx];
+        this.rupees = Math.max(0, this.rupees - 50);
+        this.patience = Math.max(10, this.patience);
+        this.updateHUD();
+        this.showFeedback(
+          false,
+          -50,
+          '¡Se agotó el tiempo! La CEO cerró su laptop y dio por terminada la reunión.',
+          c
+        );
+      }
+
+      showFeedback(isCorrect, pointsDelta, reaction, c) {
+        const icon = document.getElementById('fb-icon');
+        const title = document.getElementById('fb-title');
+        const reactEl = document.getElementById('fb-reaction');
+        const ptsEl = document.getElementById('fb-points');
+        const citeEl = document.getElementById('fb-cite');
+        const expEl = document.getElementById('fb-explanation');
+        const nextBtn = document.getElementById('btn-fb-next');
+
+        if (isCorrect) {
+          icon.textContent = '✨';
+          icon.className = 'w-12 h-12 rounded-xl border-2 border-amber-800 flex items-center justify-center text-2xl bg-emerald-100 shrink-0';
+          title.textContent = `¡FRAGMENTO ${c.id}/3 DESBLOQUEADO!`;
+          title.className = 'font-pixel text-[10px] sm:text-xs text-hyruleForest leading-snug';
+          ptsEl.textContent = `+${pointsDelta}`;
+          ptsEl.className = 'font-pixel text-xs px-2.5 py-1.5 rounded-lg bg-emerald-100 text-emerald-800 border-2 border-emerald-500 shrink-0';
+        } else {
+          icon.textContent = '💥';
+          icon.className = 'w-12 h-12 rounded-xl border-2 border-rose-700 flex items-center justify-center text-2xl bg-rose-100 shrink-0';
+          title.textContent = '¡GOLPE DE MESA EJECUTIVO!';
+          title.className = 'font-pixel text-[10px] sm:text-xs text-rose-700 leading-snug';
+          ptsEl.textContent = `${pointsDelta}`;
+          ptsEl.className = 'font-pixel text-xs px-2.5 py-1.5 rounded-lg bg-rose-100 text-rose-800 border-2 border-rose-500 shrink-0';
+        }
+
+        reactEl.textContent = reaction;
+        citeEl.textContent = c.cite;
+        expEl.textContent = c.explanation;
+        nextBtn.textContent = this.currentIdx < CHALLENGES.length - 1
+          ? '▶ SIGUIENTE RETO'
+          : '🏆 ENTRAR A LA SALA DEL TRONO';
+
+        document.getElementById('modal-feedback').classList.remove('hidden');
+      }
+
+      nextChallenge() {
+        this.audio.playSelect();
+        document.getElementById('modal-feedback').classList.add('hidden');
+        if (this.currentIdx < CHALLENGES.length - 1) {
+          this.loadChallenge(this.currentIdx + 1);
+        } else {
+          this.showEndScreen();
+        }
+      }
+
+      showEndScreen() {
+        document.getElementById('screen-mission').classList.add('hidden');
+        document.getElementById('screen-end').classList.remove('hidden');
+
+        const count = this.fragments.filter(Boolean).length;
+        for (let i = 0; i < 3; i++) {
+          document.getElementById(`final-tri-${i}`).setAttribute('fill', this.fragments[i] ? '#FACC15' : '#CBD5E1');
+        }
+
+        document.getElementById('end-rupees').textContent = this.rupees;
+        document.getElementById('end-fragments').textContent = `${count}/3`;
+        document.getElementById('end-hi').textContent = this.hiScore;
+
+        const title = document.getElementById('end-verdict-title');
+        const desc = document.getElementById('end-verdict-desc');
+
+        if (this.rupees >= 300 && count === 3) {
+          title.textContent = '🏆 HÉROE DEL DIRECTORIO — Presupuesto Aprobado (CertiProf DSTPC)';
+          desc.textContent = '¡Trifuerza Ejecutiva completa! Dominaste el paso de lo exploratorio a lo explicativo, el Data Trailer y el Test del "¿Y qué?".';
+          this.audio.playTriforceFanfare();
+        } else if (this.rupees >= 150) {
+          title.textContent = '⚔️ ANALISTA EN ENTRENAMIENTO — Aprobación Condicionada';
+          desc.textContent = 'Buen avance, pero aún puedes afinar tu síntesis ejecutiva para evitar que la junta pierda paciencia.';
+          this.audio.playSecretFound();
+        } else {
+          title.textContent = '💀 PROPUESTA ARCHIVADA EN EL LABERINTO DE BI';
+          desc.textContent = 'El exceso de filtros, tecnicismos o datos abstractos agotó a la dirección. ¡Intenta de nuevo!';
+          this.audio.playHitError();
+        }
+      }
+    }
+
+    const game = new ExecutiveSurvivalGame();
+  </script>
+</body>
+</html>
