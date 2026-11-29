@@ -1,0 +1,2315 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="author" content="Ing. Josué Zúñiga Hernández" />
+  <title>Cognitive Overload: La Cirugía Perceptual</title>
+  <!-- Tailwind CSS vía CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Tipografía Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            navy: '#0f2e53',
+            cobalt: '#064789',
+            emeraldOk: '#10b981',
+            focusOrange: '#EA580C',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background-color: #FFFFFF;
+      color: #0f172a;
+      overflow-x: hidden;
+    }
+
+    /* Animaciones de ondas cerebrales y pulso neurocognitivo */
+    @keyframes eegScroll {
+      0% { stroke-dashoffset: 240; }
+      100% { stroke-dashoffset: 0; }
+    }
+    .eeg-wave {
+      stroke-dasharray: 240;
+      animation: eegScroll var(--eeg-speed, 1.2s) linear infinite;
+    }
+
+    @keyframes brainPulse {
+      0%, 100% { transform: scale(1); opacity: 0.9; }
+      50% { transform: scale(1.06); opacity: 1; }
+    }
+    .brain-pulse {
+      transform-origin: center;
+      animation: brainPulse var(--pulse-speed, 0.8s) ease-in-out infinite;
+    }
+
+    /* Estados interactivos en elementos SVG */
+    .svg-target {
+      cursor: pointer;
+      transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .svg-target:hover {
+      filter: drop-shadow(0 0 6px rgba(6, 71, 137, 0.45));
+    }
+
+    /* Animación de sacudida ante error cognitivo */
+    @keyframes shakeError {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-6px); }
+      40% { transform: translateX(6px); }
+      60% { transform: translateX(-4px); }
+      80% { transform: translateX(4px); }
+    }
+    .shake-error {
+      animation: shakeError 0.38s ease-in-out;
+    }
+
+    /* Animación de entrada de feedback flotante */
+    @keyframes floatUpFade {
+      0% { opacity: 0; transform: translate(-50%, 10px) scale(0.95); }
+      15% { opacity: 1; transform: translate(-50%, 0) scale(1); }
+      80% { opacity: 1; transform: translate(-50%, -14px) scale(1); }
+      100% { opacity: 0; transform: translate(-50%, -24px) scale(0.96); }
+    }
+    .toast-float {
+      animation: floatUpFade 1.8s ease-out forwards;
+    }
+
+    /* Estilo de herramienta seleccionada */
+    .tool-btn {
+      transition: all 0.2s ease;
+    }
+    .tool-btn.active {
+      background-color: #0f2e53;
+      color: #ffffff;
+      border-color: #0f2e53;
+      box-shadow: 0 6px 16px -4px rgba(15, 46, 83, 0.35);
+      transform: translateY(-2px);
+    }
+    .tool-btn.active .tool-shortcut {
+      background-color: rgba(255, 255, 255, 0.2);
+      color: #ffffff;
+    }
+
+    /* Transición suave para cambios SVG */
+    svg path, svg line, svg rect, svg circle, svg g, svg text {
+      transition: fill 0.4s ease, stroke 0.4s ease, stroke-width 0.35s ease, opacity 0.4s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), r 0.4s ease;
+    }
+
+    /* Ecualizador visual animado (3 barras) para el botón de Música */
+    @keyframes eqBounce {
+      0%, 100% { transform: scaleY(0.3); }
+      50% { transform: scaleY(1); }
+    }
+    .eq-bar {
+      transform-origin: bottom;
+      transform: scaleY(0.3);
+      transition: background-color 0.3s ease;
+    }
+    .eq-playing .eq-bar-1 {
+      animation: eqBounce 0.65s ease-in-out infinite;
+    }
+    .eq-playing .eq-bar-2 {
+      animation: eqBounce 0.5s ease-in-out 0.15s infinite;
+    }
+    .eq-playing .eq-bar-3 {
+      animation: eqBounce 0.75s ease-in-out 0.3s infinite;
+    }
+
+    /* Slider compacto de volumen */
+    input[type="range"].vol-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 4px;
+      border-radius: 999px;
+      background: #cbd5e1;
+      outline: none;
+    }
+    input[type="range"].vol-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 12px;
+      height: 12px;
+      border-radius: 999px;
+      background: #0f2e53;
+      cursor: pointer;
+      border: 2px solid #ffffff;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.3);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-white text-slate-900 select-none">
+
+  <!-- ==================== BARRA SUPERIOR (HEADER) ==================== -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200 px-4 py-3">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
+      <!-- Marca y Título -->
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-navy text-white flex items-center justify-center shadow-sm shrink-0">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="text-sm sm:text-base font-extrabold tracking-tight text-navy leading-tight">
+            COGNITIVE OVERLOAD
+          </h1>
+          <p class="text-[11px] sm:text-xs font-medium text-slate-500">
+            La Cirugía Perceptual · Laboratorio de Data Storytelling
+          </p>
+        </div>
+      </div>
+
+      <!-- Indicador / Selector de Niveles (1 al 4) -->
+      <nav aria-label="Niveles" class="flex items-center gap-1.5 bg-slate-100 p-1 rounded-xl border border-slate-200">
+        <button onclick="game.jumpToLevel(0)" id="nav-lvl-0" class="lvl-pill px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-all">N1</button>
+        <button onclick="game.jumpToLevel(1)" id="nav-lvl-1" class="lvl-pill px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-all">N2</button>
+        <button onclick="game.jumpToLevel(2)" id="nav-lvl-2" class="lvl-pill px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-all">N3</button>
+        <button onclick="game.jumpToLevel(3)" id="nav-lvl-3" class="lvl-pill px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-all">N4</button>
+      </nav>
+
+      <!-- Temporizador y Controles -->
+      <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+        <div id="timer-box" class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-slate-50 border border-slate-200">
+          <svg class="w-4 h-4 text-cobalt" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+          </svg>
+          <span id="timer-display" class="font-mono text-sm font-bold text-navy tabular-nums">00:45</span>
+        </div>
+
+        <button id="btn-pause" onclick="game.togglePause()" title="Pausar / Reanudar"
+          class="p-2 rounded-xl bg-slate-50 hover:bg-slate-100 border border-slate-200 text-slate-700 transition">
+          <svg id="icon-pause" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10 9v6m4-6v6"/>
+          </svg>
+        </button>
+
+        <button id="btn-reset" onclick="game.retryLevel()" title="Reiniciar Nivel Actual"
+          class="p-2 rounded-xl bg-slate-50 hover:bg-slate-100 border border-slate-200 text-slate-700 transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+          </svg>
+        </button>
+
+        <!-- Control de Música Adaptativa + Ecualizador + Volumen -->
+        <div class="flex items-center gap-1.5 px-2 py-1 rounded-xl bg-slate-50 border border-slate-200">
+          <button id="btn-music" onclick="game.toggleMusic()" title="Activar / Desactivar Música Adaptativa"
+            class="flex items-center gap-1.5 px-1.5 py-0.5 rounded-lg hover:bg-slate-200/70 text-navy transition">
+            <div id="music-eq" class="flex items-end gap-[2px] h-3.5 w-3.5">
+              <span class="eq-bar eq-bar-1 w-[3px] h-full rounded-full bg-cobalt"></span>
+              <span class="eq-bar eq-bar-2 w-[3px] h-full rounded-full bg-cobalt"></span>
+              <span class="eq-bar eq-bar-3 w-[3px] h-full rounded-full bg-cobalt"></span>
+            </div>
+            <span id="music-label" class="text-[11px] font-bold hidden sm:inline">Música</span>
+          </button>
+          <input id="music-volume" type="range" min="0" max="100" value="35"
+            oninput="game.setMusicVolume(this.value)"
+            title="Volumen de Música"
+            class="vol-slider w-12 sm:w-16 hidden xs:block sm:block" />
+        </div>
+
+        <!-- Control Independiente de SFX -->
+        <button id="btn-sfx" onclick="game.toggleSfx()" title="Activar / Silenciar Efectos de Sonido (SFX)"
+          class="flex items-center gap-1 px-2 py-1.5 rounded-xl bg-slate-50 hover:bg-slate-100 border border-slate-200 text-slate-700 transition">
+          <svg id="icon-sound-on" class="w-4 h-4 text-cobalt" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/>
+          </svg>
+          <svg id="icon-sound-off" class="w-4 h-4 hidden text-rose-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15zM17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2"/>
+          </svg>
+          <span class="text-[11px] font-bold hidden md:inline">SFX</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== PANEL PRINCIPAL (2 COLUMNAS) ==================== -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 py-4 grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
+
+    <!-- COLUMNA IZQUIERDA (65% -> 8 cols): ÁREA DEL PACIENTE -->
+    <section id="patient-panel" class="lg:col-span-8 bg-[#F8FAFC] border border-slate-200 rounded-2xl p-4 sm:p-5 flex flex-col relative shadow-sm">
+      <!-- Encabezado del Caso -->
+      <div class="flex flex-wrap items-start justify-between gap-2 mb-3 pb-3 border-b border-slate-200">
+        <div>
+          <div class="flex items-center gap-2">
+            <span id="level-badge" class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-navy/10 text-navy">
+              Nivel 1 de 4
+            </span>
+            <span id="level-focus" class="text-xs font-medium text-cobalt">
+              Foco: Proximidad y Limpieza Básica
+            </span>
+          </div>
+          <h2 id="level-title" class="text-lg sm:text-xl font-bold text-slate-900 mt-1">
+            El Laberinto Spaghetti
+          </h2>
+        </div>
+
+        <!-- Indicador de Herramienta Activa -->
+        <div class="flex items-center gap-2 bg-white px-3 py-1.5 rounded-xl border border-slate-200 shadow-xs">
+          <span class="text-[11px] uppercase tracking-wider font-semibold text-slate-400">Bisturí activo:</span>
+          <span id="active-tool-badge" class="text-xs font-bold text-navy flex items-center gap-1">
+            ✂️ Podar Ruido
+          </span>
+        </div>
+      </div>
+
+      <!-- Contenedor Interactivo del Paciente (SVG o Tabla) -->
+      <div id="patient-stage-wrapper" class="flex-1 bg-white rounded-xl border border-slate-200 p-3 sm:p-4 flex flex-col justify-center items-center relative min-h-[360px] sm:min-h-[420px] overflow-hidden">
+        <!-- Toast flotante de feedback -->
+        <div id="toast-container" class="pointer-events-none absolute top-4 left-1/2 z-20"></div>
+
+        <!-- Escenario Dinámico -->
+        <div id="patient-stage" class="w-full h-full flex items-center justify-center">
+          <!-- Se renderiza dinámicamente por nivel -->
+        </div>
+
+        <!-- Overlay de Pausa -->
+        <div id="pause-overlay" class="hidden absolute inset-0 bg-white/90 backdrop-blur-xs z-20 flex flex-col items-center justify-center p-6 text-center rounded-xl">
+          <div class="w-12 h-12 rounded-2xl bg-navy/10 text-navy flex items-center justify-center mb-3">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M10 9v6m4-6v6"/>
+            </svg>
+          </div>
+          <h3 class="text-lg font-bold text-navy">Cirugía en Pausa</h3>
+          <p class="text-sm text-slate-500 mt-1 mb-4">El cronómetro de la Junta Directiva está detenido.</p>
+          <button onclick="game.togglePause()" class="px-5 py-2.5 rounded-xl bg-navy hover:bg-cobalt text-white text-sm font-semibold shadow-sm transition">
+            Reanudar Intervención
+          </button>
+        </div>
+      </div>
+
+      <!-- Barra de Acción Contextual (ej. Botón Trampa en Nivel 3 o Atajo de Calibración en Nivel 2) -->
+      <div id="contextual-actions" class="mt-3 hidden flex-wrap items-center justify-between gap-2 bg-white border border-slate-200 rounded-xl px-3.5 py-2.5">
+        <!-- Se inyecta dinámicamente según nivel -->
+      </div>
+    </section>
+
+    <!-- COLUMNA DERECHA (35% -> 4 cols): MONITOR NEUROCOGNITIVO -->
+    <aside class="lg:col-span-4 bg-[#F8FAFC] border border-slate-200 rounded-2xl p-4 sm:p-5 flex flex-col gap-4 shadow-sm">
+      <!-- Encabezado Monitor -->
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span id="live-dot" class="w-2.5 h-2.5 rounded-full bg-rose-500 animate-pulse"></span>
+          <h3 class="text-xs font-bold uppercase tracking-wider text-slate-600">
+            Monitor Neurocognitivo (CEO)
+          </h3>
+        </div>
+        <span id="neuro-state-tag" class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-rose-100 text-rose-700">
+          CRÍTICO
+        </span>
+      </div>
+
+      <!-- Visualización SVG de Cerebro + Onda EEG -->
+      <div id="brain-monitor-card" class="bg-white border border-slate-200 rounded-xl p-3 flex items-center gap-3">
+        <!-- Cerebro SVG animado -->
+        <div class="w-16 h-16 shrink-0 flex items-center justify-center rounded-xl bg-slate-50 border border-slate-100">
+          <svg id="brain-svg" viewBox="0 0 64 64" class="w-13 h-13 brain-pulse" style="--pulse-speed: 0.7s;">
+            <path id="brain-path" d="M22 14c-5.5 0-10 4.2-10 9.5 0 2.1.7 4 1.9 5.6C11.6 30.8 10 33.6 10 36.8c0 5 3.8 9.1 8.8 9.6 1.3 3.3 4.5 5.6 8.2 5.6 2.2 0 4.2-.8 5-2.1.8 1.3 2.8 2.1 5 2.1 3.7 0 6.9-2.3 8.2-5.6 5-.5 8.8-4.6 8.8-9.6 0-3.2-1.6-6-3.9-7.7 1.2-1.6 1.9-3.5 1.9-5.6 0-5.3-4.5-9.5-10-9.5-2.7 0-5.1 1-6.9 2.7-.8.7-1.9.7-2.7 0-1.8-1.7-4.2-2.7-6.9-2.7H22z"
+              fill="#FEE2E2" stroke="#EF4444" stroke-width="2.5" stroke-linejoin="round"/>
+            <path d="M32 18v30M23 24c2 0 4 1.5 4 3.5M41 24c-2 0-4 1.5-4 3.5M20 35c3 0 5 1.5 5 4M44 35c-3 0-5 1.5-5 4"
+              fill="none" stroke="#EF4444" stroke-width="2" stroke-linecap="round" id="brain-sulci"/>
+          </svg>
+        </div>
+
+        <!-- Onda EEG -->
+        <div class="flex-1 min-w-0">
+          <div class="flex items-center justify-between text-[11px] font-semibold text-slate-500 mb-1">
+            <span>Actividad Sistema 2</span>
+            <span id="eeg-hz" class="font-mono text-rose-600">38 Hz (Saturado)</span>
+          </div>
+          <svg viewBox="0 0 200 44" class="w-full h-11 bg-slate-50 rounded-lg border border-slate-100">
+            <path id="eeg-path" class="eeg-wave" fill="none" stroke="#EF4444" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"
+              d="M0 22 L12 22 L18 6 L24 38 L30 10 L36 34 L42 22 L54 22 L60 4 L66 40 L72 12 L78 32 L84 22 L98 22 L104 6 L110 38 L116 8 L122 36 L128 22 L144 22 L150 5 L156 39 L162 12 L168 32 L174 22 L200 22"/>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Barra de Carga Cognitiva -->
+      <div class="bg-white border border-slate-200 rounded-xl p-3.5">
+        <div class="flex items-baseline justify-between mb-1.5">
+          <span class="text-xs font-bold text-slate-700">CARGA COGNITIVA</span>
+          <span id="load-percent" class="text-2xl font-extrabold font-mono text-rose-600 tabular-nums">90%</span>
+        </div>
+        <div class="w-full h-3.5 bg-slate-100 rounded-full overflow-hidden border border-slate-200">
+          <div id="load-bar" class="h-full rounded-full transition-all duration-500 bg-rose-500" style="width: 90%;"></div>
+        </div>
+        <p id="load-status-text" class="text-xs font-semibold text-rose-600 mt-2 leading-snug">
+          Sobrecarga del Sistema 2 / Riesgo de Rechazo Semmelweis
+        </p>
+      </div>
+
+      <!-- Batería de Paciencia del CEO -->
+      <div class="bg-white border border-slate-200 rounded-xl p-3">
+        <div class="flex items-center justify-between mb-1.5">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Batería de Paciencia del CEO</span>
+          <span id="patience-percent" class="text-xs font-bold font-mono text-navy">100%</span>
+        </div>
+        <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+          <div id="patience-bar" class="h-full rounded-full transition-all duration-300 bg-cobalt" style="width: 100%;"></div>
+        </div>
+      </div>
+
+      <!-- Burbuja de Diálogo del CEO -->
+      <div class="bg-white border border-slate-200 rounded-xl p-3.5 relative">
+        <div class="flex items-start gap-3">
+          <div id="ceo-avatar" class="w-10 h-10 rounded-full bg-rose-100 border border-rose-200 flex items-center justify-center text-lg shrink-0">
+            😤
+          </div>
+          <div class="min-w-0">
+            <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Directora Ejecutiva (CEO)</p>
+            <p id="ceo-quote" class="text-xs sm:text-sm font-medium text-slate-800 mt-0.5 leading-relaxed">
+              "¡Demasiados colores y líneas cruzadas! Me duele la cabeza, ¿qué se supone que debo mirar?"
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Checklist Discreto de Objetivos Quirúrgicos -->
+      <div class="bg-white border border-slate-200 rounded-xl p-3.5 flex-1">
+        <h4 class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2">
+          Protocolo Quirúrgico del Nivel
+        </h4>
+        <ul id="objectives-list" class="space-y-2 text-xs text-slate-600">
+          <!-- Generado dinámicamente -->
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <!-- ==================== BARRA INFERIOR (CAJA DE HERRAMIENTAS) ==================== -->
+  <footer class="sticky bottom-0 z-20 bg-white/95 backdrop-blur border-t border-slate-200 px-4 py-3">
+    <div class="max-w-7xl mx-auto">
+      <div class="flex items-center justify-between mb-2">
+        <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">
+          Caja de Herramientas del Storyteller (Atajos 1–5)
+        </span>
+        <span id="tool-hint-text" class="text-xs text-slate-500 hidden sm:inline">
+          Elimina marcos pesados, cuadrículas densas, fondos degradados o falso 3D.
+        </span>
+      </div>
+
+      <div class="grid grid-cols-2 sm:grid-cols-5 gap-2">
+        <button onclick="game.selectTool('declutter')" id="tool-declutter" data-tool="declutter"
+          title="Elimina marcos, cuadrículas, fondos degradados y efectos 3D"
+          class="tool-btn active flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-left">
+          <div class="flex items-center gap-2 min-w-0">
+            <span class="text-base">✂️</span>
+            <span class="text-xs font-bold truncate">Podar Ruido</span>
+          </div>
+          <span class="tool-shortcut text-[10px] font-mono font-bold px-1.5 py-0.5 rounded bg-slate-200 text-slate-600">1</span>
+        </button>
+
+        <button onclick="game.selectTool('grayout')" id="tool-grayout" data-tool="grayout"
+          title="Envía series o puntos secundarios a gris neutro"
+          class="tool-btn flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-left">
+          <div class="flex items-center gap-2 min-w-0">
+            <span class="text-base">🔘</span>
+            <span class="text-xs font-bold truncate">Neutralizar a Gris</span>
+          </div>
+          <span class="tool-shortcut text-[10px] font-mono font-bold px-1.5 py-0.5 rounded bg-slate-200 text-slate-600">2</span>
+        </button>
+
+        <button onclick="game.selectTool('focus')" id="tool-focus" data-tool="focus"
+          title="Aplica color de acento pre-atentivo y tamaño/grosor al dato clave"
+          class="tool-btn flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-left">
+          <div class="flex items-center gap-2 min-w-0">
+            <span class="text-base">🎯</span>
+            <span class="text-xs font-bold truncate">Foco Pre-atentivo</span>
+          </div>
+          <span class="tool-shortcut text-[10px] font-mono font-bold px-1.5 py-0.5 rounded bg-slate-200 text-slate-600">3</span>
+        </button>
+
+        <button onclick="game.selectTool('label')" id="tool-label" data-tool="label"
+          title="Elimina leyendas separadas y coloca rótulos directos (Ley de Proximidad)"
+          class="tool-btn flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-left">
+          <div class="flex items-center gap-2 min-w-0">
+            <span class="text-base">🏷️</span>
+            <span class="text-xs font-bold truncate">Etiquetado Directo</span>
+          </div>
+          <span class="tool-shortcut text-[10px] font-mono font-bold px-1.5 py-0.5 rounded bg-slate-200 text-slate-600">4</span>
+        </button>
+
+        <button onclick="game.selectTool('annotate')" id="tool-annotate" data-tool="annotate"
+          title="Inyecta anotaciones observacionales/aditivas o calibra ejes críticos"
+          class="tool-btn col-span-2 sm:col-span-1 flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-left">
+          <div class="flex items-center gap-2 min-w-0">
+            <span class="text-base">📝</span>
+            <span class="text-xs font-bold truncate">Anotación Dual</span>
+          </div>
+          <span class="tool-shortcut text-[10px] font-mono font-bold px-1.5 py-0.5 rounded bg-slate-200 text-slate-600">5</span>
+        </button>
+      </div>
+
+      <!-- Pie de página fijo con autoría -->
+      <div class="mt-2.5 pt-2 border-t border-slate-100 flex items-center justify-center text-center">
+        <p class="text-[11px] text-slate-500 font-medium tracking-tight">
+          Cognitive Overload: La Cirugía Perceptual · <span class="font-bold text-navy">Creado por Ing. Josué Zúñiga Hernández</span>
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== MODALES DEL JUEGO ==================== -->
+
+  <!-- 1. Modal de Bienvenida (Briefing 1 clic) -->
+  <div id="modal-welcome" class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-lg w-full p-6 sm:p-7 shadow-2xl border border-slate-200">
+      <div class="flex items-center gap-3 mb-4">
+        <div class="w-12 h-12 rounded-2xl bg-navy text-white flex items-center justify-center text-2xl shadow-sm">
+          🧠
+        </div>
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-cobalt">Simulador de Data Storytelling</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-navy leading-tight">Cognitive Overload</h2>
+          <p class="text-xs font-semibold text-slate-500">La Cirugía Perceptual</p>
+        </div>
+      </div>
+
+      <p class="text-sm text-slate-600 leading-relaxed mb-4">
+        Eres el <strong>Cirujano Perceptual</strong> frente a la Junta Directiva. Tu paciente es la mente de la CEO, saturada por gráficos mal diseñados que sobrecargan su memoria de trabajo (Sistema 2).
+      </p>
+
+      <div class="bg-[#F8FAFC] border border-slate-200 rounded-xl p-4 space-y-2.5 text-xs text-slate-700 mb-6">
+        <div class="flex items-start gap-2.5">
+          <span class="font-bold text-cobalt">01.</span>
+          <p>Selecciona la herramienta adecuada en la barra inferior y haz clic directo sobre los elementos del gráfico para operar.</p>
+        </div>
+        <div class="flex items-start gap-2.5">
+          <span class="font-bold text-emeraldOk">02.</span>
+          <p>Reduce la <strong>Carga Cognitiva por debajo del 30%</strong> para abrir el <em>Carril Rápido</em> y lograr Acoplamiento Neuronal.</p>
+        </div>
+        <div class="flex items-start gap-2.5">
+          <span class="font-bold text-rose-600">03.</span>
+          <p>Tienes <strong>45 segundos por nivel</strong>. Si la carga llega al 100% o se acaba el tiempo, la CEO sufrirá el <em>Reflejo de Semmelweis</em> y rechazará la propuesta.</p>
+        </div>
+      </div>
+
+      <button onclick="game.startGame()" class="w-full py-3.5 rounded-xl bg-navy hover:bg-cobalt text-white font-bold text-sm shadow-md transition flex items-center justify-center gap-2">
+        <span>Entrar al Quirófano de Datos</span>
+        <span>→</span>
+      </button>
+
+      <!-- Crédito de autoría en bienvenida -->
+      <div class="mt-4 pt-3.5 border-t border-slate-100 flex items-center justify-center gap-2 text-xs text-slate-500">
+        <span class="w-1.5 h-1.5 rounded-full bg-cobalt"></span>
+        <span>Creado por <strong class="font-bold text-navy">Ing. Josué Zúñiga Hernández</strong></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. Modal de Informe Post-Operatorio (Victoria de Nivel) -->
+  <div id="modal-postop" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl border border-slate-200">
+      <div class="flex items-center gap-3 mb-3">
+        <div class="w-11 h-11 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center text-xl font-bold">
+          ✓
+        </div>
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-600">Acoplamiento Neuronal Logrado</span>
+          <h3 id="postop-title" class="text-lg font-extrabold text-navy">Informe Post-Operatorio</h3>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-3 gap-2 my-4">
+        <div class="bg-[#F8FAFC] border border-slate-200 rounded-xl p-2.5 text-center">
+          <p class="text-[10px] font-bold uppercase text-slate-400">Carga Final</p>
+          <p id="postop-load" class="text-lg font-extrabold text-emerald-600 font-mono">20%</p>
+        </div>
+        <div class="bg-[#F8FAFC] border border-slate-200 rounded-xl p-2.5 text-center">
+          <p class="text-[10px] font-bold uppercase text-slate-400">Tiempo</p>
+          <p id="postop-time" class="text-lg font-extrabold text-navy font-mono">18s</p>
+        </div>
+        <div class="bg-[#F8FAFC] border border-slate-200 rounded-xl p-2.5 text-center">
+          <p class="text-[10px] font-bold uppercase text-slate-400">Errores</p>
+          <p id="postop-errors" class="text-lg font-extrabold text-cobalt font-mono">0</p>
+        </div>
+      </div>
+
+      <div class="bg-emerald-50/70 border border-emerald-200 rounded-xl p-4 mb-5">
+        <p class="text-[11px] font-bold uppercase tracking-wider text-emerald-700 mb-1" id="postop-principle-title">
+          Principio Aplicado
+        </p>
+        <p id="postop-principle-desc" class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+          Explicación técnica.
+        </p>
+      </div>
+
+      <button id="postop-next-btn" onclick="game.nextLevel()" class="w-full py-3 rounded-xl bg-navy hover:bg-cobalt text-white font-bold text-sm shadow-sm transition">
+        Siguiente Paciente →
+      </button>
+    </div>
+  </div>
+
+  <!-- 3. Modal de Rechazo (Reflejo de Semmelweis) -->
+  <div id="modal-fail" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-rose-200">
+      <div class="flex items-center gap-3 mb-3">
+        <div class="w-11 h-11 rounded-2xl bg-rose-100 text-rose-600 flex items-center justify-center text-xl">
+          ⚠️
+        </div>
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-rose-600">Propuesta Rechazada</span>
+          <h3 class="text-lg font-extrabold text-slate-900">Reflejo de Semmelweis</h3>
+        </div>
+      </div>
+
+      <p id="fail-reason" class="text-sm text-slate-600 leading-relaxed mb-4">
+        La carga cognitiva alcanzó el 100%. La Junta Directiva activó su sesgo de confirmación y archivó tu recomendación.
+      </p>
+
+      <div class="bg-rose-50 border border-rose-200 rounded-xl p-3.5 mb-5">
+        <p id="fail-quote" class="text-xs italic text-rose-900 font-medium">
+          "Esto es demasiado confuso. Mejor sigamos haciendo las cosas como siempre. Reunión terminada." — CEO
+        </p>
+      </div>
+
+      <button onclick="game.retryLevel()" class="w-full py-3 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-sm shadow-sm transition">
+        Reintentar Cirugía del Nivel
+      </button>
+    </div>
+  </div>
+
+  <!-- 4. Modal de Victoria Final -->
+  <div id="modal-victory" class="hidden fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-lg w-full p-6 sm:p-7 shadow-2xl border border-emerald-200 text-center">
+      <div class="w-16 h-16 mx-auto rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center text-3xl mb-3 shadow-xs">
+        🏆
+      </div>
+      <span class="text-xs font-bold uppercase tracking-wider text-emerald-600">Presupuesto Aprobado · Junta Directiva Convencida</span>
+      <h2 class="text-2xl font-extrabold text-navy mt-1">¡Maestro de la Cirugía Perceptual!</h2>
+      <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+        Has completado los 4 casos clínicos de Data Storytelling, transformando datos saturados en decisiones ejecutivas de alta claridad.
+      </p>
+
+      <div class="grid grid-cols-3 gap-2.5 my-5">
+        <div class="bg-[#F8FAFC] border border-slate-200 rounded-xl p-3">
+          <p class="text-[10px] font-bold uppercase text-slate-400">Tiempo Total</p>
+          <p id="final-time" class="text-xl font-extrabold text-navy font-mono mt-0.5">0s</p>
+        </div>
+        <div class="bg-[#F8FAFC] border border-slate-200 rounded-xl p-3">
+          <p class="text-[10px] font-bold uppercase text-slate-400">Precisión</p>
+          <p id="final-accuracy" class="text-xl font-extrabold text-emerald-600 font-mono mt-0.5">100%</p>
+        </div>
+        <div class="bg-[#F8FAFC] border border-slate-200 rounded-xl p-3">
+          <p class="text-[10px] font-bold uppercase text-slate-400">Carga Media</p>
+          <p id="final-avg-load" class="text-xl font-extrabold text-cobalt font-mono mt-0.5">16%</p>
+        </div>
+      </div>
+
+      <!-- Firma de autoría en certificado de victoria -->
+      <div class="mb-5 py-2.5 px-4 rounded-xl bg-slate-50 border border-slate-200/80 text-xs text-slate-600">
+        Diseñado y creado por <strong class="font-bold text-navy">Ing. Josué Zúñiga Hernández</strong>
+      </div>
+
+      <button onclick="game.restartAll()" class="w-full py-3.5 rounded-xl bg-navy hover:bg-cobalt text-white font-bold text-sm shadow-md transition">
+        Iniciar Nueva Sesión
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== LÓGICA JAVASCRIPT ==================== -->
+  <script>
+    /**
+     * MOTOR DE AUDIO Y MÚSICA ADAPTATIVA SINTETIZADA (Web Audio API)
+     * - Compresor maestro para evitar saturación.
+     * - Buses independientes para SFX y Música de Fondo.
+     * - Secuenciador procedural que adapta BPM, armonía, filtro e instrumentación
+     *   en tiempo real según la Carga Cognitiva (Rojo >70%, Amarillo 40-70%, Verde <40%).
+     */
+    class SoundEngine {
+      constructor() {
+        this.ctx = null;
+        this.compressor = null;
+        this.sfxGain = null;
+        this.musicGain = null;
+        this.musicFilter = null;
+
+        this.sfxMuted = false;
+        this.musicEnabled = true;
+        this.musicVolume = 0.35; // 35% por defecto (cómodo y no invasivo)
+        this.isMusicPlaying = false;
+        this.isPaused = false;
+
+        this.mood = 'red'; // 'red' | 'yellow' | 'green'
+        this.stepIndex = 0;
+        this.seqTimer = null;
+
+        // Progresiones armónicas (frecuencias en Hz) por estado neurocognitivo
+        this.moodConfigs = {
+          // Rojo (>70%): 116 BPM, thriller quirúrgico elegante, acordes menores/suspendidos, pulso tenso
+          red: {
+            bpm: 116,
+            filterFreq: 950,
+            chords: [
+              { bass: 73.42, pad: [293.66, 349.23, 440.00, 523.25], arp: [293.66, 349.23, 440.00, 329.63] }, // Dm9
+              { bass: 58.27, pad: [233.08, 293.66, 349.23, 440.00], arp: [233.08, 293.66, 349.23, 440.00] }, // Bbmaj7
+              { bass: 98.00, pad: [196.00, 233.08, 293.66, 349.23], arp: [293.66, 349.23, 392.00, 349.23] }, // Gm7
+              { bass: 110.00, pad: [220.00, 293.66, 329.63, 392.00], arp: [329.63, 293.66, 261.63, 220.00] } // A7sus4
+            ]
+          },
+          // Amarillo (40%-70%): 98 BPM, ritmo enfocado y analítico con arpegio estable
+          yellow: {
+            bpm: 98,
+            filterFreq: 1550,
+            chords: [
+              { bass: 73.42, pad: [293.66, 349.23, 440.00, 523.25], arp: [293.66, 440.00, 523.25, 440.00] }, // Dm7
+              { bass: 82.41, pad: [261.63, 329.63, 392.00, 493.88], arp: [329.63, 392.00, 523.25, 392.00] }, // C/E
+              { bass: 87.31, pad: [261.63, 349.23, 440.00, 523.25], arp: [349.23, 440.00, 523.25, 659.25] }, // Fmaj7
+              { bass: 98.00, pad: [293.66, 392.00, 523.25, 587.33], arp: [392.00, 523.25, 587.33, 523.25] }  // Gsus4
+            ]
+          },
+          // Verde (<40%): 84 BPM, Carril Rápido, acordes mayores cálidos, pads cristalinos y marimba/EP suave
+          green: {
+            bpm: 84,
+            filterFreq: 2400,
+            chords: [
+              { bass: 65.41, pad: [261.63, 329.63, 392.00, 493.88], arp: [523.25, 659.25, 783.99, 587.33] }, // Cmaj9
+              { bass: 87.31, pad: [261.63, 349.23, 440.00, 523.25], arp: [523.25, 659.25, 698.46, 523.25] }, // Fmaj7
+              { bass: 110.00, pad: [220.00, 261.63, 329.63, 392.00], arp: [493.88, 523.25, 659.25, 783.99] }, // Am9
+              { bass: 98.00, pad: [246.94, 293.66, 392.00, 440.00], arp: [587.33, 659.25, 783.99, 659.25] }  // G6
+            ]
+          }
+        };
+      }
+
+      init() {
+        if (!this.ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return;
+          this.ctx = new AudioCtx();
+
+          // Compresor maestro suave para sonido limpio y profesional
+          this.compressor = this.ctx.createDynamicsCompressor();
+          this.compressor.threshold.setValueAtTime(-16, this.ctx.currentTime);
+          this.compressor.knee.setValueAtTime(24, this.ctx.currentTime);
+          this.compressor.ratio.setValueAtTime(6, this.ctx.currentTime);
+          this.compressor.attack.setValueAtTime(0.005, this.ctx.currentTime);
+          this.compressor.release.setValueAtTime(0.2, this.ctx.currentTime);
+          this.compressor.connect(this.ctx.destination);
+
+          // Bus SFX
+          this.sfxGain = this.ctx.createGain();
+          this.sfxGain.gain.setValueAtTime(this.sfxMuted ? 0 : 1, this.ctx.currentTime);
+          this.sfxGain.connect(this.compressor);
+
+          // Bus Música -> Filtro paso-bajo adaptativo -> Compresor
+          this.musicFilter = this.ctx.createBiquadFilter();
+          this.musicFilter.type = 'lowpass';
+          this.musicFilter.frequency.setValueAtTime(this.moodConfigs[this.mood].filterFreq, this.ctx.currentTime);
+          this.musicFilter.Q.setValueAtTime(0.8, this.ctx.currentTime);
+
+          this.musicGain = this.ctx.createGain();
+          this.musicGain.gain.setValueAtTime(0.0001, this.ctx.currentTime);
+          this.musicGain.connect(this.musicFilter);
+          this.musicFilter.connect(this.compressor);
+        }
+        if (this.ctx && this.ctx.state === 'suspended') {
+          this.ctx.resume();
+        }
+      }
+
+      /* ---------- CONTROL DE MÚSICA ADAPTATIVA ---------- */
+      startMusic() {
+        this.init();
+        if (!this.ctx || !this.musicEnabled) return;
+        if (this.isMusicPlaying) {
+          this.updateMusicGain();
+          return;
+        }
+        this.isMusicPlaying = true;
+        this.updateMusicGain();
+        this.scheduleStep();
+      }
+
+      stopMusic() {
+        this.isMusicPlaying = false;
+        if (this.seqTimer) {
+          clearTimeout(this.seqTimer);
+          this.seqTimer = null;
+        }
+        if (this.ctx && this.musicGain) {
+          this.musicGain.gain.setTargetAtTime(0.0001, this.ctx.currentTime, 0.12);
+        }
+      }
+
+      setMusicMood(cognitiveLoad) {
+        const nextMood = cognitiveLoad > 70 ? 'red' : (cognitiveLoad >= 40 ? 'yellow' : 'green');
+        if (nextMood === this.mood) return;
+        this.mood = nextMood;
+        if (this.ctx && this.musicFilter) {
+          const targetFreq = this.moodConfigs[nextMood].filterFreq;
+          this.musicFilter.frequency.setTargetAtTime(targetFreq, this.ctx.currentTime, 0.45);
+        }
+      }
+
+      setMusicVolume(val01) {
+        this.musicVolume = Math.max(0, Math.min(1, val01));
+        this.updateMusicGain();
+      }
+
+      setMusicPaused(paused) {
+        this.isPaused = paused;
+        this.updateMusicGain();
+      }
+
+      duckMusic(durationSec = 1.2) {
+        if (!this.ctx || !this.musicGain || !this.isMusicPlaying || this.isPaused) return;
+        const now = this.ctx.currentTime;
+        const base = this.musicEnabled ? this.musicVolume * 0.48 : 0.0001;
+        this.musicGain.gain.setTargetAtTime(base * 0.25, now, 0.06);
+        this.musicGain.gain.setTargetAtTime(base, now + durationSec, 0.35);
+      }
+
+      updateMusicGain() {
+        if (!this.ctx || !this.musicGain) return;
+        const target = (this.musicEnabled && this.isMusicPlaying && !this.isPaused)
+          ? Math.max(0.0001, this.musicVolume * 0.48)
+          : 0.0001;
+        this.musicGain.gain.setTargetAtTime(target, this.ctx.currentTime, 0.15);
+      }
+
+      scheduleStep() {
+        if (!this.isMusicPlaying) return;
+        const cfg = this.moodConfigs[this.mood];
+        const stepMs = (60 / cfg.bpm / 2) * 1000; // corcheas
+
+        if (!this.isPaused && this.musicEnabled && this.ctx && this.ctx.state === 'running') {
+          this.playMusicStep(this.stepIndex, cfg);
+          this.stepIndex = (this.stepIndex + 1) % 32; // 4 compases de 8 corcheas
+        }
+
+        this.seqTimer = setTimeout(() => this.scheduleStep(), stepMs);
+      }
+
+      playMusicStep(step, cfg) {
+        const now = this.ctx.currentTime;
+        const bar = Math.floor(step / 8); // 0..3
+        const beatInBar = step % 8;       // 0..7
+        const chord = cfg.chords[bar];
+        const stepSec = 60 / cfg.bpm / 2;
+
+        // 1. Pad armónico suave al inicio de cada compás
+        if (beatInBar === 0) {
+          const padDur = stepSec * 7.8;
+          chord.pad.forEach((freq) => {
+            const osc = this.ctx.createOscillator();
+            const g = this.ctx.createGain();
+            osc.type = this.mood === 'green' ? 'sine' : 'triangle';
+            osc.frequency.setValueAtTime(freq, now);
+            const peak = this.mood === 'green' ? 0.065 : 0.045;
+            g.gain.setValueAtTime(0.0001, now);
+            g.gain.linearRampToValueAtTime(peak, now + 0.35);
+            g.gain.setValueAtTime(peak * 0.85, now + padDur - 0.5);
+            g.gain.exponentialRampToValueAtTime(0.0001, now + padDur);
+            osc.connect(g);
+            g.connect(this.musicGain);
+            osc.start(now);
+            osc.stop(now + padDur + 0.05);
+          });
+        }
+
+        // 2. Bajo pulsante según estado
+        const bassTrigger =
+          (this.mood === 'red' && (beatInBar % 2 === 0 || beatInBar === 5)) ||
+          (this.mood === 'yellow' && (beatInBar === 0 || beatInBar === 4)) ||
+          (this.mood === 'green' && beatInBar === 0);
+
+        if (bassTrigger) {
+          const osc = this.ctx.createOscillator();
+          const g = this.ctx.createGain();
+          osc.type = this.mood === 'red' ? 'triangle' : 'sine';
+          osc.frequency.setValueAtTime(chord.bass, now);
+          const dur = this.mood === 'red' ? stepSec * 1.4 : stepSec * 3.2;
+          const peak = this.mood === 'red' ? 0.22 : 0.16;
+          g.gain.setValueAtTime(0.0001, now);
+          g.gain.linearRampToValueAtTime(peak, now + 0.02);
+          g.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+          osc.connect(g);
+          g.connect(this.musicGain);
+          osc.start(now);
+          osc.stop(now + dur + 0.03);
+        }
+
+        // 3. Arpegio / Marimba / Pluck melódico
+        const arpTrigger =
+          (this.mood === 'red' && (beatInBar === 1 || beatInBar === 3 || beatInBar === 6)) ||
+          (this.mood === 'yellow' && (beatInBar % 2 === 0)) ||
+          (this.mood === 'green' && (beatInBar === 0 || beatInBar === 2 || beatInBar === 5));
+
+        if (arpTrigger) {
+          const noteFreq = chord.arp[beatInBar % chord.arp.length];
+          const osc = this.ctx.createOscillator();
+          const g = this.ctx.createGain();
+          osc.type = this.mood === 'green' ? 'sine' : 'triangle';
+          osc.frequency.setValueAtTime(noteFreq, now);
+
+          const dur = this.mood === 'green' ? stepSec * 2.4 : stepSec * 1.1;
+          const peak = this.mood === 'green' ? 0.11 : 0.075;
+          g.gain.setValueAtTime(0.0001, now);
+          g.gain.linearRampToValueAtTime(peak, now + 0.012);
+          g.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+          osc.connect(g);
+          g.connect(this.musicGain);
+          osc.start(now);
+          osc.stop(now + dur + 0.03);
+
+          // Brillo cristalino suave (2º armónico) en estado Verde (Carril Rápido)
+          if (this.mood === 'green') {
+            const overtone = this.ctx.createOscillator();
+            const og = this.ctx.createGain();
+            overtone.type = 'sine';
+            overtone.frequency.setValueAtTime(noteFreq * 2, now);
+            og.gain.setValueAtTime(0.0001, now);
+            og.gain.linearRampToValueAtTime(0.028, now + 0.008);
+            og.gain.exponentialRampToValueAtTime(0.0001, now + stepSec * 0.9);
+            overtone.connect(og);
+            og.connect(this.musicGain);
+            overtone.start(now);
+            overtone.stop(now + stepSec);
+          }
+        }
+
+        // 4. Pulso percusivo ultra sutil en estado Rojo (urgencia ejecutiva)
+        if (this.mood === 'red' && beatInBar % 2 === 1) {
+          const bufLen = Math.floor(this.ctx.sampleRate * 0.022);
+          const buf = this.ctx.createBuffer(1, bufLen, this.ctx.sampleRate);
+          const ch = buf.getChannelData(0);
+          for (let i = 0; i < bufLen; i++) {
+            ch[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufLen * 0.25));
+          }
+          const src = this.ctx.createBufferSource();
+          src.buffer = buf;
+          const hp = this.ctx.createBiquadFilter();
+          hp.type = 'highpass';
+          hp.frequency.value = 3200;
+          const g = this.ctx.createGain();
+          g.gain.setValueAtTime(0.03, now);
+          g.gain.exponentialRampToValueAtTime(0.0001, now + 0.022);
+          src.connect(hp);
+          hp.connect(g);
+          g.connect(this.musicGain);
+          src.start(now);
+        }
+      }
+
+      /* ---------- EFECTOS DE SONIDO (SFX) ---------- */
+      playClick() {
+        if (this.sfxMuted) return;
+        this.init();
+        if (!this.ctx) return;
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(520, this.ctx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(220, this.ctx.currentTime + 0.045);
+        gain.gain.setValueAtTime(0.08, this.ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + 0.045);
+        osc.connect(gain);
+        gain.connect(this.sfxGain);
+        osc.start();
+        osc.stop(this.ctx.currentTime + 0.05);
+      }
+
+      playSnip() {
+        if (this.sfxMuted) return;
+        this.init();
+        if (!this.ctx) return;
+        const now = this.ctx.currentTime;
+        const bufferSize = this.ctx.sampleRate * 0.06;
+        const buffer = this.ctx.createBuffer(1, bufferSize, this.ctx.sampleRate);
+        const data = buffer.getChannelData(0);
+        for (let i = 0; i < bufferSize; i++) {
+          data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufferSize * 0.35));
+        }
+        const noise = this.ctx.createBufferSource();
+        noise.buffer = buffer;
+        const filter = this.ctx.createBiquadFilter();
+        filter.type = 'highpass';
+        filter.frequency.value = 1800;
+        const gain = this.ctx.createGain();
+        gain.gain.setValueAtTime(0.14, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.06);
+        noise.connect(filter);
+        filter.connect(gain);
+        gain.connect(this.sfxGain);
+        noise.start(now);
+      }
+
+      playSuccess() {
+        if (this.sfxMuted) return;
+        this.init();
+        if (!this.ctx) return;
+        const now = this.ctx.currentTime;
+        [523.25, 659.25].forEach((freq, i) => {
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, now + i * 0.07);
+          gain.gain.setValueAtTime(0.1, now + i * 0.07);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.07 + 0.22);
+          osc.connect(gain);
+          gain.connect(this.sfxGain);
+          osc.start(now + i * 0.07);
+          osc.stop(now + i * 0.07 + 0.24);
+        });
+      }
+
+      playError() {
+        if (this.sfxMuted) return;
+        this.init();
+        if (!this.ctx) return;
+        const now = this.ctx.currentTime;
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(165, now);
+        osc.frequency.linearRampToValueAtTime(125, now + 0.18);
+        gain.gain.setValueAtTime(0.09, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.2);
+        osc.connect(gain);
+        gain.connect(this.sfxGain);
+        osc.start(now);
+        osc.stop(now + 0.22);
+      }
+
+      playNeuralCoupling() {
+        this.duckMusic(1.3);
+        if (this.sfxMuted) return;
+        this.init();
+        if (!this.ctx) return;
+        const now = this.ctx.currentTime;
+        // Fanfarria armónica resolutiva (C5 - E5 - G5 - B5 - C6)
+        const freqs = [523.25, 659.25, 783.99, 987.77, 1046.5];
+        freqs.forEach((f, idx) => {
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(f, now + idx * 0.08);
+          gain.gain.setValueAtTime(0.095, now + idx * 0.08);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.08 + 0.75);
+          osc.connect(gain);
+          gain.connect(this.sfxGain);
+          osc.start(now + idx * 0.08);
+          osc.stop(now + idx * 0.08 + 0.8);
+        });
+      }
+
+      playAlarm() {
+        this.duckMusic(1.1);
+        if (this.sfxMuted) return;
+        this.init();
+        if (!this.ctx) return;
+        const now = this.ctx.currentTime;
+        // Caída de tono sutil + alarma breve (Reflejo de Semmelweis)
+        const dropOsc = this.ctx.createOscillator();
+        const dropGain = this.ctx.createGain();
+        dropOsc.type = 'triangle';
+        dropOsc.frequency.setValueAtTime(320, now);
+        dropOsc.frequency.exponentialRampToValueAtTime(110, now + 0.45);
+        dropGain.gain.setValueAtTime(0.11, now);
+        dropGain.gain.exponentialRampToValueAtTime(0.001, now + 0.48);
+        dropOsc.connect(dropGain);
+        dropGain.connect(this.sfxGain);
+        dropOsc.start(now);
+        dropOsc.stop(now + 0.5);
+
+        [220, 175].forEach((f, idx) => {
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = 'square';
+          osc.frequency.setValueAtTime(f, now + idx * 0.16);
+          gain.gain.setValueAtTime(0.055, now + idx * 0.16);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.16 + 0.15);
+          osc.connect(gain);
+          gain.connect(this.sfxGain);
+          osc.start(now + idx * 0.16);
+          osc.stop(now + idx * 0.16 + 0.16);
+        });
+      }
+    }
+
+    /**
+     * METADATOS DE HERRAMIENTAS
+     */
+    const TOOLS = {
+      declutter: {
+        name: '✂️ Podar Ruido',
+        hint: 'Elimina marcos pesados, cuadrículas densas, fondos degradados, falso 3D o tablas saturadas.'
+      },
+      grayout: {
+        name: '🔘 Neutralizar a Gris',
+        hint: 'Envía series o puntos secundarios a gris neutro para reducir la competencia visual.'
+      },
+      focus: {
+        name: '🎯 Foco Pre-atentivo',
+        hint: 'Inyecta color de acento contrastante y mayor grosor/tamaño sobre el dato crítico.'
+      },
+      label: {
+        name: '🏷️ Etiquetado Directo',
+        hint: 'Elimina leyendas separadas y coloca rótulos junto al dato clave (Ley de Proximidad).'
+      },
+      annotate: {
+        name: '📝 Anotación Dual',
+        hint: 'Inserta anotaciones observacionales y aditivas, o corrige escalas/ejes distorsionados.'
+      }
+    };
+
+    /**
+     * DEFINICIÓN DE LOS 4 NIVELES
+     */
+    const LEVELS = [
+      {
+        id: 0,
+        badge: 'Nivel 1 de 4',
+        title: 'El Laberinto Spaghetti',
+        focus: 'Foco: Proximidad y Limpieza Básica',
+        initialLoad: 90,
+        initialQuote: '"¡Demasiados colores y líneas cruzadas! Me duele la cabeza, ¿qué producto se está cayendo?"',
+        principleTitle: 'Ley de Proximidad y Decluttering Básico',
+        principleDesc: 'Al podar bordes y cuadrículas densas eliminaste carga visual innecesaria. Neutralizar las 9 series secundarias a gris y reemplazar la leyenda lateral por etiquetado directo evita el constante movimiento ocular (sacadas) y libera el Sistema 2.',
+        objectives: [
+          { id: 'frame', text: 'Eliminar el marco negro exterior pesado' },
+          { id: 'grid', text: 'Podar la cuadrícula oscura saturada' },
+          { id: 'grayout', text: 'Neutralizar a gris las 9 líneas secundarias' },
+          { id: 'label', text: 'Reemplazar leyenda lateral por etiqueta directa' }
+        ]
+      },
+      {
+        id: 1,
+        badge: 'Nivel 2 de 4',
+        title: 'La Trampa del Brillo y el Falso 3D',
+        focus: 'Foco: Chartjunk e Integridad de Escala',
+        initialLoad: 95,
+        initialQuote: '"Ese efecto 3D y el fondo oscuro confunden las alturas... ¡y parece que Región Sur cayó a cero!"',
+        principleTitle: 'Eliminación de Chartjunk e Integridad del Eje Cero',
+        principleDesc: 'Los efectos 3D, sombras y degradados distorsionan la percepción de longitud. Además, truncar el eje Y en gráficos de barras exagera artificialmente las diferencias. Aplanar a 2D sobre blanco y restaurar la línea base 0 devuelve honestidad y precisión instantánea.',
+        objectives: [
+          { id: 'bg', text: 'Remover el fondo degradado oscuro a blanco limpio' },
+          { id: 'flat2d', text: 'Aplanar barras biseladas 3D y sombras a 2D' },
+          { id: 'yaxis', text: 'Restaurar la línea base cero (0) en el Eje Y' },
+          { id: 'focusbar', text: 'Aplicar foco pre-atentivo sobre la barra crítica' }
+        ]
+      },
+      {
+        id: 2,
+        badge: 'Nivel 3 de 4',
+        title: 'El Interruptor de Atención',
+        focus: 'Foco: Atributos Pre-atentivos',
+        initialLoad: 85,
+        initialQuote: '"Veo 50 puntos azules idénticos. ¿Dónde están exactamente los clientes VIP en riesgo?"',
+        principleTitle: 'Atributos Pre-atentivos (Color + Tamaño Selectivo)',
+        principleDesc: 'El cerebro procesa color y tamaño en menos de 200 ms antes de la atención consciente. Usar una paleta arcoíris destruye este efecto; en cambio, enviar el contexto a gris translúcido y resaltar solo los 5 clientes críticos con naranja y doble tamaño crea un foco inmediato.',
+        objectives: [
+          { id: 'graypoints', text: 'Enviar los 45 puntos de contexto a gris translúcido' },
+          { id: 'focuscluster', text: 'Aplicar naranja + doble tamaño a los 5 clientes VIP' },
+          { id: 'labelcluster', text: 'Etiquetar directamente el clúster en riesgo' }
+        ]
+      },
+      {
+        id: 3,
+        badge: 'Nivel 4 de 4',
+        title: 'El Jefe Final: El Juicio de Semmelweis',
+        focus: 'Foco: Anotación Dual y Storytelling',
+        initialLoad: 95,
+        initialQuote: '"Otra tabla interminable con p-values y desviaciones... No tengo tiempo para esto, archivemos el protocolo."',
+        principleTitle: 'Anotación Dual (Observacional + Aditiva) contra el Reflejo de Semmelweis',
+        principleDesc: 'Los datos crudos en tablas densas disparan rechazo defensivo. Transformar la tabla en una tendencia limpia y combinar la anotación observacional (qué pasó: -85% infecciones) con la aditiva (por qué pasó: lavado de manos con cloro) genera Acoplamiento Neuronal y aprobación inmediata.',
+        objectives: [
+          { id: 'transform', text: 'Transformar la tabla densa en gráfico temporal limpio' },
+          { id: 'obs', text: 'Inyectar anotación observacional (el dato de caída)' },
+          { id: 'add', text: 'Inyectar anotación aditiva (la causa de negocio)' }
+        ]
+      }
+    ];
+
+    /**
+     * GENERACIÓN DE DATOS DETERMINISTAS PARA LOS GRÁFICOS
+     */
+    // Nivel 1: 10 series de 8 puntos (30 días)
+    const L1_SERIES = [
+      { name: 'Prod A', color: '#FF00FF', pts: [62, 65, 60, 68, 64, 66, 63, 67] },
+      { name: 'Prod B', color: '#00FF00', pts: [55, 58, 54, 57, 60, 56, 59, 58] },
+      { name: 'Prod C', color: '#FF3300', pts: [70, 72, 69, 71, 74, 72, 75, 73] },
+      { name: 'Prod D', color: '#00CCFF', pts: [48, 50, 52, 49, 51, 53, 50, 52] },
+      { name: 'Prod E', color: '#FFCC00', pts: [60, 57, 61, 58, 62, 59, 60, 61] },
+      { name: 'Prod F', color: '#9900FF', pts: [44, 46, 45, 48, 46, 47, 45, 46] },
+      { name: 'Prod G', color: '#FF6699', pts: [52, 54, 56, 53, 55, 52, 54, 55] },
+      { name: 'Prod H', color: '#00FFCC', pts: [66, 64, 67, 65, 68, 66, 65, 64] },
+      { name: 'Prod I', color: '#CCFF00', pts: [40, 42, 43, 41, 44, 43, 42, 45] },
+      { name: 'Prod K (Margen)', color: '#E11D48', isKey: true, pts: [68, 66, 63, 54, 42, 31, 21, 14] }
+    ];
+
+    // Nivel 2: Barras de desempeño regional (valores reales entre 74 y 94)
+    const L2_BARS = [
+      { label: 'Norte', val: 88, isKey: false },
+      { label: 'Centro', val: 92, isKey: false },
+      { label: 'Este', val: 85, isKey: false },
+      { label: 'Oeste', val: 90, isKey: false },
+      { label: 'Sur', val: 74, isKey: true }
+    ];
+
+    // Nivel 3: 50 puntos scatter (45 normales + 5 VIP en riesgo en esquina sup derecha)
+    const L3_POINTS = (() => {
+      const pts = [];
+      // Generador pseudoaleatorio determinista
+      let seed = 42;
+      const rand = () => {
+        seed = (seed * 16807) % 2147483647;
+        return (seed - 1) / 2147483646;
+      };
+      const rainbow = ['#EF4444', '#A855F7', '#10B981', '#F59E0B', '#EC4899'];
+      for (let i = 0; i < 45; i++) {
+        pts.push({
+          x: 75 + rand() * 340,
+          y: 120 + rand() * 195,
+          isVip: false,
+          rainbowColor: rainbow[i % 5]
+        });
+      }
+      // 5 Clientes VIP de alto valor y alto riesgo (esquina superior derecha)
+      const vips = [
+        { x: 455, y: 68 },
+        { x: 478, y: 84 },
+        { x: 496, y: 62 },
+        { x: 468, y: 102 },
+        { x: 512, y: 88 }
+      ];
+      vips.forEach((v, idx) => {
+        pts.push({
+          x: v.x,
+          y: v.y,
+          isVip: true,
+          rainbowColor: rainbow[idx % 5]
+        });
+      });
+      return pts;
+    })();
+
+    /**
+     * CONTROLADOR PRINCIPAL DEL JUEGO
+     */
+    class PerceptualSurgeryGame {
+      constructor() {
+        this.sound = new SoundEngine();
+        this.currentLevel = 0;
+        this.activeTool = 'declutter';
+        this.cognitiveLoad = 90;
+        this.timeLeft = 45;
+        this.timerInterval = null;
+        this.isPaused = false;
+        this.isPlaying = false;
+        this.levelCompleted = [false, false, false, false];
+        this.state = {};
+
+        // Métricas globales
+        this.levelErrors = 0;
+        this.totalErrors = 0;
+        this.totalClicks = 0;
+        this.totalTimeSpent = 0;
+        this.finalLoads = [];
+
+        this.bindKeyboard();
+        this.renderLevelNav();
+      }
+
+      bindKeyboard() {
+        window.addEventListener('keydown', (e) => {
+          if (!this.isPlaying || this.isPaused) return;
+          if (e.key === '1') this.selectTool('declutter');
+          if (e.key === '2') this.selectTool('grayout');
+          if (e.key === '3') this.selectTool('focus');
+          if (e.key === '4') this.selectTool('label');
+          if (e.key === '5') this.selectTool('annotate');
+        });
+      }
+
+      startGame() {
+        this.sound.init();
+        this.sound.playClick();
+        document.getElementById('modal-welcome').classList.add('hidden');
+        this.loadLevel(0);
+        if (this.sound.musicEnabled) {
+          this.sound.startMusic();
+        }
+        this.updateMusicUI();
+      }
+
+      restartAll() {
+        this.sound.playClick();
+        document.getElementById('modal-victory').classList.add('hidden');
+        this.levelCompleted = [false, false, false, false];
+        this.totalErrors = 0;
+        this.totalClicks = 0;
+        this.totalTimeSpent = 0;
+        this.finalLoads = [];
+        this.loadLevel(0);
+      }
+
+      jumpToLevel(idx) {
+        this.sound.playClick();
+        document.getElementById('modal-welcome').classList.add('hidden');
+        document.getElementById('modal-postop').classList.add('hidden');
+        document.getElementById('modal-fail').classList.add('hidden');
+        this.loadLevel(idx);
+      }
+
+      retryLevel() {
+        this.sound.playClick();
+        document.getElementById('modal-fail').classList.add('hidden');
+        this.loadLevel(this.currentLevel);
+      }
+
+      nextLevel() {
+        this.sound.playClick();
+        document.getElementById('modal-postop').classList.add('hidden');
+        if (this.currentLevel < LEVELS.length - 1) {
+          this.loadLevel(this.currentLevel + 1);
+        } else {
+          this.showFinalVictory();
+        }
+      }
+
+      loadLevel(idx) {
+        this.currentLevel = idx;
+        const cfg = LEVELS[idx];
+        this.cognitiveLoad = cfg.initialLoad;
+        this.timeLeft = 45;
+        this.isPaused = false;
+        this.isPlaying = true;
+        this.levelErrors = 0;
+
+        // Estado específico del nivel
+        this.state = {
+          // Nivel 1
+          frameRemoved: false,
+          gridRemoved: false,
+          linesGrayed: false,
+          directLabeled: false,
+          // Nivel 2
+          bgCleaned: false,
+          flattened2D: false,
+          yAxisFixed: false,
+          barFocused: false,
+          // Nivel 3
+          pointsGrayed: false,
+          clusterFocused: false,
+          clusterLabeled: false,
+          rainbowTrap: false,
+          // Nivel 4
+          tableTransformed: false,
+          obsAnnotated: false,
+          addAnnotated: false
+        };
+
+        // UI Headers
+        document.getElementById('level-badge').textContent = cfg.badge;
+        document.getElementById('level-focus').textContent = cfg.focus;
+        document.getElementById('level-title').textContent = cfg.title;
+        document.getElementById('pause-overlay').classList.add('hidden');
+
+        // Seleccionar herramienta inicial sugerida
+        this.selectTool(idx === 2 ? 'grayout' : 'declutter', true);
+
+        this.renderLevelNav();
+        this.renderObjectives();
+        this.renderStage();
+        this.renderContextualBar();
+        this.updateMonitor(cfg.initialQuote);
+        this.startTimer();
+      }
+
+      startTimer() {
+        clearInterval(this.timerInterval);
+        this.updateTimerUI();
+        this.timerInterval = setInterval(() => {
+          if (!this.isPlaying || this.isPaused) return;
+          this.timeLeft--;
+          this.updateTimerUI();
+          this.updatePatienceBar();
+          if (this.timeLeft <= 0) {
+            this.triggerSemmelweis(
+              'Se agotaron los 45 segundos de la reunión ejecutiva antes de aclarar el mensaje.',
+              '"Se acabó nuestro tiempo. Si no puedes mostrarme el punto en menos de un minuto, no está listo." — CEO'
+            );
+          }
+        }, 1000);
+      }
+
+      updateTimerUI() {
+        const display = document.getElementById('timer-display');
+        const box = document.getElementById('timer-box');
+        const secs = String(Math.max(0, this.timeLeft)).padStart(2, '0');
+        display.textContent = `00:${secs}`;
+        if (this.timeLeft <= 10) {
+          box.classList.add('bg-rose-50', 'border-rose-300');
+          display.classList.add('text-rose-600');
+        } else {
+          box.classList.remove('bg-rose-50', 'border-rose-300');
+          display.classList.remove('text-rose-600');
+        }
+      }
+
+      updatePatienceBar() {
+        const timeRatio = (this.timeLeft / 45) * 100;
+        const penalty = this.levelErrors * 12;
+        const patience = Math.max(0, Math.min(100, Math.round(timeRatio - penalty)));
+        const bar = document.getElementById('patience-bar');
+        const label = document.getElementById('patience-percent');
+        bar.style.width = `${patience}%`;
+        label.textContent = `${patience}%`;
+        if (patience > 50) {
+          bar.className = 'h-full rounded-full transition-all duration-300 bg-cobalt';
+        } else if (patience > 25) {
+          bar.className = 'h-full rounded-full transition-all duration-300 bg-amber-500';
+        } else {
+          bar.className = 'h-full rounded-full transition-all duration-300 bg-rose-500';
+        }
+      }
+
+      togglePause() {
+        if (!this.isPlaying) return;
+        this.sound.playClick();
+        this.isPaused = !this.isPaused;
+        this.sound.setMusicPaused(this.isPaused);
+        this.updateMusicUI();
+        document.getElementById('pause-overlay').classList.toggle('hidden', !this.isPaused);
+      }
+
+      toggleMusic() {
+        this.sound.init();
+        this.sound.musicEnabled = !this.sound.musicEnabled;
+        if (this.sound.musicEnabled) {
+          this.sound.startMusic();
+        } else {
+          this.sound.stopMusic();
+        }
+        this.sound.playClick();
+        this.updateMusicUI();
+      }
+
+      setMusicVolume(percent) {
+        const val = Number(percent) / 100;
+        this.sound.setMusicVolume(val);
+        if (val > 0 && !this.sound.musicEnabled) {
+          this.sound.musicEnabled = true;
+          this.sound.startMusic();
+        }
+        this.updateMusicUI();
+      }
+
+      updateMusicUI() {
+        const eq = document.getElementById('music-eq');
+        const label = document.getElementById('music-label');
+        const bars = eq ? eq.querySelectorAll('.eq-bar') : [];
+        const active = this.sound.musicEnabled && this.sound.isMusicPlaying && !this.isPaused && this.sound.musicVolume > 0;
+
+        if (eq) eq.classList.toggle('eq-playing', active);
+        bars.forEach(b => {
+          b.classList.toggle('bg-cobalt', active);
+          b.classList.toggle('bg-slate-400', !active);
+        });
+        if (label) {
+          label.textContent = this.sound.musicEnabled ? 'Música' : 'Off';
+          label.classList.toggle('text-slate-400', !this.sound.musicEnabled);
+        }
+      }
+
+      toggleSfx() {
+        this.sound.sfxMuted = !this.sound.sfxMuted;
+        if (this.sound.ctx && this.sound.sfxGain) {
+          this.sound.sfxGain.gain.setTargetAtTime(this.sound.sfxMuted ? 0 : 1, this.sound.ctx.currentTime, 0.02);
+        }
+        document.getElementById('icon-sound-on').classList.toggle('hidden', this.sound.sfxMuted);
+        document.getElementById('icon-sound-off').classList.toggle('hidden', !this.sound.sfxMuted);
+        if (!this.sound.sfxMuted) this.sound.playClick();
+      }
+
+      toggleMute() {
+        this.sound.muted = !this.sound.muted;
+        document.getElementById('icon-sound-on').classList.toggle('hidden', this.sound.muted);
+        document.getElementById('icon-sound-off').classList.toggle('hidden', !this.sound.muted);
+        if (!this.sound.muted) this.sound.playClick();
+      }
+
+      selectTool(toolId, silent = false) {
+        this.activeTool = toolId;
+        if (!silent) this.sound.playClick();
+        document.querySelectorAll('.tool-btn').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.tool === toolId);
+        });
+        document.getElementById('active-tool-badge').textContent = TOOLS[toolId].name;
+        document.getElementById('tool-hint-text').textContent = TOOLS[toolId].hint;
+      }
+
+      renderLevelNav() {
+        for (let i = 0; i < 4; i++) {
+          const el = document.getElementById(`nav-lvl-${i}`);
+          el.className = 'lvl-pill px-2.5 py-1.5 rounded-lg text-xs font-bold transition-all ';
+          if (i === this.currentLevel) {
+            el.className += 'bg-navy text-white shadow-xs';
+          } else if (this.levelCompleted[i]) {
+            el.className += 'bg-emerald-100 text-emerald-700 hover:bg-emerald-200';
+          } else {
+            el.className += 'text-slate-500 hover:bg-slate-200';
+          }
+        }
+      }
+
+      renderObjectives() {
+        const cfg = LEVELS[this.currentLevel];
+        const list = document.getElementById('objectives-list');
+        const mapDone = {
+          frame: this.state.frameRemoved,
+          grid: this.state.gridRemoved,
+          grayout: this.state.linesGrayed,
+          label: this.state.directLabeled,
+          bg: this.state.bgCleaned,
+          flat2d: this.state.flattened2D,
+          yaxis: this.state.yAxisFixed,
+          focusbar: this.state.barFocused,
+          graypoints: this.state.pointsGrayed,
+          focuscluster: this.state.clusterFocused,
+          labelcluster: this.state.clusterLabeled,
+          transform: this.state.tableTransformed,
+          obs: this.state.obsAnnotated,
+          add: this.state.addAnnotated
+        };
+
+        list.innerHTML = cfg.objectives.map(obj => {
+          const done = !!mapDone[obj.id];
+          return `
+            <li class="flex items-center gap-2 ${done ? 'text-emerald-700 font-semibold line-through opacity-80' : 'text-slate-600'}">
+              <span class="w-4 h-4 rounded-full flex items-center justify-center text-[10px] shrink-0 ${done ? 'bg-emerald-500 text-white' : 'border border-slate-300 text-transparent'}">✓</span>
+              <span>${obj.text}</span>
+            </li>
+          `;
+        }).join('');
+      }
+
+      showToast(text, isSuccess = true) {
+        const container = document.getElementById('toast-container');
+        const toast = document.createElement('div');
+        toast.className = `toast-float px-3.5 py-1.5 rounded-full text-xs font-bold shadow-md border whitespace-nowrap ${
+          isSuccess
+            ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
+            : 'bg-rose-50 text-rose-700 border-rose-200'
+        }`;
+        toast.textContent = text;
+        container.innerHTML = '';
+        container.appendChild(toast);
+      }
+
+      applySuccess(delta, toastMsg, ceoQuote, isSnip = false) {
+        this.totalClicks++;
+        this.cognitiveLoad = Math.max(10, this.cognitiveLoad - delta);
+        if (isSnip) this.sound.playSnip();
+        else this.sound.playSuccess();
+        this.showToast(`-${delta}% Carga · ${toastMsg}`, true);
+        this.renderObjectives();
+        this.renderStage();
+        this.renderContextualBar();
+        this.updateMonitor(ceoQuote);
+        this.checkLevelVictory();
+      }
+
+      applyError(ceoQuote, toastMsg = 'Herramienta incorrecta') {
+        this.totalClicks++;
+        this.levelErrors++;
+        this.totalErrors++;
+        this.cognitiveLoad = Math.min(100, this.cognitiveLoad + 10);
+        this.sound.playError();
+
+        const panel = document.getElementById('patient-stage-wrapper');
+        panel.classList.remove('shake-error');
+        void panel.offsetWidth;
+        panel.classList.add('shake-error');
+
+        this.showToast(`+10% Carga · ${toastMsg}`, false);
+        this.updateMonitor(ceoQuote);
+        this.updatePatienceBar();
+
+        if (this.cognitiveLoad >= 100) {
+          this.triggerSemmelweis(
+            'La saturación cognitiva alcanzó el 100% tras intervenciones erróneas.',
+            '"¡Basta! Cada cambio lo hace más confuso. Rechazo esta propuesta." — CEO'
+          );
+        }
+      }
+
+      updateMonitor(customQuote = null) {
+        const load = this.cognitiveLoad;
+        // Sincronizar música de fondo adaptativa con la carga cognitiva actual
+        this.sound.setMusicMood(load);
+
+        const bar = document.getElementById('load-bar');
+        const pct = document.getElementById('load-percent');
+        const statusText = document.getElementById('load-status-text');
+        const stateTag = document.getElementById('neuro-state-tag');
+        const liveDot = document.getElementById('live-dot');
+        const avatar = document.getElementById('ceo-avatar');
+        const eegHz = document.getElementById('eeg-hz');
+        const eegPath = document.getElementById('eeg-path');
+        const brainSvg = document.getElementById('brain-svg');
+        const brainPath = document.getElementById('brain-path');
+        const brainSulci = document.getElementById('brain-sulci');
+
+        bar.style.width = `${load}%`;
+        pct.textContent = `${load}%`;
+
+        if (load > 70) {
+          bar.className = 'h-full rounded-full transition-all duration-500 bg-rose-500';
+          pct.className = 'text-2xl font-extrabold font-mono text-rose-600 tabular-nums';
+          statusText.className = 'text-xs font-semibold text-rose-600 mt-2 leading-snug';
+          statusText.textContent = 'Sobrecarga del Sistema 2 / Riesgo de Rechazo Semmelweis';
+          stateTag.className = 'text-[11px] font-bold px-2 py-0.5 rounded-md bg-rose-100 text-rose-700';
+          stateTag.textContent = 'CRÍTICO';
+          liveDot.className = 'w-2.5 h-2.5 rounded-full bg-rose-500 animate-pulse';
+          avatar.className = 'w-10 h-10 rounded-full bg-rose-100 border border-rose-200 flex items-center justify-center text-lg shrink-0';
+          avatar.textContent = '😤';
+          eegHz.className = 'font-mono text-rose-600';
+          eegHz.textContent = '38 Hz (Saturado)';
+          eegPath.setAttribute('stroke', '#EF4444');
+          eegPath.style.setProperty('--eeg-speed', '0.8s');
+          eegPath.setAttribute('d', 'M0 22 L12 22 L18 6 L24 38 L30 10 L36 34 L42 22 L54 22 L60 4 L66 40 L72 12 L78 32 L84 22 L98 22 L104 6 L110 38 L116 8 L122 36 L128 22 L144 22 L150 5 L156 39 L162 12 L168 32 L174 22 L200 22');
+          brainSvg.style.setProperty('--pulse-speed', '0.65s');
+          brainPath.setAttribute('fill', '#FEE2E2');
+          brainPath.setAttribute('stroke', '#EF4444');
+          brainSulci.setAttribute('stroke', '#EF4444');
+        } else if (load >= 40) {
+          bar.className = 'h-full rounded-full transition-all duration-500 bg-amber-500';
+          pct.className = 'text-2xl font-extrabold font-mono text-amber-600 tabular-nums';
+          statusText.className = 'text-xs font-semibold text-amber-600 mt-2 leading-snug';
+          statusText.textContent = 'Esfuerzo mental excesivo · Aún requiere limpieza';
+          stateTag.className = 'text-[11px] font-bold px-2 py-0.5 rounded-md bg-amber-100 text-amber-700';
+          stateTag.textContent = 'EN PROCESO';
+          liveDot.className = 'w-2.5 h-2.5 rounded-full bg-amber-500 animate-pulse';
+          avatar.className = 'w-10 h-10 rounded-full bg-amber-100 border border-amber-200 flex items-center justify-center text-lg shrink-0';
+          avatar.textContent = '🤔';
+          eegHz.className = 'font-mono text-amber-600';
+          eegHz.textContent = '21 Hz (Esfuerzo)';
+          eegPath.setAttribute('stroke', '#F59E0B');
+          eegPath.style.setProperty('--eeg-speed', '1.4s');
+          eegPath.setAttribute('d', 'M0 22 Q12 10 25 22 T50 22 T75 22 T100 22 T125 22 T150 22 T175 22 T200 22');
+          brainSvg.style.setProperty('--pulse-speed', '1.2s');
+          brainPath.setAttribute('fill', '#FEF3C7');
+          brainPath.setAttribute('stroke', '#F59E0B');
+          brainSulci.setAttribute('stroke', '#F59E0B');
+        } else {
+          bar.className = 'h-full rounded-full transition-all duration-500 bg-emerald-500';
+          pct.className = 'text-2xl font-extrabold font-mono text-emerald-600 tabular-nums';
+          statusText.className = 'text-xs font-semibold text-emerald-600 mt-2 leading-snug';
+          statusText.textContent = 'Carril Rápido / Insight Claro · Acoplamiento Neuronal';
+          stateTag.className = 'text-[11px] font-bold px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-700';
+          stateTag.textContent = 'ÓPTIMO';
+          liveDot.className = 'w-2.5 h-2.5 rounded-full bg-emerald-500';
+          avatar.className = 'w-10 h-10 rounded-full bg-emerald-100 border border-emerald-200 flex items-center justify-center text-lg shrink-0';
+          avatar.textContent = '💡';
+          eegHz.className = 'font-mono text-emerald-600';
+          eegHz.textContent = '10 Hz (Alpha / Claro)';
+          eegPath.setAttribute('stroke', '#10B981');
+          eegPath.style.setProperty('--eeg-speed', '2.4s');
+          eegPath.setAttribute('d', 'M0 22 Q25 14 50 22 T100 22 T150 22 T200 22');
+          brainSvg.style.setProperty('--pulse-speed', '2s');
+          brainPath.setAttribute('fill', '#D1FAE5');
+          brainPath.setAttribute('stroke', '#10B981');
+          brainSulci.setAttribute('stroke', '#10B981');
+        }
+
+        if (customQuote) {
+          document.getElementById('ceo-quote').textContent = customQuote;
+        }
+        this.updatePatienceBar();
+      }
+
+      checkLevelVictory() {
+        const s = this.state;
+        let won = false;
+        if (this.currentLevel === 0) {
+          won = s.frameRemoved && s.gridRemoved && s.linesGrayed && s.directLabeled;
+        } else if (this.currentLevel === 1) {
+          won = s.bgCleaned && s.flattened2D && s.yAxisFixed && s.barFocused;
+        } else if (this.currentLevel === 2) {
+          won = s.pointsGrayed && s.clusterFocused && s.clusterLabeled;
+        } else if (this.currentLevel === 3) {
+          won = s.tableTransformed && s.obsAnnotated && s.addAnnotated;
+        }
+
+        if (won) {
+          this.isPlaying = false;
+          clearInterval(this.timerInterval);
+          this.levelCompleted[this.currentLevel] = true;
+          this.renderLevelNav();
+
+          const elapsed = 45 - this.timeLeft;
+          this.totalTimeSpent += elapsed;
+          this.finalLoads.push(this.cognitiveLoad);
+
+          setTimeout(() => {
+            this.sound.playNeuralCoupling();
+            const cfg = LEVELS[this.currentLevel];
+            document.getElementById('postop-title').textContent = `Nivel ${this.currentLevel + 1} Completado`;
+            document.getElementById('postop-load').textContent = `${this.cognitiveLoad}%`;
+            document.getElementById('postop-time').textContent = `${elapsed}s`;
+            document.getElementById('postop-errors').textContent = `${this.levelErrors}`;
+            document.getElementById('postop-principle-title').textContent = cfg.principleTitle;
+            document.getElementById('postop-principle-desc').textContent = cfg.principleDesc;
+            document.getElementById('postop-next-btn').textContent =
+              this.currentLevel === LEVELS.length - 1 ? 'Ver Resumen Final 🏆' : 'Siguiente Paciente →';
+            document.getElementById('modal-postop').classList.remove('hidden');
+          }, 650);
+        }
+      }
+
+      triggerSemmelweis(reason, quote) {
+        this.isPlaying = false;
+        clearInterval(this.timerInterval);
+        this.sound.playAlarm();
+        document.getElementById('fail-reason').textContent = reason;
+        document.getElementById('fail-quote').textContent = quote;
+        document.getElementById('modal-fail').classList.remove('hidden');
+      }
+
+      showFinalVictory() {
+        const accuracy = this.totalClicks > 0
+          ? Math.max(0, Math.round(((this.totalClicks - this.totalErrors) / this.totalClicks) * 100))
+          : 100;
+        const avgLoad = this.finalLoads.length > 0
+          ? Math.round(this.finalLoads.reduce((a, b) => a + b, 0) / this.finalLoads.length)
+          : 16;
+
+        document.getElementById('final-time').textContent = `${this.totalTimeSpent}s`;
+        document.getElementById('final-accuracy').textContent = `${accuracy}%`;
+        document.getElementById('final-avg-load').textContent = `${avgLoad}%`;
+        document.getElementById('modal-victory').classList.remove('hidden');
+        this.sound.playNeuralCoupling();
+      }
+
+      /* ==================== BARRA CONTEXTUAL POR NIVEL ==================== */
+      renderContextualBar() {
+        const bar = document.getElementById('contextual-actions');
+        if (this.currentLevel === 1 && !this.state.yAxisFixed) {
+          bar.classList.remove('hidden');
+          bar.classList.add('flex');
+          bar.innerHTML = `
+            <span class="text-xs text-slate-600 font-medium">
+              ⚠️ Alerta de Integridad: El eje Y comienza truncado en 70%. Puedes hacer clic en el eje Y o calibrarlo aquí:
+            </span>
+            <button onclick="game.handleL2('yaxis', true)" class="px-3 py-1.5 rounded-lg bg-cobalt hover:bg-navy text-white text-xs font-bold transition shadow-xs">
+              📏 Alinear Eje Y a 0%
+            </button>
+          `;
+        } else if (this.currentLevel === 2) {
+          bar.classList.remove('hidden');
+          bar.classList.add('flex');
+          bar.innerHTML = `
+            <span class="text-xs text-slate-600 font-medium">
+              Acción sugerida por Marketing (¡Cuidado con el ruido visual!):
+            </span>
+            <button onclick="game.triggerL3RainbowTrap()" class="px-3 py-1.5 rounded-lg bg-gradient-to-r from-rose-500 via-amber-500 to-purple-600 text-white text-xs font-bold hover:opacity-90 transition shadow-xs">
+              🌈 Colorear por 5 segmentos
+            </button>
+          `;
+        } else {
+          bar.classList.add('hidden');
+          bar.classList.remove('flex');
+          bar.innerHTML = '';
+        }
+      }
+
+      /* ==================== RENDERIZADO DE ESCENARIOS ==================== */
+      renderStage() {
+        const stage = document.getElementById('patient-stage');
+        if (this.currentLevel === 0) stage.innerHTML = this.buildLevel1SVG();
+        if (this.currentLevel === 1) stage.innerHTML = this.buildLevel2SVG();
+        if (this.currentLevel === 2) stage.innerHTML = this.buildLevel3SVG();
+        if (this.currentLevel === 3) stage.innerHTML = this.buildLevel4View();
+      }
+
+      /* -------------------- NIVEL 1: LABERINTO SPAGHETTI -------------------- */
+      buildLevel1SVG() {
+        const s = this.state;
+        const chartX = 56, chartY = 44, chartW = s.directLabeled ? 460 : 395, chartH = 260;
+
+        // Cuadrícula densa
+        let gridLines = '';
+        if (!s.gridRemoved) {
+          for (let i = 0; i <= 8; i++) {
+            const y = chartY + (chartH / 8) * i;
+            gridLines += `<line x1="${chartX}" y1="${y}" x2="${chartX + chartW}" y2="${y}" stroke="#1e293b" stroke-width="1.3" opacity="0.75"/>`;
+          }
+          for (let j = 0; j <= 7; j++) {
+            const x = chartX + (chartW / 7) * j;
+            gridLines += `<line x1="${x}" y1="${chartY}" x2="${x}" y2="${chartY + chartH}" stroke="#1e293b" stroke-width="1.3" opacity="0.75"/>`;
+          }
+        } else {
+          // Línea base sutil solamente
+          gridLines = `<line x1="${chartX}" y1="${chartY + chartH}" x2="${chartX + chartW}" y2="${chartY + chartH}" stroke="#CBD5E1" stroke-width="1.5"/>`;
+        }
+
+        // Rutas de las 10 líneas
+        let linesMarkup = '';
+        let keyEndX = 0, keyEndY = 0;
+        L1_SERIES.forEach((serie) => {
+          const coords = serie.pts.map((val, idx) => {
+            const px = chartX + (idx / (serie.pts.length - 1)) * chartW;
+            const py = chartY + chartH - (val / 85) * chartH;
+            if (serie.isKey && idx === serie.pts.length - 1) {
+              keyEndX = px;
+              keyEndY = py;
+            }
+            return `${px.toFixed(1)},${py.toFixed(1)}`;
+          }).join(' ');
+
+          const strokeColor = s.linesGrayed
+            ? (serie.isKey ? '#EA580C' : '#D3D3D3')
+            : serie.color;
+          const strokeWidth = s.linesGrayed
+            ? (serie.isKey ? 4 : 1.8)
+            : 2.6;
+          const opacity = s.linesGrayed && !serie.isKey ? 0.85 : 1;
+
+          linesMarkup += `
+            <polyline points="${coords}" fill="none" stroke="${strokeColor}" stroke-width="${strokeWidth}" stroke-linecap="round" stroke-linejoin="round" opacity="${opacity}"
+              class="svg-target" onclick="game.handleL1('lines')"/>
+          `;
+        });
+
+        // Leyenda lateral vs Etiqueta directa
+        let legendOrLabel = '';
+        if (!s.directLabeled) {
+          const lx = 468;
+          let items = '';
+          L1_SERIES.forEach((serie, idx) => {
+            const ly = 56 + idx * 23;
+            const dotColor = s.linesGrayed ? (serie.isKey ? '#EA580C' : '#CBD5E1') : serie.color;
+            items += `
+              <rect x="${lx + 8}" y="${ly - 7}" width="10" height="10" rx="2" fill="${dotColor}"/>
+              <text x="${lx + 24}" y="${ly + 2}" font-size="10.5" font-weight="${serie.isKey ? '700' : '500'}" fill="#334155">${serie.name}</text>
+            `;
+          });
+          legendOrLabel = `
+            <g class="svg-target" onclick="game.handleL1('legend')">
+              <rect x="${lx}" y="40" width="124" height="245" rx="6" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.5"/>
+              <text x="${lx + 8}" y="33" font-size="10" font-weight="700" fill="#64748B">LEYENDA EXTERNA</text>
+              ${items}
+            </g>
+          `;
+        } else {
+          legendOrLabel = `
+            <g>
+              <circle cx="${keyEndX}" cy="${keyEndY}" r="5.5" fill="#EA580C"/>
+              <text x="${keyEndX + 10}" y="${keyEndY - 3}" font-size="12" font-weight="800" fill="#EA580C">Producto K</text>
+              <text x="${keyEndX + 10}" y="${keyEndY + 12}" font-size="10.5" font-weight="600" fill="#64748B">Margen: -79% (Crítico)</text>
+            </g>
+          `;
+        }
+
+        // Marco exterior negro grueso
+        const outerFrame = !s.frameRemoved
+          ? `<rect x="8" y="8" width="584" height="334" rx="4" fill="none" stroke="#0f172a" stroke-width="8" class="svg-target" onclick="game.handleL1('frame')"/>`
+          : '';
+
+        return `
+          <svg viewBox="0 0 600 350" class="w-full h-auto max-h-[410px]">
+            <!-- Título del gráfico -->
+            <text x="${chartX}" y="27" font-size="13.5" font-weight="800" fill="#0f2e53">
+              Evolución de Margen por Producto (Últimos 30 días)
+            </text>
+
+            <!-- Zona clicable de cuadrícula -->
+            <g class="${!s.gridRemoved ? 'svg-target' : ''}" onclick="game.handleL1('grid')">
+              <rect x="${chartX}" y="${chartY}" width="${chartW}" height="${chartH}" fill="${!s.gridRemoved ? '#F8FAFC' : '#FFFFFF'}"/>
+              ${gridLines}
+            </g>
+
+            <!-- Etiquetas Eje X e Y -->
+            <text x="${chartX - 10}" y="${chartY + 8}" text-anchor="end" font-size="10" fill="#64748B">80%</text>
+            <text x="${chartX - 10}" y="${chartY + chartH / 2}" text-anchor="end" font-size="10" fill="#64748B">40%</text>
+            <text x="${chartX - 10}" y="${chartY + chartH}" text-anchor="end" font-size="10" fill="#64748B">0%</text>
+            <text x="${chartX}" y="${chartY + chartH + 20}" font-size="10" fill="#64748B">Día 1</text>
+            <text x="${chartX + chartW / 2}" y="${chartY + chartH + 20}" text-anchor="middle" font-size="10" fill="#64748B">Día 15</text>
+            <text x="${chartX + chartW}" y="${chartY + chartH + 20}" text-anchor="end" font-size="10" fill="#64748B">Día 30</text>
+
+            <!-- 10 Líneas Spaghetti -->
+            ${linesMarkup}
+
+            <!-- Leyenda o Etiqueta directa -->
+            ${legendOrLabel}
+
+            <!-- Marco negro exterior -->
+            ${outerFrame}
+          </svg>
+        `;
+      }
+
+      handleL1(target) {
+        if (!this.isPlaying || this.isPaused) return;
+        const t = this.activeTool;
+        const s = this.state;
+
+        if (target === 'frame') {
+          if (s.frameRemoved) return;
+          if (t === 'declutter') {
+            s.frameRemoved = true;
+            this.applySuccess(10, 'Marco eliminado', '"Bien, quitaste ese borde pesado que encerraba el gráfico."', true);
+          } else {
+            this.applyError('"¿Por qué usas esa herramienta en el marco? Usa las tijeras para podarlo."');
+          }
+        } else if (target === 'grid') {
+          if (s.gridRemoved) return;
+          if (t === 'declutter') {
+            s.gridRemoved = true;
+            this.applySuccess(15, 'Cuadrícula podada', '"¡Mucho mejor! La cuadrícula negra competía con los datos."', true);
+          } else {
+            this.applyError('"Esa cuadrícula oscura es ruido puro. Necesitas podarla con ✂️."');
+          }
+        } else if (target === 'lines') {
+          if (s.linesGrayed) return;
+          if (t === 'grayout') {
+            s.linesGrayed = true;
+            this.applySuccess(25, 'Series secundarias a gris', '"¡Aha! Ahora las 9 líneas normales quedan de fondo y salta a la vista la caída."');
+          } else {
+            this.applyError('"Hay 10 colores gritando a la vez. Neutraliza las secundarias a gris con 🔘."');
+          }
+        } else if (target === 'legend') {
+          if (s.directLabeled) return;
+          if (t === 'label') {
+            s.directLabeled = true;
+            this.applySuccess(20, 'Etiquetado directo aplicado', '"Excelente: ya no tengo que saltar con la vista de la leyenda al gráfico."');
+          } else {
+            this.applyError('"Esa leyenda separada me hace perder tiempo. Aplica 🏷️ Etiquetado Directo."');
+          }
+        }
+      }
+
+      /* -------------------- NIVEL 2: TRAMPA DEL BRILLO Y FALSO 3D -------------------- */
+      buildLevel2SVG() {
+        const s = this.state;
+        const chartX = 85, chartY = 55, chartW = 460, chartH = 235;
+        const minY = s.yAxisFixed ? 0 : 70;
+        const maxY = 100;
+
+        // Fondo degradado oscuro vs blanco limpio
+        const bgRect = !s.bgCleaned
+          ? `<rect x="10" y="10" width="580" height="330" rx="10" fill="url(#darkGrad)" class="svg-target" onclick="game.handleL2('bg')"/>`
+          : `<rect x="10" y="10" width="580" height="330" rx="10" fill="#FFFFFF"/>`;
+
+        const textColor = !s.bgCleaned ? '#F1F5F9' : '#0f2e53';
+        const subTextColor = !s.bgCleaned ? '#CBD5E1' : '#64748B';
+
+        // Eje Y ticks
+        const ticks = s.yAxisFixed ? [0, 25, 50, 75, 100] : [70, 78, 85, 92, 100];
+        let yTicksMarkup = '';
+        ticks.forEach(val => {
+          const y = chartY + chartH - ((val - minY) / (maxY - minY)) * chartH;
+          yTicksMarkup += `
+            <line x1="${chartX}" y1="${y}" x2="${chartX + chartW}" y2="${y}" stroke="${!s.bgCleaned ? '#475569' : '#E2E8F0'}" stroke-width="1" stroke-dasharray="${val === minY ? '' : '3,3'}"/>
+            <text x="${chartX - 10}" y="${y + 4}" text-anchor="end" font-size="11" font-weight="${!s.yAxisFixed && val === 70 ? '800' : '500'}" fill="${!s.yAxisFixed && val === 70 ? '#EF4444' : subTextColor}">${val}%</text>
+          `;
+        });
+
+        // Barras (3D con bisel y sombra vs 2D planas)
+        let barsMarkup = '';
+        const barW = 54;
+        const gap = (chartW - L2_BARS.length * barW) / (L2_BARS.length + 1);
+
+        L2_BARS.forEach((b, idx) => {
+          const bx = chartX + gap + idx * (barW + gap);
+          const normH = ((b.val - minY) / (maxY - minY)) * chartH;
+          const by = chartY + chartH - normH;
+
+          let fillMain = '#3B82F6';
+          if (s.barFocused) {
+            fillMain = b.isKey ? '#EA580C' : '#CBD5E1';
+          } else if (!s.flattened2D) {
+            fillMain = 'url(#barGloss)';
+          } else {
+            fillMain = '#64748B';
+          }
+
+          if (!s.flattened2D) {
+            // Pseudo-3D: sombra arrojada + cara lateral derecha + cara superior
+            const dx = 14, dy = -10;
+            barsMarkup += `
+              <g class="svg-target" onclick="game.handleL2('bars3d')">
+                <!-- Sombra arrojada -->
+                <rect x="${bx + 10}" y="${by + 8}" width="${barW + 8}" height="${normH}" fill="#020617" opacity="0.35" rx="2"/>
+                <!-- Cara superior 3D -->
+                <polygon points="${bx},${by} ${bx + dx},${by + dy} ${bx + barW + dx},${by + dy} ${bx + barW},${by}" fill="#93C5FD"/>
+                <!-- Cara lateral derecha 3D -->
+                <polygon points="${bx + barW},${by} ${bx + barW + dx},${by + dy} ${bx + barW + dx},${by + normH + dy} ${bx + barW},${by + normH}" fill="#1E3A8A"/>
+                <!-- Cara frontal brillante -->
+                <rect x="${bx}" y="${by}" width="${barW}" height="${normH}" fill="${fillMain}" stroke="#1E40AF" stroke-width="1"/>
+                <text x="${bx + barW / 2}" y="${chartY + chartH + 20}" text-anchor="middle" font-size="11.5" font-weight="700" fill="${textColor}">${b.label}</text>
+              </g>
+            `;
+          } else {
+            // 2D Limpio
+            barsMarkup += `
+              <g class="svg-target" onclick="game.handleL2('${b.isKey ? 'keybar' : 'otherbar'}')">
+                <rect x="${bx}" y="${by}" width="${barW}" height="${normH}" rx="4" fill="${fillMain}"/>
+                <text x="${bx + barW / 2}" y="${by - 8}" text-anchor="middle" font-size="11.5" font-weight="${b.isKey && s.barFocused ? '800' : '600'}" fill="${b.isKey && s.barFocused ? '#EA580C' : textColor}">${b.val}%</text>
+                <text x="${bx + barW / 2}" y="${chartY + chartH + 20}" text-anchor="middle" font-size="11.5" font-weight="${b.isKey && s.barFocused ? '800' : '600'}" fill="${b.isKey && s.barFocused ? '#EA580C' : textColor}">${b.label}</text>
+              </g>
+            `;
+          }
+        });
+
+        // Zona clicable del Eje Y truncado
+        const yAxisHitbox = !s.yAxisFixed ? `
+          <g class="svg-target" onclick="game.handleL2('yaxis')">
+            <rect x="26" y="${chartY - 5}" width="58" height="${chartH + 16}" rx="6" fill="rgba(239,68,68,0.12)" stroke="#EF4444" stroke-width="1.5" stroke-dasharray="4,3"/>
+            <text x="55" y="${chartY + chartH + 24}" text-anchor="middle" font-size="9.5" font-weight="800" fill="#EF4444">¡BASE 70%!</text>
+          </g>
+        ` : '';
+
+        return `
+          <svg viewBox="0 0 600 350" class="w-full h-auto max-h-[410px]">
+            <defs>
+              <linearGradient id="darkGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#1E293B"/>
+                <stop offset="100%" stop-color="#334155"/>
+              </linearGradient>
+              <linearGradient id="barGloss" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#60A5FA"/>
+                <stop offset="50%" stop-color="#2563EB"/>
+                <stop offset="100%" stop-color="#1D4ED8"/>
+              </linearGradient>
+            </defs>
+
+            ${bgRect}
+
+            <text x="${chartX}" y="35" font-size="14" font-weight="800" fill="${textColor}">
+              Cumplimiento de SLA por Región (Q3)
+            </text>
+
+            ${yTicksMarkup}
+            ${yAxisHitbox}
+            ${barsMarkup}
+          </svg>
+        `;
+      }
+
+      handleL2(target, fromContextBtn = false) {
+        if (!this.isPlaying || this.isPaused) return;
+        const t = this.activeTool;
+        const s = this.state;
+
+        if (target === 'bg') {
+          if (s.bgCleaned) return;
+          if (t === 'declutter') {
+            s.bgCleaned = true;
+            this.applySuccess(20, 'Fondo degradado eliminado', '"Gracias, ese fondo oscuro solo quitaba contraste y cansaba la vista."', true);
+          } else {
+            this.applyError('"Ese fondo degradado es chartjunk. Pódalo con ✂️ Podar Ruido."');
+          }
+        } else if (target === 'bars3d') {
+          if (s.flattened2D) return;
+          if (t === 'declutter') {
+            s.flattened2D = true;
+            this.applySuccess(25, 'Barras aplanadas a 2D', '"¡Por fin puedo leer la altura real de las barras sin el truco 3D!"', true);
+          } else {
+            this.applyError('"El biselado 3D y las sombras distorsionan los datos. Elimínalos con ✂️."');
+          }
+        } else if (target === 'yaxis') {
+          if (s.yAxisFixed) return;
+          if (fromContextBtn || t === 'annotate' || t === 'focus' || t === 'declutter') {
+            s.yAxisFixed = true;
+            this.applySuccess(25, 'Eje Y calibrado a 0%', '"¡Vaya! Región Sur está en 74%, no colapsada. Qué peligroso truncar el eje Y."');
+          } else {
+            this.applyError('"Usa 📝 Anotación Dual, 🎯 Foco o el botón de calibración sobre el Eje Y truncado."');
+          }
+        } else if (target === 'keybar') {
+          if (s.barFocused) return;
+          if (t === 'focus') {
+            s.barFocused = true;
+            this.applySuccess(10, 'Región Sur resaltada', '"Perfecto: veo con total honestidad que Región Sur (74%) requiere apoyo."');
+          } else {
+            this.applyError('"Ahora destaca la barra de Región Sur con 🎯 Foco Pre-atentivo."');
+          }
+        } else if (target === 'otherbar') {
+          if (s.barFocused) return;
+          this.applyError('"Enfoca directamente la barra de menor rendimiento (Región Sur) con 🎯 Foco Pre-atentivo."', 'Selecciona la barra crítica');
+        }
+      }
+
+      /* -------------------- NIVEL 3: INTERRUPTOR DE ATENCIÓN -------------------- */
+      buildLevel3SVG() {
+        const s = this.state;
+        const chartX = 64, chartY = 48, chartW = 485, chartH = 250;
+
+        let dotsMarkup = '';
+        L3_POINTS.forEach((p) => {
+          let fill = '#38BDF8';
+          let r = 6.5;
+          let opacity = 0.9;
+
+          if (s.rainbowTrap) {
+            fill = p.rainbowColor;
+            r = 7;
+          } else if (p.isVip) {
+            if (s.clusterFocused) {
+              fill = '#EA580C';
+              r = 12.5;
+              opacity = 1;
+            } else {
+              fill = '#38BDF8';
+              r = 6.5;
+            }
+          } else {
+            if (s.pointsGrayed) {
+              fill = '#CBD5E1';
+              opacity = 0.65;
+            }
+          }
+
+          dotsMarkup += `
+            <circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${r}" fill="${fill}" opacity="${opacity}"
+              stroke="${p.isVip && s.clusterFocused ? '#FFFFFF' : 'none'}" stroke-width="2"
+              class="svg-target" onclick="game.handleL3('${p.isVip ? 'vip' : 'normal'}')"/>
+          `;
+        });
+
+        // Halo interactivo discreto sobre el clúster VIP para facilitar clic táctil y visual
+        const vipHalo = `
+          <rect x="440" y="45" width="92" height="76" rx="14"
+            fill="${s.clusterFocused ? 'rgba(234,88,12,0.06)' : 'rgba(56,189,248,0.04)'}"
+            stroke="${s.clusterFocused ? '#EA580C' : '#94A3B8'}"
+            stroke-width="${s.clusterFocused ? '1.5' : '1'}" stroke-dasharray="4,4"
+            class="svg-target" onclick="game.handleL3('vip')"/>
+        `;
+
+        // Etiqueta directa del clúster
+        const labelMarkup = s.clusterLabeled ? `
+          <g>
+            <line x1="440" y1="78" x2="388" y2="78" stroke="#EA580C" stroke-width="2"/>
+            <rect x="218" y="58" width="170" height="40" rx="8" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.5"/>
+            <text x="303" y="75" text-anchor="middle" font-size="11.5" font-weight="800" fill="#EA580C">5 Clientes VIP en Riesgo</text>
+            <text x="303" y="90" text-anchor="middle" font-size="9.5" font-weight="600" fill="#9A3412">Alto LTV + Alta probabilidad fuga</text>
+          </g>
+        ` : '';
+
+        return `
+          <svg viewBox="0 0 600 350" class="w-full h-auto max-h-[410px]">
+            <text x="${chartX}" y="28" font-size="13.5" font-weight="800" fill="#0f2e53">
+              Matriz de Valor del Cliente (LTV) vs. Riesgo de Fuga
+            </text>
+
+            <!-- Ejes limpios -->
+            <line x1="${chartX}" y1="${chartY}" x2="${chartX}" y2="${chartY + chartH}" stroke="#CBD5E1" stroke-width="1.5"/>
+            <line x1="${chartX}" y1="${chartY + chartH}" x2="${chartX + chartW}" y2="${chartY + chartH}" stroke="#CBD5E1" stroke-width="1.5"/>
+
+            <text x="${chartX + chartW / 2}" y="${chartY + chartH + 28}" text-anchor="middle" font-size="11" font-weight="600" fill="#64748B">
+              Valor Anual del Cliente (LTV) →
+            </text>
+            <text x="22" y="${chartY + chartH / 2}" text-anchor="middle" font-size="11" font-weight="600" fill="#64748B" transform="rotate(-90 22 ${chartY + chartH / 2})">
+              Índice de Riesgo de Fuga →
+            </text>
+
+            ${vipHalo}
+            ${dotsMarkup}
+            ${labelMarkup}
+          </svg>
+        `;
+      }
+
+      handleL3(target) {
+        if (!this.isPlaying || this.isPaused) return;
+        const t = this.activeTool;
+        const s = this.state;
+
+        if (target === 'normal') {
+          if (s.pointsGrayed) return;
+          if (t === 'grayout') {
+            s.pointsGrayed = true;
+            this.applySuccess(30, '45 puntos enviados a gris', '"Mucho más limpio. Ahora el fondo no compite por mi atención."');
+          } else {
+            this.applyError('"Esos 45 clientes son contexto normal. Envíalos a gris con 🔘 Neutralizar a Gris."');
+          }
+        } else if (target === 'vip') {
+          if (t === 'focus') {
+            if (s.clusterFocused) return;
+            s.clusterFocused = true;
+            this.applySuccess(30, 'Atributo pre-atentivo aplicado', '"¡Boom! Mi ojo fue directo a esos 5 clientes críticos en milisegundos."');
+          } else if (t === 'label') {
+            if (s.clusterLabeled) return;
+            s.clusterLabeled = true;
+            this.applySuccess(10, 'Clúster VIP etiquetado', '"Clarísimo: 5 Clientes VIP en Riesgo. Llamemos hoy mismo a retención."');
+          } else {
+            this.applyError('"Sobre el clúster crítico usa 🎯 Foco Pre-atentivo y luego 🏷️ Etiquetado Directo."');
+          }
+        }
+      }
+
+      triggerL3RainbowTrap() {
+        if (!this.isPlaying || this.isPaused) return;
+        this.state.rainbowTrap = true;
+        this.cognitiveLoad = 100;
+        this.renderStage();
+        this.updateMonitor('"¡Un arcoíris de 5 colores! Ahora no distingo absolutamente nada."');
+        setTimeout(() => {
+          this.triggerSemmelweis(
+            '¡Caíste en la Trampa del Arcoíris Cognitivo! Pintar todos los puntos en 5 colores satura la memoria de trabajo y anula el procesamiento pre-atentivo.',
+            '"¡Esto parece confeti! Si todo tiene color, nada es importante. Rechazado." — CEO'
+          );
+        }, 450);
+      }
+
+      /* -------------------- NIVEL 4: EL JUICIO DE SEMMELWEIS -------------------- */
+      buildLevel4View() {
+        const s = this.state;
+
+        // Fase 1: Tabla numérica densa saturada
+        if (!s.tableTransformed) {
+          return `
+            <div onclick="game.handleL4('table')" class="w-full cursor-pointer group transition-all hover:ring-2 hover:ring-cobalt rounded-xl p-2 bg-slate-50 border-2 border-slate-400">
+              <div class="flex items-center justify-between mb-2 px-1">
+                <span class="text-xs font-extrabold text-slate-800 uppercase">Tabla 4.2 — Análisis Multivariado de Mortalidad Postoperatoria (1846–1848)</span>
+                <span class="text-[10px] font-bold bg-rose-100 text-rose-700 px-2 py-0.5 rounded">ALTA DENSIDAD</span>
+              </div>
+              <div class="overflow-x-auto">
+                <table class="w-full text-[10.5px] sm:text-xs font-mono border-collapse bg-white text-slate-700">
+                  <thead>
+                    <tr class="bg-slate-800 text-white">
+                      <th class="border border-slate-600 p-1.5 text-left">Periodo</th>
+                      <th class="border border-slate-600 p-1.5">Clínica 1 (%)</th>
+                      <th class="border border-slate-600 p-1.5">σ (SD)</th>
+                      <th class="border border-slate-600 p-1.5">p-value</th>
+                      <th class="border border-slate-600 p-1.5">r-Pearson</th>
+                      <th class="border border-slate-600 p-1.5">Clínica 2 (%)</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr><td class="border border-slate-300 p-1.5 font-semibold">1846 Q1</td><td class="border border-slate-300 p-1.5">11.42%</td><td class="border border-slate-300 p-1.5">±2.14</td><td class="border border-slate-300 p-1.5">0.0041</td><td class="border border-slate-300 p-1.5">0.812</td><td class="border border-slate-300 p-1.5">2.71%</td></tr>
+                    <tr class="bg-slate-50"><td class="border border-slate-300 p-1.5 font-semibold">1846 Q3</td><td class="border border-slate-300 p-1.5">13.85%</td><td class="border border-slate-300 p-1.5">±2.98</td><td class="border border-slate-300 p-1.5">0.0019</td><td class="border border-slate-300 p-1.5">0.844</td><td class="border border-slate-300 p-1.5">2.45%</td></tr>
+                    <tr><td class="border border-slate-300 p-1.5 font-semibold">1847 Q1</td><td class="border border-slate-300 p-1.5">15.20%</td><td class="border border-slate-300 p-1.5">±3.11</td><td class="border border-slate-300 p-1.5">0.0008</td><td class="border border-slate-300 p-1.5">0.891</td><td class="border border-slate-300 p-1.5">2.60%</td></tr>
+                    <tr class="bg-amber-50"><td class="border border-slate-300 p-1.5 font-bold">May 1847*</td><td class="border border-slate-300 p-1.5 font-bold">12.24%</td><td class="border border-slate-300 p-1.5">±2.55</td><td class="border border-slate-300 p-1.5">0.0012</td><td class="border border-slate-300 p-1.5">-0.765</td><td class="border border-slate-300 p-1.5">2.30%</td></tr>
+                    <tr><td class="border border-slate-300 p-1.5 font-semibold">1847 Q3</td><td class="border border-slate-300 p-1.5">2.38%</td><td class="border border-slate-300 p-1.5">±0.62</td><td class="border border-slate-300 p-1.5">&lt;0.0001</td><td class="border border-slate-300 p-1.5">-0.918</td><td class="border border-slate-300 p-1.5">2.15%</td></tr>
+                    <tr class="bg-slate-50"><td class="border border-slate-300 p-1.5 font-semibold">1848 Q1</td><td class="border border-slate-300 p-1.5">1.90%</td><td class="border border-slate-300 p-1.5">±0.41</td><td class="border border-slate-300 p-1.5">&lt;0.0001</td><td class="border border-slate-300 p-1.5">-0.942</td><td class="border border-slate-300 p-1.5">1.88%</td></tr>
+                    <tr><td class="border border-slate-300 p-1.5 font-semibold">1848 Q2</td><td class="border border-slate-300 p-1.5">1.27%</td><td class="border border-slate-300 p-1.5">±0.35</td><td class="border border-slate-300 p-1.5">&lt;0.0001</td><td class="border border-slate-300 p-1.5">-0.955</td><td class="border border-slate-300 p-1.5">1.72%</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p class="text-[11px] text-slate-500 mt-2 text-center group-hover:text-cobalt font-medium">
+                Haz clic sobre la tabla con ✂️ Podar Ruido o 🎯 Foco Pre-atentivo para convertirla en narrativa visual.
+              </p>
+            </div>
+          `;
+        }
+
+        // Fase 2: Gráfico de Línea Temporal Limpio con 2 puntos de Anotación Dual
+        // Datos Clínica 1: [11.4, 13.8, 15.2, 12.2 (May 47), 2.4, 1.9, 1.3]
+        const pts = [
+          { lbl: '1846 Q1', x: 75, y: 120 },
+          { lbl: '1846 Q3', x: 155, y: 92 },
+          { lbl: '1847 Q1', x: 235, y: 74 },
+          { lbl: 'May 1847', x: 315, y: 110, isInflection: true },
+          { lbl: '1847 Q3', x: 395, y: 256 },
+          { lbl: '1848 Q1', x: 475, y: 263 },
+          { lbl: '1848 Q2', x: 545, y: 271, isDrop: true }
+        ];
+        const polyBefore = pts.slice(0, 4).map(p => `${p.x},${p.y}`).join(' ');
+        const polyAfter = pts.slice(3).map(p => `${p.x},${p.y}`).join(' ');
+
+        return `
+          <svg viewBox="0 0 600 350" class="w-full h-auto max-h-[410px]">
+            <text x="58" y="28" font-size="14" font-weight="800" fill="#0f2e53">
+              Tasa de Mortalidad Postoperatoria — Clínica 1 (1846–1848)
+            </text>
+
+            <!-- Ejes limpios -->
+            <line x1="58" y1="290" x2="565" y2="290" stroke="#CBD5E1" stroke-width="1.5"/>
+            <text x="48" y="80" text-anchor="end" font-size="10.5" fill="#64748B">15%</text>
+            <text x="48" y="185" text-anchor="end" font-size="10.5" fill="#64748B">8%</text>
+            <text x="48" y="290" text-anchor="end" font-size="10.5" fill="#64748B">0%</text>
+
+            ${pts.map(p => `<text x="${p.x}" y="310" text-anchor="middle" font-size="10" font-weight="${p.isInflection ? '800' : '500'}" fill="${p.isInflection ? '#0f2e53' : '#64748B'}">${p.lbl}</text>`).join('')}
+
+            <!-- Línea vertical de inflexión Mayo 1847 -->
+            <line x1="315" y1="55" x2="315" y2="290" stroke="#064789" stroke-width="1.8" stroke-dasharray="5,4" opacity="0.7"/>
+
+            <!-- Tendencia Antes (Rojo alerta) y Después (Verde esmeralda éxito) -->
+            <polyline points="${polyBefore}" fill="none" stroke="#94A3B8" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <polyline points="${polyAfter}" fill="none" stroke="#10B981" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+
+            <!-- Zona 1: Punto de Inflexión (Anotación Aditiva - la causa) -->
+            <g class="svg-target" onclick="game.handleL4('additive')">
+              <circle cx="315" cy="110" r="10" fill="${s.addAnnotated ? '#064789' : '#EFF6FF'}" stroke="#064789" stroke-width="2.5"/>
+              ${!s.addAnnotated ? `
+                <rect x="200" y="132" width="135" height="28" rx="6" fill="#EFF6FF" stroke="#064789" stroke-width="1.2" stroke-dasharray="3,2"/>
+                <text x="267" y="150" text-anchor="middle" font-size="10" font-weight="700" fill="#064789">+ Inyectar Causa (📝)</text>
+              ` : `
+                <line x1="315" y1="98" x2="315" y2="68" stroke="#064789" stroke-width="1.8"/>
+                <rect x="195" y="42" width="245" height="32" rx="8" fill="#0f2e53"/>
+                <text x="317" y="62" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFFFFF">Lavado de manos con cloro (May 1847)</text>
+              `}
+            </g>
+
+            <!-- Zona 2: Punto de Caída (Anotación Observacional - el dato) -->
+            <g class="svg-target" onclick="game.handleL4('observational')">
+              <circle cx="475" cy="263" r="10" fill="${s.obsAnnotated ? '#10B981' : '#ECFDF5'}" stroke="#10B981" stroke-width="2.5"/>
+              ${!s.obsAnnotated ? `
+                <rect x="408" y="210" width="145" height="28" rx="6" fill="#ECFDF5" stroke="#10B981" stroke-width="1.2" stroke-dasharray="3,2"/>
+                <text x="480" y="228" text-anchor="middle" font-size="10" font-weight="700" fill="#047857">+ Inyectar Dato Clave (📝)</text>
+              ` : `
+                <line x1="475" y1="252" x2="475" y2="218" stroke="#10B981" stroke-width="1.8"/>
+                <rect x="372" y="182" width="208" height="36" rx="8" fill="#ECFDF5" stroke="#10B981" stroke-width="1.8"/>
+                <text x="476" y="198" text-anchor="middle" font-size="11.5" font-weight="800" fill="#047857">Caída del 85% en infecciones</text>
+                <text x="476" y="212" text-anchor="middle" font-size="9.5" font-weight="600" fill="#065F46">De 15.2% a 1.3% en 12 meses</text>
+              `}
+            </g>
+          </svg>
+        `;
+      }
+
+      handleL4(target) {
+        if (!this.isPlaying || this.isPaused) return;
+        const t = this.activeTool;
+        const s = this.state;
+
+        if (target === 'table') {
+          if (s.tableTransformed) return;
+          if (t === 'declutter' || t === 'focus') {
+            s.tableTransformed = true;
+            this.selectTool('annotate', true);
+            this.applySuccess(30, 'Tabla convertida a tendencia', '"¡Oh! Ahora veo una caída drástica. Pero explícame el dato exacto y qué lo causó."');
+          } else {
+            this.applyError('"Primero transforma esa tabla densa usando ✂️ Podar Ruido o 🎯 Foco Pre-atentivo."');
+          }
+        } else if (target === 'observational') {
+          if (s.obsAnnotated) return;
+          if (t === 'annotate') {
+            s.obsAnnotated = true;
+            this.applySuccess(25, 'Anotación observacional añadida', '"¡85% menos infecciones! Increíble, ¿qué intervención produjo ese giro?"');
+          } else {
+            this.applyError('"Usa 📝 Anotación Dual para inyectar el dato observacional."');
+          }
+        } else if (target === 'additive') {
+          if (s.addAnnotated) return;
+          if (t === 'annotate') {
+            s.addAnnotated = true;
+            this.applySuccess(25, 'Anotación aditiva añadida', '"¡Aha! El protocolo de lavado de manos con cloro. ¡Presupuesto aprobado de inmediato!"');
+          } else {
+            this.applyError('"Usa 📝 Anotación Dual para explicar la causa en el punto de inflexión."');
+          }
+        }
+      }
+    }
+
+    // Inicialización global
+    const game = new PerceptualSurgeryGame();
+  </script>
+</body>
+</html>
