@@ -3,2572 +3,1426 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="author" content="Ing. Josué Guillermo Zúñiga Hernández" />
-  <title>THE EXECUTIVE WAR ROOM: Auditoría Cognitiva y Reestructuración de Dashboard</title>
-
-  <!-- Google Fonts con fallbacks sólidos -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=Press+Start+2P&display=swap" rel="stylesheet" />
-
+  <title>THE DATA TRAILER: Del Dashboard al Guion Ejecutivo — Edición Reino de Hyrule (DSTPC Cap. 6)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
-    /* ==========================================================================
-       1. VARIABLES DE DISEÑO — TEMPLO DE HYRULE / NINTENDO ZELDA (SNES / GBA)
-       ========================================================================== */
     :root {
-      --bg-temple: #071510;
-      --bg-panel: #0f241c;
-      --bg-panel-alt: #132a21;
-      --bg-dark: #091712;
-      --gold: #facc15;
-      --gold-deep: #d4af37;
-      --gold-dark: #855e14;
-      --gold-shadow: #4a3106;
-      --emerald: #10b981;
-      --emerald-bright: #34d399;
-      --crimson: #ef4444;
-      --crimson-dark: #991b1b;
-      --amber: #f59e0b;
-      --parchment: #f8fafc;
-      --ink-light: #fefce8;
-      --ink-muted: #cbd5e1;
-      --ink-dark: #0f172a;
-      --font-pixel: 'Press Start 2P', 'Courier New', monospace;
-      --font-sans: 'Chakra Petch', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --hyrule-bg: #071911;
+      --hyrule-panel: #0e291d;
+      --hyrule-card: #123324;
+      --triforce-gold: #f4c430;
+      --triforce-dark: #9a7411;
+      --sheikah-cyan: #38bdf8;
+      --sheikah-glow: rgba(56, 189, 248, 0.35);
+      --heart-red: #ef4444;
+      --rupee-green: #22c55e;
+      --parchment: #f8f5e6;
     }
 
-    *, *::before, *::after {
+    * {
       box-sizing: border-box;
-      margin: 0;
-      padding: 0;
     }
 
-    html, body {
-      min-height: 100vh;
-      font-family: var(--font-sans);
-      background-color: var(--bg-temple);
+    body {
+      background-color: var(--hyrule-bg);
       background-image:
-        radial-gradient(circle at 18% 12%, rgba(250, 204, 21, 0.12) 0%, transparent 42%),
-        radial-gradient(circle at 82% 88%, rgba(16, 185, 129, 0.14) 0%, transparent 48%),
-        linear-gradient(rgba(212, 175, 55, 0.045) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(212, 175, 55, 0.045) 1px, transparent 1px);
-      background-size: 100% 100%, 100% 100%, 28px 28px, 28px 28px;
-      color: var(--ink-light);
+        radial-gradient(circle at 15% 20%, rgba(244, 196, 48, 0.06) 0%, transparent 45%),
+        radial-gradient(circle at 85% 80%, rgba(56, 189, 248, 0.07) 0%, transparent 45%),
+        linear-gradient(180deg, #06140e 0%, #0b2419 100%);
+      color: var(--parchment);
+      font-family: 'Space Grotesk', sans-serif;
+      min-height: 100vh;
       overflow-x: hidden;
-      display: flex;
-      flex-direction: column;
-      line-height: 1.45;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    .hidden {
-      display: none !important;
     }
 
     .font-pixel {
-      font-family: var(--font-pixel);
+      font-family: 'Press Start 2P', monospace;
+      line-height: 1.5;
     }
 
-    /* ==========================================================================
-       2. COMPONENTES ZELDA (BORDES DOBLES DORADOS, BOTONES 3D, ANIMACIONES)
-       ========================================================================== */
-    .zelda-box {
-      background: linear-gradient(180deg, var(--bg-panel-alt) 0%, var(--bg-panel) 100%);
-      border: 3px solid var(--gold-deep);
+    /* Marcos estilo caja de diálogo Zelda SNES / N64 */
+    .zelda-frame {
+      background: linear-gradient(180deg, rgba(14, 41, 29, 0.96) 0%, rgba(8, 25, 17, 0.98) 100%);
+      border: 3px solid var(--triforce-gold);
       box-shadow:
-        inset 0 0 0 2px #071510,
-        inset 0 0 0 4px rgba(250, 204, 21, 0.25),
-        0 6px 0 #030a07,
-        0 12px 24px rgba(0, 0, 0, 0.45);
+        0 0 0 2px #05110b,
+        0 0 0 4px var(--triforce-dark),
+        inset 0 0 18px rgba(0, 0, 0, 0.75);
+      border-radius: 10px;
+      position: relative;
+    }
+
+    .zelda-dialog {
+      background: rgba(6, 20, 14, 0.94);
+      border: 3px solid #e2e8f0;
+      box-shadow:
+        0 0 0 3px #1e293b,
+        inset 0 0 14px rgba(56, 189, 248, 0.15);
       border-radius: 12px;
+      position: relative;
     }
 
-    .zelda-card-gold {
-      background: linear-gradient(180deg, #1b382c 0%, #10241c 100%);
-      border: 3px solid var(--gold);
+    .sheikah-slate {
+      background: linear-gradient(160deg, #0b1b26 0%, #07131c 100%);
+      border: 2px solid #0ea5e9;
       box-shadow:
-        inset 0 0 0 2px #071510,
-        0 5px 0 #040d09;
+        0 0 16px rgba(14, 165, 233, 0.18),
+        inset 0 0 20px rgba(2, 132, 199, 0.15);
       border-radius: 10px;
-    }
-
-    /* Botón retro dorado 3D */
-    .btn-zelda {
-      font-family: var(--font-pixel);
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      padding: 14px 24px;
-      font-size: 11px;
-      line-height: 1.4;
-      color: #091712;
-      background: linear-gradient(180deg, #fef08a 0%, #facc15 55%, #d4af37 100%);
-      border: 3px solid #784f0a;
-      border-radius: 10px;
-      box-shadow: 0 5px 0 var(--gold-shadow), inset 0 2px 0 rgba(255, 255, 255, 0.65);
-      transition: transform 0.08s ease, box-shadow 0.08s ease, filter 0.12s ease;
-      text-decoration: none;
-    }
-    .btn-zelda:hover:not(:disabled) {
-      filter: brightness(1.08);
-      transform: translateY(-2px);
-      box-shadow: 0 7px 0 var(--gold-shadow), inset 0 2px 0 rgba(255, 255, 255, 0.75);
-    }
-    .btn-zelda:active:not(:disabled) {
-      transform: translateY(4px);
-      box-shadow: 0 1px 0 var(--gold-shadow);
-    }
-    .btn-zelda:disabled {
-      opacity: 0.55;
-      cursor: not-allowed;
-    }
-
-    .btn-zelda-secondary {
-      font-family: var(--font-pixel);
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 10px 16px;
-      font-size: 9px;
-      color: var(--gold);
-      background: linear-gradient(180deg, #163328 0%, #0c1f18 100%);
-      border: 2px solid var(--gold-deep);
-      border-radius: 8px;
-      box-shadow: 0 4px 0 #040c09;
-      transition: transform 0.08s ease, box-shadow 0.08s ease, background 0.15s ease;
-    }
-    .btn-zelda-secondary:hover {
-      background: linear-gradient(180deg, #1d4435 0%, #102920 100%);
-      transform: translateY(-1px);
-    }
-    .btn-zelda-secondary:active {
-      transform: translateY(3px);
-      box-shadow: 0 1px 0 #040c09;
-    }
-
-    @keyframes triforceFloat {
-      0%, 100% { transform: translateY(0); filter: drop-shadow(0 0 10px rgba(250, 204, 21, 0.65)); }
-      50% { transform: translateY(-5px); filter: drop-shadow(0 0 20px rgba(250, 204, 21, 1)); }
-    }
-    .triforce-anim {
-      animation: triforceFloat 2.4s ease-in-out infinite;
-    }
-
-    @keyframes screenShake {
-      0%, 100% { transform: translateX(0); }
-      18% { transform: translateX(-8px) rotate(-0.4deg); }
-      36% { transform: translateX(8px) rotate(0.4deg); }
-      54% { transform: translateX(-6px); }
-      72% { transform: translateX(6px); }
-      88% { transform: translateX(-3px); }
-    }
-    .shake-error {
-      animation: screenShake 0.42s ease-in-out;
-    }
-
-    @keyframes heartPulse {
-      0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.18); }
-    }
-    .heart-danger {
-      animation: heartPulse 0.55s ease-in-out infinite;
-    }
-
-    @keyframes eqBounce {
-      0%, 100% { transform: scaleY(0.25); }
-      50% { transform: scaleY(1); }
-    }
-    .eq-wrap {
-      display: flex;
-      align-items: flex-end;
-      gap: 2px;
-      height: 13px;
-      width: 14px;
-    }
-    .eq-bar {
-      width: 3px;
-      height: 100%;
-      background: var(--gold);
-      transform-origin: bottom;
-      transform: scaleY(0.25);
-    }
-    .eq-playing .eq-1 { animation: eqBounce 0.48s steps(4) infinite; }
-    .eq-playing .eq-2 { animation: eqBounce 0.36s steps(4) 0.12s infinite; }
-    .eq-playing .eq-3 { animation: eqBounce 0.54s steps(4) 0.24s infinite; }
-
-    /* ==========================================================================
-       3. HUD SUPERIOR ESTILO NINTENDO / ZELDA
-       ========================================================================== */
-    .hud-header {
-      position: sticky;
-      top: 0;
-      z-index: 40;
-      background: rgba(6, 20, 15, 0.96);
-      border-bottom: 3px solid var(--gold-deep);
-      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.55);
-      padding: 8px 14px;
-    }
-    .hud-inner {
-      max-width: 1320px;
-      margin: 0 auto;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-    .hud-group {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-    .hud-pill {
-      background: #0b1c16;
-      border: 2px solid var(--gold-dark);
-      border-radius: 8px;
-      padding: 5px 10px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .hud-label {
-      font-family: var(--font-pixel);
-      font-size: 8px;
-      color: var(--gold);
-      letter-spacing: 0.4px;
-    }
-    .hearts-row {
-      display: flex;
-      align-items: center;
-      gap: 4px;
-      margin-top: 3px;
-    }
-    .timer-wrap {
-      display: flex;
-      flex-direction: column;
-      min-width: 155px;
-    }
-    .timer-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 4px;
-    }
-    .timer-track {
-      width: 100%;
-      height: 10px;
-      background: #040c09;
-      border: 2px solid var(--gold-dark);
-      border-radius: 999px;
-      overflow: hidden;
-    }
-    .timer-fill {
-      height: 100%;
-      width: 100%;
-      background: var(--emerald);
-      transition: width 0.2s linear, background-color 0.25s ease;
-    }
-    .medallions-row {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-    .medallion {
-      width: 24px;
-      height: 24px;
-      border-radius: 50%;
-      border: 2px solid #334155;
-      background: #0f172a;
-      color: #64748b;
-      font-family: var(--font-pixel);
-      font-size: 8px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
       transition: all 0.25s ease;
     }
-    .medallion.active {
-      border-color: var(--gold);
-      background: #3b2a08;
-      color: var(--gold);
-      box-shadow: 0 0 10px rgba(250, 204, 21, 0.55);
-    }
-    .medallion.done {
-      border-color: var(--emerald-bright);
-      background: #064e3b;
-      color: #ecfdf5;
+
+    .sheikah-slate:hover {
+      border-color: #7dd3fc;
+      box-shadow: 0 0 22px rgba(56, 189, 248, 0.32);
     }
 
-    .hud-btn {
-      cursor: pointer;
-      background: #0d221b;
-      border: 2px solid var(--gold-dark);
-      color: var(--ink-light);
-      border-radius: 7px;
-      padding: 6px 9px;
-      font-family: var(--font-pixel);
-      font-size: 8px;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      transition: border-color 0.15s ease, background 0.15s ease;
-    }
-    .hud-btn:hover {
-      border-color: var(--gold);
-      background: #143328;
-    }
-    .vol-slider {
-      -webkit-appearance: none;
-      appearance: none;
-      width: 58px;
-      height: 6px;
-      background: #05110d;
-      border: 1px solid var(--gold-dark);
-      border-radius: 4px;
-      outline: none;
-    }
-    .vol-slider::-webkit-slider-thumb {
-      -webkit-appearance: none;
-      appearance: none;
-      width: 11px;
-      height: 14px;
-      background: var(--gold);
-      border: 2px solid #4a3106;
-      border-radius: 2px;
-      cursor: pointer;
+    .sheikah-slate.selected-used {
+      border-color: #22c55e;
+      box-shadow: 0 0 18px rgba(34, 197, 94, 0.4);
     }
 
-    /* ==========================================================================
-       4. CONTENEDOR PRINCIPAL Y PANTALLA 1 (PORTADA ZELDA)
-       ========================================================================== */
-    .main-container {
-      flex: 1;
-      width: 100%;
-      max-width: 1320px;
-      margin: 0 auto;
-      padding: 18px 14px 24px;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
+    .sheikah-slate.selected-discarded {
+      border-color: #64748b;
+      opacity: 0.55;
+      filter: grayscale(0.65);
     }
 
-    .welcome-card {
-      max-width: 880px;
-      width: 100%;
-      margin: 0 auto;
-      padding: 28px 26px;
-      text-align: center;
-    }
-    .welcome-meta {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
-      padding-bottom: 12px;
-      margin-bottom: 18px;
-      border-bottom: 2px solid rgba(212, 175, 55, 0.35);
-      font-family: var(--font-pixel);
-      font-size: 8px;
-      color: var(--gold);
-    }
-    .welcome-title {
-      font-family: var(--font-pixel);
-      font-size: clamp(18px, 3vw, 28px);
-      color: var(--gold);
-      text-shadow: 0 3px 0 #4a3106, 0 0 18px rgba(250, 204, 21, 0.35);
-      margin-top: 12px;
-      line-height: 1.4;
-    }
-    .welcome-sub {
-      font-size: clamp(14px, 1.8vw, 18px);
-      font-weight: 700;
-      color: var(--emerald-bright);
-      margin-top: 8px;
-    }
-    .welcome-desc {
-      max-width: 720px;
-      margin: 12px auto 0;
-      font-size: 14px;
-      color: #e2e8f0;
-    }
-
-    .dossier-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-      margin: 20px 0 24px;
-      text-align: left;
-    }
-    .dossier-item {
-      background: #0a1b15;
-      border: 2px solid rgba(212, 175, 55, 0.45);
-      border-radius: 10px;
-      padding: 12px;
-    }
-    .dossier-item h4 {
-      font-family: var(--font-pixel);
-      font-size: 8px;
-      color: var(--gold);
-      margin-bottom: 6px;
-    }
-    .dossier-item p {
-      font-size: 13px;
-      color: #e2e8f0;
-    }
-
-    .author-badge {
-      margin-top: 22px;
-      padding-top: 14px;
-      border-top: 2px solid rgba(212, 175, 55, 0.3);
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
-      font-size: 13px;
-      color: #cbd5e1;
-    }
-    .author-pill {
-      background: rgba(250, 204, 21, 0.14);
-      border: 1.5px solid var(--gold-deep);
-      color: var(--gold);
-      padding: 4px 12px;
-      border-radius: 999px;
-      font-weight: 700;
-    }
-
-    /* ==========================================================================
-       5. PANTALLA 2: WAR ROOM (60% DASHBOARD / 40% CONSOLA COO)
-       ========================================================================== */
-    .warroom-layout {
-      display: grid;
-      grid-template-columns: minmax(0, 1.48fr) minmax(0, 1fr);
-      gap: 16px;
-      align-items: start;
-    }
-
-    .dashboard-section {
-      padding: 16px;
-    }
-    .section-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 12px;
-      padding-bottom: 10px;
-      border-bottom: 2px solid rgba(212, 175, 55, 0.3);
-    }
-    .section-title {
-      font-family: var(--font-pixel);
-      font-size: 10px;
-      color: var(--gold);
-      line-height: 1.4;
-    }
-    .section-subtitle {
-      font-size: 12px;
-      color: var(--ink-muted);
-      font-weight: 600;
-    }
-
-    .panels-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
-    }
-
-    /* Lámina / Pergamino limpio de la COO para cada gráfico SVG */
-    .dash-panel {
-      background: var(--parchment);
-      color: var(--ink-dark);
-      border: 2.5px solid var(--gold-deep);
-      border-radius: 10px;
-      padding: 10px;
-      display: flex;
-      flex-direction: column;
-      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, opacity 0.3s ease;
-    }
-    .dash-panel.is-target {
-      border-color: var(--gold);
-      box-shadow: 0 0 0 3px rgba(250, 204, 21, 0.45), 0 8px 18px rgba(0, 0, 0, 0.35);
-      transform: translateY(-2px);
-    }
-    .dash-panel.is-healed {
-      border-color: var(--emerald);
-      box-shadow: 0 0 12px rgba(16, 185, 129, 0.28);
-    }
-    .dash-panel.is-pruned {
-      background: #0a1f18;
-      color: #a7f3d0;
-      border: 2px dashed var(--emerald);
-      opacity: 0.9;
-    }
-
-    .panel-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 6px;
-      margin-bottom: 6px;
-      padding-bottom: 5px;
-      border-bottom: 1px solid #cbd5e1;
-    }
-    .dash-panel.is-pruned .panel-top {
-      border-bottom-color: rgba(16, 185, 129, 0.35);
-    }
-    .panel-name {
-      font-size: 11px;
-      font-weight: 700;
-      color: #0f241c;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .dash-panel.is-pruned .panel-name {
-      color: #6ee7b7;
-    }
-
-    .status-tag {
-      font-size: 9px;
-      font-weight: 700;
-      padding: 2px 7px;
-      border-radius: 999px;
-      text-transform: uppercase;
-      flex-shrink: 0;
-    }
-    .tag-sick { background: #fee2e2; color: #b91c1c; border: 1px solid #fca5a5; }
-    .tag-healed { background: #d1fae5; color: #065f46; border: 1px solid #6ee7b7; }
-    .tag-pruned { background: #064e3b; color: #a7f3d0; border: 1px solid #10b981; }
-
-    .panel-svg-box {
-      flex: 1;
-      min-height: 132px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      width: 100%;
-    }
-    .panel-svg-box svg {
-      width: 100%;
-      height: auto;
-      display: block;
-    }
-
-    /* Columna Derecha: Consola COO + Avatar + Decisiones */
-    .console-section {
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    .coo-card {
-      background: #0a1b15;
-      border: 2px solid var(--gold-dark);
-      border-radius: 10px;
-      padding: 12px;
-      display: flex;
-      gap: 12px;
-      align-items: center;
-    }
-    .coo-avatar-frame {
-      width: 74px;
-      height: 74px;
-      flex-shrink: 0;
-      border-radius: 10px;
-      border: 2.5px solid var(--crimson);
-      background: #2a0d12;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: all 0.3s ease;
-    }
-    .coo-info {
-      flex: 1;
-      min-width: 0;
-    }
-    .coo-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 6px;
-      margin-bottom: 4px;
-    }
-    .coo-name {
-      font-family: var(--font-pixel);
-      font-size: 8px;
-      color: var(--gold);
-    }
-    .coo-mood {
-      font-size: 10px;
-      font-weight: 700;
-      padding: 2px 8px;
-      border-radius: 999px;
-    }
-    .coo-quote {
-      font-size: 12.5px;
-      color: #f1f5f9;
-      font-style: italic;
-      margin-bottom: 8px;
-    }
-
-    .load-row {
-      display: flex;
-      justify-content: space-between;
-      font-size: 11px;
-      font-weight: 700;
-      margin-bottom: 4px;
-    }
-    .load-track {
-      width: 100%;
-      height: 9px;
-      background: #040c09;
-      border: 1.5px solid #334155;
-      border-radius: 999px;
-      overflow: hidden;
-    }
-    .load-fill {
-      height: 100%;
-      width: 96%;
-      background: var(--crimson);
-      transition: width 0.35s ease, background-color 0.35s ease;
-    }
-
-    .dossier-mini {
-      background: rgba(250, 204, 21, 0.08);
-      border: 1.5px solid rgba(212, 175, 55, 0.4);
+    /* Botones estilo Nintendo */
+    .nintendo-btn {
+      background: linear-gradient(180deg, #1b4d36 0%, #103223 100%);
+      border: 2px solid var(--triforce-gold);
+      color: #fef9c3;
       border-radius: 8px;
-      padding: 9px 11px;
-      font-size: 12px;
-      color: #fef3c7;
-    }
-    .dossier-mini strong {
-      color: var(--gold);
-    }
-
-    .phase-box {
-      background: #0a1b15;
-      border: 2px solid var(--gold-deep);
-      border-radius: 10px;
-      padding: 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-    .phase-tag {
-      font-family: var(--font-pixel);
-      font-size: 8px;
-      color: var(--emerald-bright);
-      text-transform: uppercase;
-    }
-    .step-title {
-      font-size: 15px;
-      font-weight: 700;
-      color: var(--gold);
-    }
-    .step-prompt {
-      font-size: 13px;
-      color: #e2e8f0;
-    }
-
-    .options-list {
-      display: flex;
-      flex-direction: column;
-      gap: 9px;
-      margin-top: 2px;
-    }
-    .option-btn {
+      box-shadow: 0 4px 0 #715308, 0 6px 12px rgba(0, 0, 0, 0.45);
+      transition: transform 0.1s ease, box-shadow 0.1s ease, background 0.2s ease;
       cursor: pointer;
-      width: 100%;
-      text-align: left;
-      background: #132c22;
-      color: #f8fafc;
-      border: 2px solid #2d5c48;
-      border-radius: 9px;
-      padding: 11px 13px;
-      font-family: var(--font-sans);
-      font-size: 13px;
-      font-weight: 600;
-      line-height: 1.38;
-      box-shadow: 0 3px 0 #05110c;
-      transition: all 0.12s ease;
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
     }
-    .option-btn:hover:not(:disabled) {
-      background: #1b3f30;
-      border-color: var(--gold);
+
+    .nintendo-btn:hover:not(:disabled) {
+      background: linear-gradient(180deg, #246346 0%, #15402d 100%);
       transform: translateY(-1px);
-      box-shadow: 0 4px 0 #05110c;
     }
-    .option-btn:active:not(:disabled) {
-      transform: translateY(2px);
-      box-shadow: 0 1px 0 #05110c;
+
+    .nintendo-btn:active:not(:disabled) {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 #715308;
     }
-    .option-btn:disabled {
-      opacity: 0.5;
+
+    .nintendo-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    .ocarina-btn {
+      background: linear-gradient(180deg, #f59e0b 0%, #b45309 100%);
+      border: 2px solid #fef08a;
+      color: #1c1917;
+      border-radius: 8px;
+      box-shadow: 0 4px 0 #78350f, 0 0 18px rgba(245, 158, 11, 0.5);
+      transition: all 0.15s ease;
+    }
+
+    .ocarina-btn:hover:not(:disabled) {
+      filter: brightness(1.08);
+      transform: scale(1.02);
+    }
+
+    .ocarina-btn:disabled {
+      background: #334155;
+      border-color: #64748b;
+      color: #94a3b8;
+      box-shadow: none;
       cursor: not-allowed;
     }
-    .opt-key {
-      font-family: var(--font-pixel);
-      font-size: 8px;
-      background: #071510;
-      color: var(--gold);
-      border: 1.5px solid var(--gold-dark);
-      padding: 4px 6px;
-      border-radius: 5px;
-      flex-shrink: 0;
-      margin-top: 1px;
+
+    @keyframes floatTriangle {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(4px); }
     }
 
-    .feedback-banner {
+    .zelda-caret {
+      display: inline-block;
+      color: var(--triforce-gold);
+      animation: floatTriangle 0.8s infinite ease-in-out;
+    }
+
+    @keyframes pulseGold {
+      0%, 100% { box-shadow: 0 0 10px rgba(244, 196, 48, 0.4); }
+      50% { box-shadow: 0 0 24px rgba(244, 196, 48, 0.9); }
+    }
+
+    .pulse-triforce {
+      animation: pulseGold 1.6s infinite ease-in-out;
+    }
+
+    @keyframes shakeHurt {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-8px); }
+      40% { transform: translateX(8px); }
+      60% { transform: translateX(-6px); }
+      80% { transform: translateX(6px); }
+    }
+
+    .hurt-shake {
+      animation: shakeHurt 0.45s ease-in-out;
+    }
+
+    /* Dropzones Paso 3 */
+    .drop-zone {
+      border: 2px dashed rgba(244, 196, 48, 0.45);
+      background: rgba(7, 25, 17, 0.65);
       border-radius: 8px;
-      padding: 10px 12px;
-      font-size: 12.5px;
-      line-height: 1.4;
-      border: 2px solid transparent;
-    }
-    .fb-ok {
-      background: rgba(16, 185, 129, 0.15);
-      border-color: var(--emerald);
-      color: #d1fae5;
-    }
-    .fb-err {
-      background: rgba(239, 68, 68, 0.16);
-      border-color: var(--crimson);
-      color: #fee2e2;
+      transition: all 0.2s ease;
     }
 
-    /* ==========================================================================
-       6. PANTALLA 3: VISTA FINAL DEL DASHBOARD REESTRUCTURADO (ENTREGA A LA COO)
-       ========================================================================== */
-    .preview-shell {
-      max-width: 1200px;
-      width: 100%;
-      margin: 0 auto;
-      padding: 22px;
-    }
-    .preview-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
-      padding-bottom: 14px;
-      margin-bottom: 16px;
-      border-bottom: 2px solid rgba(212, 175, 55, 0.35);
-    }
-    .preview-summary-row {
-      display: grid;
-      grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr);
-      gap: 14px;
-      margin-bottom: 16px;
-    }
-    .headline-card {
-      background: linear-gradient(135deg, #253d2c 0%, #11261e 100%);
-      border: 2.5px solid var(--gold);
-      border-radius: 10px;
-      padding: 14px 16px;
-    }
-    .headline-card-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 8px;
-    }
-    .headline-text {
-      font-size: 14px;
-      font-weight: 700;
-      color: #fefce8;
-      line-height: 1.48;
-    }
-    .metrics-mini-card {
-      background: #0a1b15;
-      border: 2px solid var(--gold-dark);
-      border-radius: 10px;
-      padding: 14px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 8px;
-    }
-    .metrics-nums {
-      display: flex;
-      justify-content: space-between;
-      font-size: 12px;
-      font-weight: 700;
-      color: #cbd5e1;
-      padding-top: 6px;
-      border-top: 1px solid rgba(212, 175, 55, 0.25);
+    .drop-zone.drag-over {
+      border-color: #38bdf8;
+      background: rgba(56, 189, 248, 0.14);
+      transform: scale(1.01);
     }
 
-    .preview-board {
-      background: rgba(7, 21, 16, 0.72);
-      border: 2px solid rgba(212, 175, 55, 0.45);
-      border-radius: 12px;
-      padding: 16px;
-      margin-bottom: 18px;
+    /* Scrollbar estilizada */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
     }
-    .preview-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 14px;
+    ::-webkit-scrollbar-track {
+      background: #06140e;
     }
-    .preview-card {
-      background: var(--parchment);
-      color: var(--ink-dark);
-      border: 2.5px solid var(--emerald);
-      border-radius: 10px;
-      padding: 12px;
-      display: flex;
-      flex-direction: column;
-    }
-    .preview-card.card-unfixed {
-      border-color: var(--crimson);
-    }
-    .preview-card-svg {
-      flex: 1;
-      min-height: 165px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin-top: 6px;
-    }
-    .preview-card-svg svg {
-      width: 100%;
-      height: auto;
-    }
-    .pruned-strip {
-      margin-top: 14px;
-      padding-top: 12px;
-      border-top: 1.5px dashed rgba(16, 185, 129, 0.45);
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-      font-size: 12px;
-      color: #a7f3d0;
-    }
-    .pruned-chip {
-      background: #064e3b;
-      border: 1px solid var(--emerald);
-      color: #ecfdf5;
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-weight: 700;
-      font-size: 11px;
-    }
-
-    .preview-actions {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 12px;
-    }
-
-    /* ==========================================================================
-       7. PANTALLA 4: DICTAMEN FINAL DEL COMITÉ DE DIRECCIÓN
-       ========================================================================== */
-    .verdict-shell {
-      max-width: 880px;
-      width: 100%;
-      margin: 0 auto;
-      padding: 26px;
-      text-align: center;
-    }
-    .verdict-kpis {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 10px;
-      margin: 18px 0;
-    }
-    .kpi-tile {
-      background: #0a1b15;
-      border: 2px solid var(--gold-dark);
-      border-radius: 10px;
-      padding: 12px 8px;
-    }
-    .kpi-label {
-      font-family: var(--font-pixel);
-      font-size: 7.5px;
-      color: #94a3b8;
-      margin-bottom: 6px;
-    }
-    .kpi-val {
-      font-family: var(--font-pixel);
-      font-size: 15px;
-      color: var(--gold);
-    }
-
-    .rubric-box {
-      background: #0a1b15;
-      border: 2px solid var(--gold-deep);
-      border-radius: 10px;
-      padding: 14px;
-      text-align: left;
-      margin-bottom: 18px;
-    }
-    .rubric-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 8px;
-      margin-top: 10px;
-    }
-    .rubric-row {
-      background: #10241c;
-      border: 1.5px solid #2d5c48;
-      border-radius: 8px;
-      padding: 8px 10px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 12px;
-      font-weight: 600;
-    }
-    .rubric-row.ok { border-color: var(--emerald); color: #d1fae5; }
-    .rubric-row.fail { border-color: var(--crimson); color: #fecaca; }
-
-    /* ==========================================================================
-       8. PIE DE PÁGINA FIJO
-       ========================================================================== */
-    .site-footer {
-      background: rgba(5, 16, 12, 0.96);
-      border-top: 2px solid rgba(212, 175, 55, 0.55);
-      padding: 9px 14px;
-      text-align: center;
-      font-size: 12px;
-      color: #cbd5e1;
-    }
-    .site-footer strong {
-      color: var(--gold);
-    }
-
-    /* ==========================================================================
-       9. RESPONSIVE (TABLET Y MÓVIL)
-       ========================================================================== */
-    @media (max-width: 1024px) {
-      .warroom-layout {
-        grid-template-columns: 1fr;
-      }
-      .preview-summary-row {
-        grid-template-columns: 1fr;
-      }
-      .preview-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-    }
-    @media (max-width: 680px) {
-      .dossier-grid,
-      .panels-grid,
-      .preview-grid,
-      .rubric-grid {
-        grid-template-columns: 1fr;
-      }
-      .verdict-kpis {
-        grid-template-columns: repeat(2, 1fr);
-      }
-      .welcome-card,
-      .preview-shell,
-      .verdict-shell {
-        padding: 16px;
-      }
-      .vol-slider {
-        display: none;
-      }
+    ::-webkit-scrollbar-thumb {
+      background: #9a7411;
+      border-radius: 4px;
     }
   </style>
 </head>
-<body>
+<body class="p-2 sm:p-4 flex flex-col gap-3 select-none">
 
-  <!-- ==================== HUD SUPERIOR ESTILO ZELDA ==================== -->
-  <header class="hud-header">
-    <div class="hud-inner">
-      <!-- Izquierda: Corazones de Paciencia de la COO -->
-      <div class="hud-group">
-        <div class="hud-pill" style="flex-direction: column; align-items: flex-start; gap: 2px;">
-          <div style="display:flex; align-items:center; gap:8px; width:100%; justify-content:space-between;">
-            <span class="hud-label">PACIENCIA COO</span>
-            <span id="hud-load-text" class="font-pixel" style="font-size:8px; color:#f87171;">CARGA 96%</span>
-          </div>
-          <div id="hud-hearts" class="hearts-row" aria-label="Corazones de paciencia"></div>
+  <!-- ==================== HUD SUPERIOR ESTILO NINTENDO / ZELDA ==================== -->
+  <header class="zelda-frame px-3 py-3 sm:px-5 sm:py-3.5 flex flex-wrap items-center justify-between gap-3 z-20">
+    <!-- Título y Emblema Trifuerza -->
+    <div class="flex items-center gap-3">
+      <svg class="w-9 h-9 sm:w-11 sm:h-11 shrink-0 drop-shadow-[0_0_8px_rgba(244,196,48,0.65)]" viewBox="0 0 100 90" fill="none">
+        <polygon points="50,6 73,46 27,46" fill="#f4c430" stroke="#fef08a" stroke-width="2"/>
+        <polygon points="27,46 50,86 4,86" fill="#f4c430" stroke="#fef08a" stroke-width="2"/>
+        <polygon points="73,46 96,86 50,86" fill="#f4c430" stroke="#fef08a" stroke-width="2"/>
+      </svg>
+      <div>
+        <div class="flex items-center gap-2">
+          <span class="text-[10px] sm:text-xs font-pixel text-amber-300 tracking-wider">CERTIPROF DSTPC • CAP. 6</span>
+          <span class="hidden md:inline-block text-[10px] bg-sky-950 border border-sky-400 text-sky-300 px-2 py-0.5 rounded-full font-semibold">EDICIÓN REINO DE HYRULE</span>
         </div>
+        <h1 class="text-sm sm:text-lg font-bold text-amber-50 tracking-tight mt-0.5">
+          THE DATA TRAILER: <span class="text-amber-300">Del Dashboard al Guion Ejecutivo</span>
+        </h1>
+      </div>
+    </div>
 
-        <!-- Temporizador 120s -->
-        <div class="hud-pill timer-wrap">
-          <div class="timer-top">
-            <span class="hud-label">TIEMPO</span>
-            <span id="hud-clock" class="font-pixel" style="font-size:10px; color:#fefce8;">02:00</span>
-          </div>
-          <div class="timer-track">
-            <div id="hud-timer-fill" class="timer-fill"></div>
-          </div>
+    <!-- Medidores HUD: Corazones de Paciencia, Cronómetro, Rupias y Sonido -->
+    <div class="flex flex-wrap items-center gap-3 sm:gap-5">
+      <!-- Corazones de Paciencia del Ejecutivo -->
+      <div class="bg-black/45 border border-amber-500/40 rounded-lg px-2.5 py-1.5 flex flex-col items-center">
+        <span class="text-[9px] font-pixel text-rose-300 mb-1">PACIENCIA EJECUTIVA</span>
+        <div id="hearts-container" class="flex items-center gap-1" title="Representa los 120 segundos de atención del ejecutivo">
+          <!-- Renderizado dinámico de 6 corazones SVG -->
         </div>
       </div>
 
-      <!-- Centro: 4 Medallones + Rupias DSTPC + Récord -->
-      <div class="hud-group">
-        <div class="hud-pill" title="4 Fases de Auditoría DSTPC">
-          <span class="hud-label">FASES</span>
-          <div class="medallions-row">
-            <div id="med-0" class="medallion">1</div>
-            <div id="med-1" class="medallion">2</div>
-            <div id="med-2" class="medallion">3</div>
-            <div id="med-3" class="medallion">4</div>
-          </div>
-        </div>
+      <!-- Temporizador 120s -->
+      <div id="timer-box" class="bg-black/55 border-2 border-amber-400/70 rounded-lg px-3 py-1.5 text-center min-w-[118px]">
+        <span class="text-[9px] font-pixel text-amber-300 block">TIEMPO</span>
+        <span id="timer-display" class="font-pixel text-base sm:text-lg text-white">02:00</span>
+        <span id="timer-status" class="block text-[9px] font-bold text-emerald-400 uppercase tracking-wider">EN CURSO</span>
+      </div>
 
-        <div class="hud-pill" title="Puntos DSTPC (Máximo 250)">
-          <svg viewBox="0 0 16 22" width="14" height="19" aria-hidden="true">
-            <polygon points="8,1 15,6 15,16 8,21 1,16 1,6" fill="#10b981" stroke="#a7f3d0" stroke-width="1.4" />
-            <polygon points="8,4 12,7 12,15 8,18 4,15 4,7" fill="#34d399" opacity="0.7" />
-          </svg>
-          <span id="hud-score" class="font-pixel" style="font-size:10px; color:#34d399;">000/250</span>
-        </div>
-
-        <div class="hud-pill" title="Mejor puntuación guardada">
-          <span class="hud-label">HI</span>
-          <span id="hud-hi" class="font-pixel" style="font-size:9px; color:#facc15;">000</span>
+      <!-- Contador de Rupias (Score / 200) -->
+      <div class="bg-black/55 border-2 border-emerald-400/70 rounded-lg px-3 py-1.5 flex items-center gap-2">
+        <svg class="w-6 h-7 shrink-0" viewBox="0 0 32 42">
+          <polygon points="16,2 29,12 29,30 16,40 3,30 3,12" fill="#22c55e" stroke="#bbf7d0" stroke-width="2"/>
+          <polygon points="16,8 23,14 23,28 16,34 9,28 9,14" fill="#4ade80"/>
+        </svg>
+        <div>
+          <span class="text-[9px] font-pixel text-emerald-300 block">RUPIAS</span>
+          <span class="font-pixel text-sm sm:text-base text-white"><span id="score-display">0</span><span class="text-xs text-emerald-300">/200</span></span>
         </div>
       </div>
 
-      <!-- Derecha: Música Chiptune + Volumen + SFX + Reiniciar -->
-      <div class="hud-group">
-        <div class="hud-pill" style="padding:4px 8px;">
-          <button id="btn-music" class="hud-btn" style="border:none; background:transparent; padding:2px 4px;" onclick="game.toggleMusic()" title="Música Chiptune ON/OFF">
-            <div id="music-eq" class="eq-wrap">
-              <span class="eq-bar eq-1"></span>
-              <span class="eq-bar eq-2"></span>
-              <span class="eq-bar eq-3"></span>
-            </div>
-            <span id="music-status-lbl">BGM</span>
-          </button>
-          <input id="music-vol" class="vol-slider" type="range" min="0" max="100" value="35" oninput="game.setMusicVolume(this.value)" title="Volumen Música" />
-        </div>
-
-        <button id="btn-sfx" class="hud-btn" onclick="game.toggleSfx()" title="Efectos SFX ON/OFF">
-          <span id="sfx-icon">🔊</span>
-          <span>SFX</span>
-        </button>
-
-        <button class="hud-btn" onclick="game.returnToTitle()" title="Reiniciar y volver a la portada">
-          ↺
-        </button>
-      </div>
+      <!-- Botón Audio Retro -->
+      <button id="mute-btn" onclick="toggleMute()" class="nintendo-btn px-2.5 py-2 text-xs font-pixel flex items-center gap-1.5" title="Activar/Silenciar audio 8-bit">
+        <span id="mute-icon">🔊</span>
+      </button>
     </div>
   </header>
 
-  <!-- ==================== CONTENEDOR PRINCIPAL ==================== -->
-  <main class="main-container">
+  <!-- ==================== PANTALLA DIVIDIDA PRINCIPAL ==================== -->
+  <main id="game-workspace" class="grid grid-cols-1 lg:grid-cols-12 gap-4 flex-1 items-stretch">
 
-    <!-- ==================== PANTALLA 1: PORTADA ZELDA ==================== -->
-    <section id="screen-welcome" class="zelda-box welcome-card">
-      <div class="welcome-meta">
-        <span>CERTIPROF DSTPC · CAPÍTULOS 4, 5, 6 Y 7</span>
-        <span style="color:#34d399;">● SIMULADOR HYRULE WAR ROOM</span>
-      </div>
-
-      <!-- Trifuerza SVG Animada -->
-      <div style="display:flex; justify-content:center; margin:6px 0 8px;">
-        <svg viewBox="0 0 120 104" width="108" height="94" class="triforce-anim" aria-label="Trifuerza Ejecutiva">
-          <defs>
-            <linearGradient id="triforceGold" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="#fef08a" />
-              <stop offset="50%" stop-color="#facc15" />
-              <stop offset="100%" stop-color="#b45309" />
-            </linearGradient>
-          </defs>
-          <polygon points="60,4 88,52 32,52" fill="url(#triforceGold)" stroke="#78350f" stroke-width="2.5" />
-          <polygon points="32,52 60,100 4,100" fill="url(#triforceGold)" stroke="#78350f" stroke-width="2.5" />
-          <polygon points="88,52 116,100 60,100" fill="url(#triforceGold)" stroke="#78350f" stroke-width="2.5" />
-        </svg>
-      </div>
-
-      <h1 class="welcome-title">THE EXECUTIVE WAR ROOM</h1>
-      <p class="welcome-sub">Auditoría Cognitiva y Reestructuración de Dashboard (CertiProf DSTPC — Cap. 4, 5, 6 y 7)</p>
-      <p class="welcome-desc">
-        Eres el <strong>Lead Data Storyteller &amp; Auditor Cognitivo</strong>. Ingresas a una sesión de crisis de <strong>120 segundos</strong> con <strong>Victoria Thorne (COO)</strong>: el equipo previo entregó un dashboard con 6 paneles saturados que camuflan el colapso del EBITDA.
-      </p>
-
-      <div class="dossier-grid">
-        <div class="dossier-item">
-          <h4>⚔️ CONTRADICCIÓN ANALÍTICA</h4>
-          <p>La facturación bruta subió <strong>+14%</strong>, pero el Margen Operativo Neto (EBITDA) colapsó <strong>-420 bps</strong>.</p>
-        </div>
-        <div class="dossier-item">
-          <h4>👑 EXPEDIENTE COO (CAP. 4)</h4>
-          <p><strong>Victoria Thorne</strong> · Nivel C · Alta alfabetización en P&amp;L · Exige formato <strong>Finito, Explicativo y Concreto</strong>.</p>
-        </div>
-        <div class="dossier-item">
-          <h4>🏆 RÚBRICA DSTPC (250 PTS)</h4>
-          <p>Ejecuta las 4 Fases (Poda 4D, Gestalt, Setup Preatentivo y Clímax P&amp;L) para recuperar <strong>$680K</strong>.</p>
-        </div>
-      </div>
-
-      <button class="btn-zelda" onclick="game.startSession()">
-        <span>⚔️ INICIAR SESIÓN EN EL WAR ROOM</span>
-      </button>
-
-      <div class="author-badge">
-        <span class="font-pixel" style="font-size:8px; color:#94a3b8;">CREADO POR</span>
-        <span class="author-pill">Ing. Josué Guillermo Zúñiga Hernández</span>
-      </div>
-    </section>
-
-    <!-- ==================== PANTALLA 2: WAR ROOM (120 SEGUNDOS) ==================== -->
-    <section id="screen-warroom" class="hidden warroom-layout">
-      <!-- Columna Izquierda (60%): Dashboard de 6 Paneles SVG -->
-      <div class="zelda-box dashboard-section">
-        <div class="section-head">
+    <!-- ==================== COLUMNA IZQUIERDA: PIEDRA SHEIKAH (DASHBOARD CRUDO) ==================== -->
+    <section class="lg:col-span-6 zelda-frame p-3 sm:p-4 flex flex-col gap-3">
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-amber-500/30 pb-2.5">
+        <div class="flex items-center gap-2">
+          <!-- Ojo Sheikah SVG -->
+          <svg class="w-6 h-6 text-sky-400 shrink-0" viewBox="0 0 40 40" fill="none">
+            <path d="M4 20C9 11 14 8 20 8C26 8 31 11 36 20C31 29 26 32 20 32C14 32 9 29 4 20Z" stroke="#38bdf8" stroke-width="2.5"/>
+            <circle cx="20" cy="20" r="5.5" fill="#38bdf8"/>
+            <path d="M20 2V6M12 4L14 7M28 4L26 7M20 34V38" stroke="#38bdf8" stroke-width="2" stroke-linecap="round"/>
+          </svg>
           <div>
-            <div class="section-title">DASHBOARD CORPORATIVO DE OPERACIONES Y RETAIL (Q3)</div>
-            <div class="section-subtitle">6 Paneles Interdependientes · Mutan en tiempo real con tu cirugía perceptual</div>
+            <h2 class="font-pixel text-[11px] sm:text-xs text-sky-300">PIEDRA SHEIKAH: TABLERO CRUDO</h2>
+            <p class="text-xs text-slate-300">4 paneles de BI sin jerarquía narrativa. Inspecciona y extrae el guion.</p>
           </div>
-          <span id="dash-active-badge" class="status-tag tag-sick">6 PANELES ACTIVOS</span>
+        </div>
+        <span id="step3-drag-hint" class="hidden text-[11px] bg-amber-500/20 border border-amber-400 text-amber-200 px-2.5 py-1 rounded-md font-semibold">
+          ✦ Arrastra o usa los botones de cada panel en el Paso 3
+        </span>
+      </div>
+
+      <!-- Grid 2x2 de Paneles BI en SVG -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 flex-1">
+
+        <!-- PANEL 1: GASTO LOGÍSTICO SEMANAL (DRILL DOWN) -->
+        <article id="panel-card-1" draggable="true" ondragstart="handleDragStart(event, 'panel1')" class="sheikah-slate p-3 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-1 mb-1">
+              <span class="text-[10px] font-pixel text-sky-300">PANEL 1 • LOGÍSTICA</span>
+              <span id="badge-panel1" class="text-[10px] px-2 py-0.5 rounded bg-sky-950 text-sky-300 border border-sky-500/40 font-semibold">Costo Semanal</span>
+            </div>
+            <h3 class="text-sm font-bold text-white">Gasto Logístico Operativo</h3>
+            <p class="text-[11px] text-slate-300 mb-2">Estándar: <strong class="text-emerald-300">$400K/sem</strong> → Pico actual: <strong class="text-rose-400">$480K (+$80K)</strong></p>
+
+            <!-- SVG Gráfico Panel 1 -->
+            <svg viewBox="0 0 260 118" class="w-full h-28 bg-slate-950/70 rounded border border-sky-500/25 p-1">
+              <!-- Línea meta reducción 25% ($300K) -->
+              <line x1="28" y1="82" x2="248" y2="82" stroke="#22c55e" stroke-width="1.5" stroke-dasharray="4 3"/>
+              <text x="30" y="78" fill="#4ade80" font-size="8" font-family="Space Grotesk">Meta -25% ($300K)</text>
+              <!-- Línea base normalidad ($400K) -->
+              <line x1="28" y1="56" x2="248" y2="56" stroke="#f4c430" stroke-width="1.2" stroke-dasharray="2 2"/>
+              <text x="30" y="52" fill="#fde047" font-size="8" font-family="Space Grotesk">Normal ($400K)</text>
+              <!-- Barras semanales -->
+              <rect x="38" y="56" width="22" height="44" rx="2" fill="#0284c7"/>
+              <rect x="74" y="54" width="22" height="46" rx="2" fill="#0284c7"/>
+              <rect x="110" y="58" width="22" height="42" rx="2" fill="#0284c7"/>
+              <rect x="146" y="42" width="22" height="58" rx="2" fill="#f59e0b"/>
+              <rect x="182" y="28" width="22" height="72" rx="2" fill="#ef4444"/>
+              <rect x="218" y="22" width="22" height="78" rx="2" fill="#ef4444"/>
+              <!-- Callout Drill Down -->
+              <circle cx="229" cy="22" r="4" fill="#fef08a"/>
+              <text x="155" y="14" fill="#fca5a5" font-size="8.5" font-weight="bold" font-family="Space Grotesk">+$80K/sem (Línea 4)</text>
+              <!-- Eje X -->
+              <text x="41" y="112" fill="#94a3b8" font-size="8">S1</text>
+              <text x="77" y="112" fill="#94a3b8" font-size="8">S2</text>
+              <text x="113" y="112" fill="#94a3b8" font-size="8">S3</text>
+              <text x="149" y="112" fill="#94a3b8" font-size="8">S4</text>
+              <text x="185" y="112" fill="#94a3b8" font-size="8">S5</text>
+              <text x="221" y="112" fill="#94a3b8" font-size="8">S6</text>
+            </svg>
+          </div>
+
+          <div class="mt-2 flex items-center justify-between gap-1.5">
+            <button onclick="inspectPanel('panel1')" class="text-[11px] px-2 py-1 rounded bg-sky-950 hover:bg-sky-900 border border-sky-400/50 text-sky-200 font-medium">
+              🔍 Drill Down (p.169)
+            </button>
+            <div class="step3-controls hidden flex gap-1">
+              <button onclick="classifyPanel('panel1', 'used')" class="text-[10px] px-2 py-1 rounded bg-emerald-700 hover:bg-emerald-600 text-white font-bold">+ Guion</button>
+              <button onclick="classifyPanel('panel1', 'discarded')" class="text-[10px] px-2 py-1 rounded bg-slate-700 hover:bg-slate-600 text-slate-200">Descartar</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- PANEL 2: VENTAS POR PRODUCTO (DISTRACTOR NO ALINEADO) -->
+        <article id="panel-card-2" draggable="true" ondragstart="handleDragStart(event, 'panel2')" class="sheikah-slate p-3 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-1 mb-1">
+              <span class="text-[10px] font-pixel text-sky-300">PANEL 2 • COMERCIAL</span>
+              <span id="badge-panel2" class="text-[10px] px-2 py-0.5 rounded bg-sky-950 text-sky-300 border border-sky-500/40 font-semibold">Unidades</span>
+            </div>
+            <h3 class="text-sm font-bold text-white">Ventas por Línea de Producto</h3>
+            <p class="text-[11px] text-slate-300 mb-2">Catálogo A: 42% • Catálogo B: 35% • Catálogo C: 23%</p>
+
+            <!-- SVG Gráfico Panel 2 -->
+            <svg viewBox="0 0 260 118" class="w-full h-28 bg-slate-950/70 rounded border border-sky-500/25 p-1">
+              <rect x="35" y="24" width="175" height="18" rx="3" fill="#38bdf8" opacity="0.85"/>
+              <text x="42" y="36" fill="#04131d" font-size="9" font-weight="bold">Escudos Hylianos (42%)</text>
+              <rect x="35" y="50" width="142" height="18" rx="3" fill="#818cf8" opacity="0.85"/>
+              <text x="42" y="62" fill="#04131d" font-size="9" font-weight="bold">Arcos Sheikah (35%)</text>
+              <rect x="35" y="76" width="96" height="18" rx="3" fill="#2dd4bf" opacity="0.85"/>
+              <text x="42" y="88" fill="#04131d" font-size="9" font-weight="bold">Pociones Rojas (23%)</text>
+              <text x="35" y="109" fill="#94a3b8" font-size="8">Sin variación anómala en demanda comercial Q3</text>
+            </svg>
+          </div>
+
+          <div class="mt-2 flex items-center justify-between gap-1.5">
+            <button onclick="inspectPanel('panel2')" class="text-[11px] px-2 py-1 rounded bg-sky-950 hover:bg-sky-900 border border-sky-400/50 text-sky-200 font-medium">
+              🔍 Inspeccionar
+            </button>
+            <div class="step3-controls hidden flex gap-1">
+              <button onclick="classifyPanel('panel2', 'used')" class="text-[10px] px-2 py-1 rounded bg-emerald-700 hover:bg-emerald-600 text-white font-bold">+ Guion</button>
+              <button onclick="classifyPanel('panel2', 'discarded')" class="text-[10px] px-2 py-1 rounded bg-slate-700 hover:bg-slate-600 text-slate-200">Descartar</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- PANEL 3: ÓRDENES URGENTES — INTERSECCIÓN AÉREO VS TERRESTRE + TÉCNICA 2+2 -->
+        <article id="panel-card-3" draggable="true" ondragstart="handleDragStart(event, 'panel3')" class="sheikah-slate p-3 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-1 mb-1">
+              <span class="text-[10px] font-pixel text-amber-300">PANEL 3 • FLETES</span>
+              <span id="badge-panel3" class="text-[10px] px-2 py-0.5 rounded bg-amber-950 text-amber-300 border border-amber-500/50 font-semibold">Intersección</span>
+            </div>
+            <h3 class="text-sm font-bold text-white">Órdenes Urgentes: Aéreo vs. Terrestre</h3>
+            <p class="text-[11px] text-slate-300 mb-2">Cruce crítico en Mayo por falla de selladora Línea 4.</p>
+
+            <!-- SVG Gráfico Panel 3 con soporte Técnica 2+2 -->
+            <svg viewBox="0 0 260 118" class="w-full h-28 bg-slate-950/70 rounded border border-sky-500/25 p-1">
+              <!-- Ejes -->
+              <line x1="28" y1="15" x2="28" y2="98" stroke="#334155" stroke-width="1"/>
+              <line x1="28" y1="98" x2="246" y2="98" stroke="#334155" stroke-width="1"/>
+              <!-- Flete Terrestre (baja levemente) -->
+              <polyline points="36,42 86,46 136,54 186,62 236,68" fill="none" stroke="#38bdf8" stroke-width="2.5"/>
+              <text x="180" y="79" fill="#38bdf8" font-size="8" font-weight="bold">Terrestre</text>
+              <!-- Flete Aéreo (se dispara y cruza en Mayo) -->
+              <polyline points="36,84 86,78 136,54 186,30 236,18" fill="none" stroke="#ef4444" stroke-width="2.8"/>
+              <text x="186" y="21" fill="#fca5a5" font-size="8" font-weight="bold">Flete Aéreo</text>
+
+              <!-- Grupo de anotación ocultable por Técnica 2+2 -->
+              <g id="panel3-callout-group">
+                <circle cx="136" cy="54" r="6" fill="none" stroke="#f4c430" stroke-width="2"/>
+                <circle cx="136" cy="54" r="2.5" fill="#f4c430"/>
+                <rect x="74" y="14" width="118" height="22" rx="4" fill="#451a03" stroke="#f4c430" stroke-width="1"/>
+                <text x="80" y="24" fill="#fef08a" font-size="7.5" font-weight="bold">¡CRUCE EN MAYO! (+40%)</text>
+                <text x="80" y="33" fill="#fde68a" font-size="7">Impacto P&L: $1.2M/año</text>
+              </g>
+
+              <!-- Meses -->
+              <text x="32" y="110" fill="#94a3b8" font-size="8">Mar</text>
+              <text x="82" y="110" fill="#94a3b8" font-size="8">Abr</text>
+              <text x="130" y="110" fill="#f4c430" font-size="8" font-weight="bold">May</text>
+              <text x="182" y="110" fill="#94a3b8" font-size="8">Jun</text>
+              <text x="230" y="110" fill="#94a3b8" font-size="8">Jul</text>
+            </svg>
+          </div>
+
+          <div class="mt-2 flex flex-wrap items-center justify-between gap-1.5">
+            <button id="btn-two-plus-two" onclick="triggerTwoPlusTwo()" class="text-[10px] px-2 py-1 rounded bg-amber-900/80 hover:bg-amber-800 border border-amber-400 text-amber-200 font-bold" title="Técnica 2+2 (Cap. 6): Oculta la etiqueta 3s para que el ejecutivo deduzca el cruce por sí mismo">
+              👁️ Técnica 2+2 (+20 pts)
+            </button>
+            <div class="step3-controls hidden flex gap-1">
+              <button onclick="classifyPanel('panel3', 'used')" class="text-[10px] px-2 py-1 rounded bg-emerald-700 hover:bg-emerald-600 text-white font-bold">+ Guion</button>
+              <button onclick="classifyPanel('panel3', 'discarded')" class="text-[10px] px-2 py-1 rounded bg-slate-700 hover:bg-slate-600 text-slate-200">Descartar</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- PANEL 4: MARKETING DIGITAL (TANGENCIAL / RUIDO) -->
+        <article id="panel-card-4" draggable="true" ondragstart="handleDragStart(event, 'panel4')" class="sheikah-slate p-3 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-1 mb-1">
+              <span class="text-[10px] font-pixel text-sky-300">PANEL 4 • MARKETING</span>
+              <span id="badge-panel4" class="text-[10px] px-2 py-0.5 rounded bg-sky-950 text-sky-300 border border-sky-500/40 font-semibold">Clics & CPA</span>
+            </div>
+            <h3 class="text-sm font-bold text-white">Campañas Digitales & CTR</h3>
+            <p class="text-[11px] text-slate-300 mb-2">CTR: 3.4% • CPA: $14.20 (Métrica tangencial)</p>
+
+            <!-- SVG Gráfico Panel 4 -->
+            <svg viewBox="0 0 260 118" class="w-full h-28 bg-slate-950/70 rounded border border-sky-500/25 p-1">
+              <path d="M25,75 Q65,45 105,65 T185,50 T245,58 L245,98 L25,98 Z" fill="rgba(168, 85, 247, 0.25)" stroke="#c084fc" stroke-width="2"/>
+              <circle cx="105" cy="65" r="3" fill="#e9d5ff"/>
+              <circle cx="185" cy="50" r="3" fill="#e9d5ff"/>
+              <text x="32" y="26" fill="#d8b4fe" font-size="8.5" font-weight="bold">Tráfico Web: 148,200 clics</text>
+              <text x="32" y="109" fill="#94a3b8" font-size="8">Sin causalidad con despachos de Línea 4</text>
+            </svg>
+          </div>
+
+          <div class="mt-2 flex items-center justify-between gap-1.5">
+            <button onclick="inspectPanel('panel4')" class="text-[11px] px-2 py-1 rounded bg-sky-950 hover:bg-sky-900 border border-sky-400/50 text-sky-200 font-medium">
+              🔍 Inspeccionar
+            </button>
+            <div class="step3-controls hidden flex gap-1">
+              <button onclick="classifyPanel('panel4', 'used')" class="text-[10px] px-2 py-1 rounded bg-emerald-700 hover:bg-emerald-600 text-white font-bold">+ Guion</button>
+              <button onclick="classifyPanel('panel4', 'discarded')" class="text-[10px] px-2 py-1 rounded bg-slate-700 hover:bg-slate-600 text-slate-200">Descartar</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ==================== COLUMNA DERECHA: CONSOLA DE INGENIERÍA INVERSA ==================== -->
+    <section class="lg:col-span-6 zelda-frame p-3 sm:p-4 flex flex-col justify-between gap-3">
+
+      <!-- BLOQUE SUPERIOR: AVATAR EJECUTIVO IMPACIENTE + DIÁLOGO ZELDA -->
+      <div class="zelda-dialog p-3 sm:p-4 flex flex-col sm:flex-row items-start gap-3.5">
+        <!-- Retrato Pixel-Art SVG del Gran Consejero / Ejecutivo de Hyrule -->
+        <div class="shrink-0 flex flex-col items-center">
+          <div id="exec-avatar-frame" class="w-16 h-16 sm:w-20 sm:h-20 rounded-lg border-2 border-amber-400 bg-gradient-to-b from-emerald-950 to-slate-950 flex items-center justify-center overflow-hidden shadow-inner">
+            <svg id="exec-avatar-svg" viewBox="0 0 64 64" class="w-14 h-14 sm:w-16 sm:h-16">
+              <!-- Corona / Diadema Real -->
+              <rect x="18" y="8" width="28" height="6" fill="#f4c430"/>
+              <polygon points="32,3 36,8 28,8" fill="#38bdf8"/>
+              <!-- Cabello / Capucha -->
+              <rect x="14" y="14" width="36" height="30" rx="4" fill="#1e3a2f"/>
+              <!-- Rostro -->
+              <rect x="18" y="16" width="28" height="24" rx="3" fill="#fde68a"/>
+              <!-- Cejas dinámicas -->
+              <g id="exec-brows">
+                <line x1="21" y1="22" x2="29" y2="25" stroke="#451a03" stroke-width="2.5" stroke-linecap="round"/>
+                <line x1="43" y1="22" x2="35" y2="25" stroke="#451a03" stroke-width="2.5" stroke-linecap="round"/>
+              </g>
+              <!-- Ojos -->
+              <rect x="23" y="25" width="4" height="4" fill="#1c1917"/>
+              <rect x="37" y="25" width="4" height="4" fill="#1c1917"/>
+              <!-- Boca dinámica -->
+              <g id="exec-mouth">
+                <line x1="26" y1="34" x2="38" y2="34" stroke="#78350f" stroke-width="2.5" stroke-linecap="round"/>
+              </g>
+              <!-- Túnica Ejecutiva -->
+              <path d="M10 60 C10 46 54 46 54 60 Z" fill="#065f46" stroke="#f4c430" stroke-width="2"/>
+              <polygon points="32,46 37,54 32,60 27,54" fill="#f4c430"/>
+            </svg>
+          </div>
+          <span id="exec-mood-tag" class="mt-1.5 text-[9px] font-pixel px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-400/40">IMPACIENTE</span>
         </div>
 
-        <div class="panels-grid">
-          <article id="card-p1" class="dash-panel">
-            <div class="panel-top">
-              <span class="panel-name">P1 · Composición de Costos</span>
-              <span id="status-p1" class="status-tag tag-sick">ENFERMO</span>
-            </div>
-            <div id="svg-p1" class="panel-svg-box"></div>
-          </article>
-
-          <article id="card-p2" class="dash-panel">
-            <div class="panel-top">
-              <span class="panel-name">P2 · Rendimiento Regional</span>
-              <span id="status-p2" class="status-tag tag-sick">ENFERMO</span>
-            </div>
-            <div id="svg-p2" class="panel-svg-box"></div>
-          </article>
-
-          <article id="card-p3" class="dash-panel">
-            <div class="panel-top">
-              <span class="panel-name">P3 · Adquisición Marketing</span>
-              <span id="status-p3" class="status-tag tag-sick">ENFERMO</span>
-            </div>
-            <div id="svg-p3" class="panel-svg-box"></div>
-          </article>
-
-          <article id="card-p4" class="dash-panel">
-            <div class="panel-top">
-              <span class="panel-name">P4 · Matriz de Retención</span>
-              <span id="status-p4" class="status-tag tag-sick">ENFERMO</span>
-            </div>
-            <div id="svg-p4" class="panel-svg-box"></div>
-          </article>
-
-          <article id="card-p5" class="dash-panel">
-            <div class="panel-top">
-              <span class="panel-name">P5 · Dispersión Logística</span>
-              <span id="status-p5" class="status-tag tag-sick">ENFERMO</span>
-            </div>
-            <div id="svg-p5" class="panel-svg-box"></div>
-          </article>
-
-          <article id="card-p6" class="dash-panel">
-            <div class="panel-top">
-              <span class="panel-name">P6 · Tabla Operativa (120 filas)</span>
-              <span id="status-p6" class="status-tag tag-sick">ENFERMO</span>
-            </div>
-            <div id="svg-p6" class="panel-svg-box"></div>
-          </article>
+        <!-- Caja de Diálogo Narrativo -->
+        <div class="flex-1 min-w-0">
+          <div class="flex items-center justify-between gap-2 mb-1">
+            <span class="font-pixel text-[10px] text-amber-300">GRAN CONSEJERO DE HYRULE</span>
+            <span id="study-guide-ref" class="text-[11px] font-semibold text-sky-300 bg-sky-950/90 px-2 py-0.5 rounded border border-sky-500/30">
+              Study Guide Cap. 6 • p. 172
+            </span>
+          </div>
+          <p id="exec-dialogue" class="text-xs sm:text-sm text-amber-50 leading-relaxed">
+            «Tengo <strong>2 minutos</strong> antes de entrar al Consejo Real. No me muestres ese tablero crudo ni me expliques cómo limpiaste las tablas SQL; dime <strong>dónde está el problema, cuánto cuesta en el P&L y qué hacemos</strong>.» <span class="zelda-caret">▼</span>
+          </p>
         </div>
       </div>
 
-      <!-- Columna Derecha (40%): Consola de Auditoría + Avatar COO -->
-      <aside id="console-box" class="zelda-box console-section">
-        <!-- Tarjeta de Victoria Thorne (COO) -->
-        <div class="coo-card">
-          <div id="coo-avatar-frame" class="coo-avatar-frame">
-            <svg id="coo-avatar-svg" viewBox="0 0 64 64" width="64" height="64"></svg>
+      <!-- MEDIDOR DE PERMISO EJECUTIVO (0% A 100%) + BOTÓN DATA TRAILER -->
+      <div class="bg-black/45 border border-amber-500/40 rounded-lg p-3 flex flex-col sm:flex-row items-center justify-between gap-3">
+        <div class="w-full sm:flex-1">
+          <div class="flex items-center justify-between text-xs mb-1">
+            <span class="font-pixel text-[10px] text-amber-200">PERMISO PARA CONTAR LA HISTORIA</span>
+            <span id="permission-percent" class="font-pixel text-xs text-emerald-400">0%</span>
           </div>
-          <div class="coo-info">
-            <div class="coo-head">
-              <span class="coo-name">VICTORIA THORNE (COO)</span>
-              <span id="coo-mood" class="coo-mood" style="background:#fee2e2; color:#991b1b;">FURIOSA</span>
-            </div>
-            <p id="coo-quote" class="coo-quote">"¡Facturamos +14% pero el EBITDA cayó 420 bps y no entiendo nada de este tablero!"</p>
-            <div class="load-row">
-              <span style="color:#cbd5e1;">Carga Cognitiva</span>
-              <span id="load-pct-label" style="color:#f87171;">96%</span>
-            </div>
-            <div class="load-track">
-              <div id="load-fill" class="load-fill"></div>
-            </div>
+          <div class="w-full h-3.5 bg-slate-950 rounded-full border border-amber-500/50 overflow-hidden p-0.5">
+            <div id="permission-bar" class="h-full bg-gradient-to-r from-amber-500 via-yellow-400 to-emerald-400 rounded-full transition-all duration-500" style="width: 0%;"></div>
           </div>
         </div>
 
-        <!-- Expediente compacto de la COO -->
-        <div class="dossier-mini">
-          <strong>Expediente COO:</strong> Alta en P&amp;L · Baja en estadística abstracta · Prioridad: <strong>frenar erosión EBITDA Q3 hoy mismo</strong>.
-        </div>
-
-        <!-- Consola Paso a Paso (4 Fases) -->
-        <div class="phase-box">
-          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
-            <span id="phase-tag" class="phase-tag">FASE 1 · PODA 4D (CAP. 5)</span>
-            <span id="step-counter" class="font-pixel" style="font-size:8px; color:#94a3b8;">PASO 1/7</span>
-          </div>
-
-          <h2 id="step-title" class="step-title">Auditoría del Panel 6</h2>
-          <p id="step-prompt" class="step-prompt">Descripción del dilema analítico.</p>
-
-          <div id="options-list" class="options-list"></div>
-
-          <div id="step-feedback" class="feedback-banner hidden"></div>
-        </div>
-      </aside>
-    </section>
-
-    <!-- ==================== PANTALLA 3: VISTA FINAL DEL DASHBOARD REESTRUCTURADO ==================== -->
-    <section id="screen-preview" class="hidden zelda-box preview-shell">
-      <div class="preview-header">
-        <div>
-          <div class="font-pixel" style="font-size:8px; color:#34d399;">ENTREGA EJECUTIVA · VICTORIA THORNE (COO)</div>
-          <h2 class="font-pixel" style="font-size:clamp(11px, 1.8vw, 15px); color:var(--gold); margin-top:6px; line-height:1.4;">
-            VISTA FINAL DEL DASHBOARD REESTRUCTURADO
-          </h2>
-        </div>
-
-        <button id="btn-toggle-before" class="btn-zelda-secondary" onclick="game.toggleBeforeAfter()">
-          <span>👁️ Ver Antes vs. Después</span>
+        <!-- Botón Especial Ocarina / DATA TRAILER (p. 181) -->
+        <button id="data-trailer-btn" onclick="activateDataTrailer()" disabled class="ocarina-btn px-3 py-2 text-[10px] sm:text-xs font-pixel shrink-0 flex items-center gap-2" title="Se activa al tener Paso 1 y 2 completos, o como rescate táctico cuando quedan menos de 30 segundos">
+          <span>🎶 DATA TRAILER</span>
         </button>
       </div>
 
-      <!-- Cabecera Ejecutiva: Titular + Indicadores Comparativos -->
-      <div class="preview-summary-row">
-        <div class="headline-card">
-          <div class="headline-card-top">
-            <span class="font-pixel" style="font-size:8px; color:var(--gold);">TITULAR EJECUTIVO / DATA TRAILER (FASE 4)</span>
-            <span id="preview-mode-badge" class="status-tag tag-healed">VERSIÓN FINAL DISEÑADA</span>
-          </div>
-          <p id="preview-headline" class="headline-text"></p>
-        </div>
-
-        <div class="metrics-mini-card">
-          <div style="display:flex; justify-content:space-between; align-items:center;">
-            <span class="font-pixel" style="font-size:8px; color:var(--gold);">CARGA COGNITIVA</span>
-            <span id="preview-load-diff" class="font-pixel" style="font-size:10px; color:#34d399;">96% → 18%</span>
-          </div>
-          <div class="load-track">
-            <div id="preview-load-bar" class="load-fill" style="width:18%; background:#10b981;"></div>
-          </div>
-          <div class="metrics-nums">
-            <span id="preview-active-lbl">Activos: 5</span>
-            <span id="preview-pruned-lbl" style="color:#34d399;">Podados: 1</span>
-            <span id="preview-time-lbl" style="color:var(--gold);">Restante: 00s</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- Cuadrícula Ejecutiva Limpia -->
-      <div class="preview-board">
-        <div id="preview-grid" class="preview-grid"></div>
-        <div id="preview-pruned-strip" class="pruned-strip hidden"></div>
-      </div>
-
-      <!-- Acción Principal hacia Pantalla 4 -->
-      <div class="preview-actions">
-        <button class="btn-zelda" onclick="game.showFinalVerdict()">
-          <span>📜 VER DICTAMEN DEL COMITÉ ▶</span>
+      <!-- NAVEGACIÓN DE LAS 4 FASES (INGENIERÍA INVERSA DE DYKES, p. 172) -->
+      <nav class="grid grid-cols-4 gap-1.5" aria-label="Fases de Ingeniería Inversa">
+        <button id="tab-step-1" onclick="goToStep(1)" class="step-tab py-2 px-1 rounded-lg border-2 border-amber-400 bg-amber-500/20 text-amber-200 font-pixel text-[9px] sm:text-[10px] text-center transition">
+          1. AHA MOMENT
         </button>
-        <div style="font-size:12px; color:#cbd5e1;">
-          Creado por <strong style="color:var(--gold);">Ing. Josué Guillermo Zúñiga Hernández</strong>
-        </div>
-      </div>
-    </section>
+        <button id="tab-step-2" onclick="goToStep(2)" class="step-tab py-2 px-1 rounded-lg border border-slate-600 bg-slate-900/70 text-slate-400 font-pixel text-[9px] sm:text-[10px] text-center transition">
+          2. SETTING/HOOK
+        </button>
+        <button id="tab-step-3" onclick="goToStep(3)" class="step-tab py-2 px-1 rounded-lg border border-slate-600 bg-slate-900/70 text-slate-400 font-pixel text-[9px] sm:text-[10px] text-center transition">
+          3. INSIGHTS
+        </button>
+        <button id="tab-step-4" onclick="goToStep(4)" class="step-tab py-2 px-1 rounded-lg border border-slate-600 bg-slate-900/70 text-slate-400 font-pixel text-[9px] sm:text-[10px] text-center transition">
+          4. SOLUCIÓN
+        </button>
+      </nav>
 
-    <!-- ==================== PANTALLA 4: DICTAMEN FINAL DEL COMITÉ ==================== -->
-    <section id="screen-verdict" class="hidden zelda-box verdict-shell">
-      <div class="welcome-meta">
-        <span>DICTAMEN DEL COMITÉ DE DIRECCIÓN</span>
-        <span style="color:#34d399;">CERTIPROF DSTPC · RÚBRICA 250 PTS</span>
-      </div>
-
-      <div id="verdict-icon" style="font-size:48px; margin:6px 0;">🏆</div>
-      <h2 id="verdict-title" class="font-pixel" style="font-size:clamp(11px, 2vw, 16px); color:var(--gold); line-height:1.5;">
-        APROBADO POR EL DIRECTORIO — $680K CAPTURADOS
-      </h2>
-      <p id="verdict-desc" style="font-size:14px; color:#e2e8f0; max-width:680px; margin:10px auto 0;"></p>
-
-      <div class="verdict-kpis">
-        <div class="kpi-tile">
-          <div class="kpi-label">PUNTAJE DSTPC</div>
-          <div id="v-score" class="kpi-val" style="color:#34d399;">250/250</div>
-        </div>
-        <div class="kpi-tile">
-          <div class="kpi-label">AHORRO CAPTURADO</div>
-          <div id="v-savings" class="kpi-val">$680K</div>
-        </div>
-        <div class="kpi-tile">
-          <div class="kpi-label">CARGA FINAL</div>
-          <div id="v-load" class="kpi-val" style="color:#34d399;">18%</div>
-        </div>
-        <div class="kpi-tile">
-          <div class="kpi-label">TIEMPO RESTANTE</div>
-          <div id="v-time" class="kpi-val">42s</div>
-        </div>
+      <!-- CONTENEDOR DINÁMICO DE DECISIONES POR PASO -->
+      <div id="step-workspace" class="flex-1 bg-black/35 border border-amber-500/30 rounded-xl p-3 sm:p-4 flex flex-col justify-between overflow-y-auto">
+        <!-- Se inyecta dinámicamente según el paso activo (1, 2, 3 o 4) -->
       </div>
 
-      <!-- Medallas de Fase desbloqueadas -->
-      <div style="display:flex; justify-content:center; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:16px;">
-        <span class="font-pixel" style="font-size:8px; color:var(--gold);">MEDALLONES DESBLOQUEADOS:</span>
-        <div id="verdict-medals" class="medallions-row"></div>
-      </div>
-
-      <!-- Desglose de los 6 Criterios de Rúbrica -->
-      <div class="rubric-box">
-        <div class="font-pixel" style="font-size:8.5px; color:var(--gold);">DESGLOSE DE RÚBRICA DE AUDITORÍA (6 CRITERIOS)</div>
-        <div id="verdict-rubric" class="rubric-grid"></div>
-      </div>
-
-      <button class="btn-zelda" onclick="game.startSession()">
-        <span>🔄 NUEVA AUDITORÍA</span>
-      </button>
-
-      <div class="author-badge">
-        <span>Diseñado y creado por</span>
-        <span class="author-pill">Ing. Josué Guillermo Zúñiga Hernández</span>
-      </div>
     </section>
   </main>
 
-  <!-- ==================== PIE DE PÁGINA FIJO ==================== -->
-  <footer class="site-footer">
-    THE EXECUTIVE WAR ROOM · CertiProf DSTPC · Creado por <strong>Ing. Josué Guillermo Zúñiga Hernández</strong>
-  </footer>
+  <!-- ==================== MODAL DE INICIO (PANTALLA DE TÍTULO NINTENDO / ZELDA) ==================== -->
+  <div id="start-modal" class="fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="zelda-frame max-w-2xl w-full p-5 sm:p-8 text-center flex flex-col items-center gap-4">
+      <!-- Trifuerza Brillante -->
+      <svg class="w-16 h-16 sm:w-20 sm:h-20 drop-shadow-[0_0_16px_rgba(244,196,48,0.85)]" viewBox="0 0 100 90" fill="none">
+        <polygon points="50,6 73,46 27,46" fill="#f4c430" stroke="#fef08a" stroke-width="2"/>
+        <polygon points="27,46 50,86 4,86" fill="#f4c430" stroke="#fef08a" stroke-width="2"/>
+        <polygon points="73,46 96,86 50,86" fill="#f4c430" stroke="#fef08a" stroke-width="2"/>
+      </svg>
 
-  <!-- ==================== MOTOR DE AUDIO CHIPTUNE + LÓGICA DEL JUEGO ==================== -->
+      <div class="space-y-1">
+        <p class="font-pixel text-[10px] sm:text-xs text-sky-400">CERTIPROF DSTPC • CAPÍTULO 6 (pp. 148–192)</p>
+        <h2 class="font-pixel text-base sm:text-xl text-amber-300 leading-snug">THE DATA TRAILER</h2>
+        <p class="text-sm sm:text-base font-bold text-emerald-300">Del Dashboard Crudo al Guion Ejecutivo — Reino de Hyrule</p>
+      </div>
+
+      <div class="zelda-dialog p-4 text-left text-xs sm:text-sm text-slate-200 space-y-2.5 w-full">
+        <p><strong class="text-amber-300">📜 EL CONFLICTO:</strong> Un ejecutivo impaciente solo te concede <strong>120 segundos (6 Corazones)</strong>. No quiere explorar gráficos sin jerarquía ni escuchar cómo limpiaste datos en SQL.</p>
+        <p><strong class="text-sky-300">🗡️ TU MISIÓN (Ingeniería Inversa de Dykes, p. 172):</strong></p>
+        <ul class="list-disc list-inside space-y-1 text-slate-300 pl-1">
+          <li><strong>Paso 1 (Momento Aha):</strong> Sintetiza el clímax ligado al impacto anualizado en el P&L.</li>
+          <li><strong>Paso 2 (Setting & Hook):</strong> Contrasta la normalidad contra la brecha de meta sin jerga técnica.</li>
+          <li><strong>Paso 3 (Rising Insights):</strong> Filtra los paneles esenciales (<em>Drill Down</em> e <em>Intersección</em>) y usa la <strong>Técnica 2+2</strong>.</li>
+          <li><strong>Paso 4 (Prescripción):</strong> Empodera la decisión comparando opciones concretas de acción.</li>
+        </ul>
+        <p class="text-amber-200 text-xs pt-1"><strong>🎶 Táctica Especial:</strong> Activa el <strong>DATA TRAILER</strong> cuando tengas el inicio listo (o si quedan &lt;30s) para congelar la paciencia del ejecutivo.</p>
+      </div>
+
+      <button onclick="startGame()" class="nintendo-btn pulse-triforce px-6 py-3.5 font-pixel text-xs sm:text-sm text-amber-200 mt-1">
+        ▶ PRESS START — INICIAR MISIÓN
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL FINAL (DICTAMEN TÉCNICO DSTPC) ==================== -->
+  <div id="end-modal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="zelda-frame max-w-2xl w-full p-5 sm:p-7 text-center flex flex-col items-center gap-4">
+      <div id="end-badge-icon" class="text-4xl sm:text-5xl">🏆</div>
+      <div>
+        <span id="end-subtitle" class="font-pixel text-[10px] text-sky-300 uppercase">DICTAMEN DE CERTIFICACIÓN DSTPC CAP. 6</span>
+        <h2 id="end-title" class="font-pixel text-sm sm:text-lg text-amber-300 mt-1">¡HISTORIA DE DATOS APROBADA!</h2>
+      </div>
+
+      <div class="grid grid-cols-3 gap-2 sm:gap-3 w-full">
+        <div class="bg-black/50 border border-emerald-400/50 rounded-lg p-2.5">
+          <span class="text-[9px] font-pixel text-emerald-300 block">RUPIAS</span>
+          <span id="final-score" class="font-pixel text-sm sm:text-base text-white">200 / 200</span>
+        </div>
+        <div class="bg-black/50 border border-amber-400/50 rounded-lg p-2.5">
+          <span class="text-[9px] font-pixel text-amber-300 block">TIEMPO RESTANTE</span>
+          <span id="final-time" class="font-pixel text-sm sm:text-base text-white">01:15</span>
+        </div>
+        <div class="bg-black/50 border border-sky-400/50 rounded-lg p-2.5">
+          <span class="text-[9px] font-pixel text-sky-300 block">RANGO HYRULE</span>
+          <span id="final-rank" class="font-pixel text-xs sm:text-sm text-amber-300">SABIO DSTPC</span>
+        </div>
+      </div>
+
+      <div id="end-feedback-box" class="zelda-dialog p-4 text-left text-xs sm:text-sm text-slate-200 space-y-2 w-full max-h-56 overflow-y-auto">
+        <!-- Retroalimentación detallada por paso -->
+      </div>
+
+      <button onclick="resetGame()" class="nintendo-btn px-6 py-3 font-pixel text-xs text-amber-200">
+        ↻ REJUGAR SIMULACIÓN
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== MOTOR DE AUDIO 8-BIT / 16-BIT + LÓGICA DEL SIMULADOR ==================== -->
   <script>
-    /**
-     * MOTOR DE MÚSICA Y SFX CHIPTUNE ESTILO ZELDA (Web Audio API 100% Nativo)
-     */
-    class HyruleAudioEngine {
-      constructor() {
-        this.ctx = null;
-        this.compressor = null;
-        this.musicGain = null;
-        this.sfxGain = null;
-
-        this.musicEnabled = true;
-        this.sfxEnabled = true;
-        this.volume = 0.35;
-        this.isPlaying = false;
-        this.tensionMode = false;
-
-        this.step = 0;
-        this.seqTimer = null;
-
-        // Melodía aventurera original inspirada en SNES/GBA Zelda (Re menor / Dórico)
-        this.melody = [
-          587.33, 0, 440.00, 440.00, 587.33, 659.25, 698.46, 783.99,
-          880.00, 0, 880.00, 932.33, 1046.50, 0, 880.00, 783.99,
-          698.46, 0, 659.25, 587.33, 659.25, 0, 523.25, 440.00,
-          587.33, 659.25, 698.46, 587.33, 523.25, 0, 440.00, 0
-        ];
-        // Bajo triangular marcial
-        this.bass = [
-          146.83, 146.83, 220.00, 146.83, 174.61, 174.61, 261.63, 174.61,
-          196.00, 196.00, 293.66, 196.00, 130.81, 130.81, 196.00, 130.81,
-          116.54, 116.54, 174.61, 116.54, 130.81, 130.81, 196.00, 130.81,
-          146.83, 146.83, 220.00, 146.83, 110.00, 130.81, 146.83, 110.00
-        ];
-      }
+    // -------------------------------------------------------------------------
+    // 1. SINTETIZADOR RETRO WEB AUDIO API (ESTILO NINTENDO / ZELDA)
+    // -------------------------------------------------------------------------
+    const RetroAudio = {
+      ctx: null,
+      muted: false,
 
       init() {
-        try {
-          if (!this.ctx) {
-            const AudioCtx = window.AudioContext || window.webkitAudioContext;
-            if (!AudioCtx) return;
-            this.ctx = new AudioCtx();
-
-            this.compressor = this.ctx.createDynamicsCompressor();
-            this.compressor.threshold.setValueAtTime(-16, this.ctx.currentTime);
-            this.compressor.ratio.setValueAtTime(6, this.ctx.currentTime);
-            this.compressor.connect(this.ctx.destination);
-
-            this.musicGain = this.ctx.createGain();
-            this.musicGain.gain.setValueAtTime(0.0001, this.ctx.currentTime);
-            this.musicGain.connect(this.compressor);
-
-            this.sfxGain = this.ctx.createGain();
-            this.sfxGain.gain.setValueAtTime(this.sfxEnabled ? 0.9 : 0, this.ctx.currentTime);
-            this.sfxGain.connect(this.compressor);
-          }
-          if (this.ctx && this.ctx.state === 'suspended') {
-            this.ctx.resume();
-          }
-        } catch (e) {
-          // Silenciar fallo si el navegador restringe Web Audio
+        if (!this.ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (AudioCtx) this.ctx = new AudioCtx();
         }
-      }
-
-      startMusic() {
-        this.init();
-        if (!this.ctx || !this.musicEnabled) return;
-        if (this.isPlaying) {
-          this.updateGain();
-          return;
+        if (this.ctx && this.ctx.state === 'suspended') {
+          this.ctx.resume();
         }
-        this.isPlaying = true;
-        this.updateGain();
-        this.loop();
-      }
+      },
 
-      stopMusic() {
-        this.isPlaying = false;
-        if (this.seqTimer) {
-          clearTimeout(this.seqTimer);
-          this.seqTimer = null;
-        }
-        if (this.ctx && this.musicGain) {
-          this.musicGain.gain.setTargetAtTime(0.0001, this.ctx.currentTime, 0.08);
-        }
-      }
-
-      setVolume(v) {
-        this.volume = Math.max(0, Math.min(1, v));
-        this.updateGain();
-      }
-
-      updateGain() {
-        if (!this.ctx || !this.musicGain) return;
-        const target = (this.musicEnabled && this.isPlaying)
-          ? Math.max(0.0001, this.volume * 0.34)
-          : 0.0001;
-        this.musicGain.gain.setTargetAtTime(target, this.ctx.currentTime, 0.08);
-      }
-
-      duck(sec = 0.8) {
-        if (!this.ctx || !this.musicGain || !this.isPlaying) return;
-        const now = this.ctx.currentTime;
-        const base = this.musicEnabled ? Math.max(0.0001, this.volume * 0.34) : 0.0001;
-        this.musicGain.gain.setTargetAtTime(base * 0.22, now, 0.04);
-        this.musicGain.gain.setTargetAtTime(base, now + sec, 0.22);
-      }
-
-      loop() {
-        if (!this.isPlaying) return;
-        const bpm = this.tensionMode ? 152 : 124;
-        const stepMs = (60 / bpm / 2) * 1000;
-
-        if (this.musicEnabled && this.ctx && this.ctx.state === 'running') {
-          this.renderStep(this.step, stepMs / 1000);
-          this.step = (this.step + 1) % this.melody.length;
-        }
-        this.seqTimer = setTimeout(() => this.loop(), stepMs);
-      }
-
-      renderStep(idx, dur) {
-        const now = this.ctx.currentTime;
-
-        // 1. Melodía Square
-        const fLead = this.melody[idx];
-        if (fLead > 0) {
-          const osc = this.ctx.createOscillator();
-          const g = this.ctx.createGain();
-          osc.type = 'square';
-          osc.frequency.setValueAtTime(fLead, now);
-          g.gain.setValueAtTime(0.0001, now);
-          g.gain.linearRampToValueAtTime(0.085, now + 0.012);
-          g.gain.exponentialRampToValueAtTime(0.0001, now + dur * 0.88);
-          osc.connect(g);
-          g.connect(this.musicGain);
-          osc.start(now);
-          osc.stop(now + dur * 0.92);
-        }
-
-        // 2. Bajo Triangle
-        const fBass = this.bass[idx];
-        if (fBass > 0) {
-          const osc = this.ctx.createOscillator();
-          const g = this.ctx.createGain();
-          osc.type = 'triangle';
-          osc.frequency.setValueAtTime(fBass, now);
-          g.gain.setValueAtTime(0.0001, now);
-          g.gain.linearRampToValueAtTime(0.22, now + 0.01);
-          g.gain.exponentialRampToValueAtTime(0.0001, now + dur * 0.9);
-          osc.connect(g);
-          g.connect(this.musicGain);
-          osc.start(now);
-          osc.stop(now + dur);
-        }
-
-        // 3. Arpegio / percusión sutil en tiempos débiles
-        if (idx % 2 === 1) {
-          const osc = this.ctx.createOscillator();
-          const g = this.ctx.createGain();
-          osc.type = 'sine';
-          osc.frequency.setValueAtTime(fBass * 2, now);
-          g.gain.setValueAtTime(0.0001, now);
-          g.gain.linearRampToValueAtTime(0.045, now + 0.008);
-          g.gain.exponentialRampToValueAtTime(0.0001, now + dur * 0.65);
-          osc.connect(g);
-          g.connect(this.musicGain);
-          osc.start(now);
-          osc.stop(now + dur * 0.7);
-        }
-
-        // 4. Pitido suave de corazón bajo en Modo Tensión (<30s o Carga >80%)
-        if (this.tensionMode && idx % 4 === 0) {
-          const osc = this.ctx.createOscillator();
-          const g = this.ctx.createGain();
-          osc.type = 'sine';
-          osc.frequency.setValueAtTime(1174.66, now);
-          osc.frequency.setValueAtTime(987.77, now + 0.055);
-          g.gain.setValueAtTime(0.055, now);
-          g.gain.exponentialRampToValueAtTime(0.0001, now + 0.11);
-          osc.connect(g);
-          g.connect(this.musicGain);
-          osc.start(now);
-          osc.stop(now + 0.12);
-        }
-      }
-
-      playClick() {
-        if (!this.sfxEnabled) return;
+      playTone(freq, duration, type = 'square', delay = 0, vol = 0.12) {
+        if (this.muted) return;
         this.init();
         if (!this.ctx) return;
-        const now = this.ctx.currentTime;
+
+        const now = this.ctx.currentTime + delay;
         const osc = this.ctx.createOscillator();
-        const g = this.ctx.createGain();
-        osc.type = 'triangle';
-        osc.frequency.setValueAtTime(660, now);
-        osc.frequency.setValueAtTime(880, now + 0.03);
-        g.gain.setValueAtTime(0.11, now);
-        g.gain.exponentialRampToValueAtTime(0.0001, now + 0.08);
-        osc.connect(g);
-        g.connect(this.sfxGain);
+        const gain = this.ctx.createGain();
+
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, now);
+
+        gain.gain.setValueAtTime(vol, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+
         osc.start(now);
-        osc.stop(now + 0.09);
-      }
+        osc.stop(now + duration);
+      },
 
-      playSecret() {
-        this.duck(0.95);
-        if (!this.sfxEnabled) return;
-        this.init();
-        if (!this.ctx) return;
-        const now = this.ctx.currentTime;
-        const notes = [783.99, 739.99, 622.25, 440.00, 415.30, 659.25, 830.61, 1046.50];
-        notes.forEach((f, i) => {
-          const osc = this.ctx.createOscillator();
-          const g = this.ctx.createGain();
-          osc.type = 'square';
-          osc.frequency.setValueAtTime(f, now + i * 0.065);
-          g.gain.setValueAtTime(0.095, now + i * 0.065);
-          g.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.065 + 0.13);
-          osc.connect(g);
-          g.connect(this.sfxGain);
-          osc.start(now + i * 0.065);
-          osc.stop(now + i * 0.065 + 0.14);
-        });
-      }
+      // Cursor de menú estilo A Link to the Past
+      cursor() {
+        this.playTone(987.77, 0.06, 'square', 0, 0.08);
+        this.playTone(1318.51, 0.08, 'square', 0.04, 0.08);
+      },
 
-      playError() {
-        this.duck(0.55);
-        if (!this.sfxEnabled) return;
-        this.init();
-        if (!this.ctx) return;
-        const now = this.ctx.currentTime;
-        const osc = this.ctx.createOscillator();
-        const g = this.ctx.createGain();
-        osc.type = 'sawtooth';
-        osc.frequency.setValueAtTime(195, now);
-        osc.frequency.linearRampToValueAtTime(78, now + 0.28);
-        g.gain.setValueAtTime(0.14, now);
-        g.gain.exponentialRampToValueAtTime(0.0001, now + 0.3);
-        osc.connect(g);
-        g.connect(this.sfxGain);
-        osc.start(now);
-        osc.stop(now + 0.32);
-      }
+      // Secreto resuelto / Cofre abierto (Acierto de paso)
+      rupeeGain() {
+        const notes = [587.33, 659.25, 783.99, 1046.50]; // D5, E5, G5, C6
+        notes.forEach((n, i) => this.playTone(n, 0.12, 'triangle', i * 0.07, 0.15));
+      },
 
-      playTriforceFanfare() {
-        this.duck(1.6);
-        if (!this.sfxEnabled) return;
-        this.init();
-        if (!this.ctx) return;
-        const now = this.ctx.currentTime;
-        const seq = [
-          { f: 523.25, t: 0, d: 0.12 },
-          { f: 659.25, t: 0.13, d: 0.12 },
-          { f: 783.99, t: 0.26, d: 0.12 },
-          { f: 1046.50, t: 0.40, d: 0.48 }
+      // Daño / Corazón perdido (Error metodológico)
+      hurt() {
+        this.playTone(196.00, 0.14, 'sawtooth', 0, 0.15);
+        this.playTone(146.83, 0.22, 'sawtooth', 0.09, 0.15);
+      },
+
+      // Melodía corta Ocarina al activar el Data Trailer
+      ocarinaTrailer() {
+        // Arpegio místico estilo Ocarina of Time
+        const melody = [
+          { f: 587.33, d: 0.18, t: 0.00 }, // D5
+          { f: 440.00, d: 0.22, t: 0.18 }, // A4
+          { f: 493.88, d: 0.28, t: 0.40 }, // B4
+          { f: 587.33, d: 0.18, t: 0.72 }, // D5
+          { f: 659.25, d: 0.35, t: 0.90 }  // E5
         ];
-        seq.forEach(n => {
-          const osc = this.ctx.createOscillator();
-          const g = this.ctx.createGain();
-          osc.type = 'square';
-          osc.frequency.setValueAtTime(n.f, now + n.t);
-          g.gain.setValueAtTime(0.11, now + n.t);
-          g.gain.exponentialRampToValueAtTime(0.0001, now + n.t + n.d);
-          osc.connect(g);
-          g.connect(this.sfxGain);
-          osc.start(now + n.t);
-          osc.stop(now + n.t + n.d + 0.03);
-        });
+        melody.forEach(m => this.playTone(m.f, m.d, 'triangle', m.t, 0.16));
+      },
+
+      // Fanfarria Trifuerza al ganar (200 pts)
+      triforceFanfare() {
+        const fanfare = [
+          { f: 523.25, d: 0.14, t: 0.00 }, // C5
+          { f: 659.25, d: 0.14, t: 0.14 }, // E5
+          { f: 783.99, d: 0.14, t: 0.28 }, // G5
+          { f: 1046.50, d: 0.45, t: 0.42 } // C6
+        ];
+        fanfare.forEach(m => this.playTone(m.f, m.d, 'square', m.t, 0.13));
+      }
+    };
+
+    function toggleMute() {
+      RetroAudio.muted = !RetroAudio.muted;
+      document.getElementById('mute-icon').textContent = RetroAudio.muted ? '🔇' : '🔊';
+      if (!RetroAudio.muted) RetroAudio.cursor();
+    }
+
+    // -------------------------------------------------------------------------
+    // 2. ESTADO GLOBAL DEL SIMULADOR DSTPC CAPÍTULO 6
+    // -------------------------------------------------------------------------
+    const state = {
+      started: false,
+      ended: false,
+      timeLeft: 120,
+      timerInterval: null,
+      timerFrozen: false,
+      dataTrailerUsed: false,
+      twoPlusTwoUsed: false,
+      score: 0,
+      currentStep: 1,
+      completedSteps: {
+        1: false,
+        2: false,
+        3: false,
+        4: false
+      },
+      // Clasificación de paneles en Paso 3: 'unassigned' | 'used' | 'discarded'
+      panelClassification: {
+        panel1: 'unassigned',
+        panel2: 'unassigned',
+        panel3: 'unassigned',
+        panel4: 'unassigned'
+      },
+      mistakes: []
+    };
+
+    // -------------------------------------------------------------------------
+    // 3. INICIALIZACIÓN Y CONTROL DE TIEMPO / CORAZONES
+    // -------------------------------------------------------------------------
+    function startGame() {
+      RetroAudio.init();
+      RetroAudio.cursor();
+      document.getElementById('start-modal').classList.add('hidden');
+      state.started = true;
+      renderHearts();
+      updateHUD();
+      renderStepWorkspace();
+      startTimer();
+    }
+
+    function resetGame() {
+      RetroAudio.cursor();
+      clearInterval(state.timerInterval);
+      state.started = true;
+      state.ended = false;
+      state.timeLeft = 120;
+      state.timerFrozen = false;
+      state.dataTrailerUsed = false;
+      state.twoPlusTwoUsed = false;
+      state.score = 0;
+      state.currentStep = 1;
+      state.completedSteps = { 1: false, 2: false, 3: false, 4: false };
+      state.panelClassification = {
+        panel1: 'unassigned',
+        panel2: 'unassigned',
+        panel3: 'unassigned',
+        panel4: 'unassigned'
+      };
+      state.mistakes = [];
+
+      // Restaurar clases visuales de paneles
+      ['panel1', 'panel2', 'panel3', 'panel4'].forEach(pid => {
+        const el = document.getElementById(`panel-card-${pid.replace('panel', '')}`);
+        el.classList.remove('selected-used', 'selected-discarded');
+      });
+
+      document.getElementById('end-modal').classList.add('hidden');
+      document.getElementById('timer-status').textContent = 'EN CURSO';
+      document.getElementById('timer-status').className = 'block text-[9px] font-bold text-emerald-400 uppercase tracking-wider';
+      setExecutiveMood('impaciente', 'Study Guide Cap. 6 • p. 172',
+        '«Tengo <strong>2 minutos</strong> antes de entrar al Consejo Real. No me muestres ese tablero crudo ni me expliques cómo limpiaste las tablas SQL; dime <strong>dónde está el problema, cuánto cuesta en el P&L y qué hacemos</strong>.»');
+
+      renderHearts();
+      updateHUD();
+      renderStepWorkspace();
+      startTimer();
+    }
+
+    function startTimer() {
+      clearInterval(state.timerInterval);
+      state.timerInterval = setInterval(() => {
+        if (!state.started || state.ended || state.timerFrozen) return;
+
+        state.timeLeft = Math.max(0, state.timeLeft - 1);
+        updateHUD();
+
+        // Aviso cuando queda <30 segundos para habilitar Data Trailer como salvavidas
+        if (state.timeLeft === 29 && !state.dataTrailerUsed) {
+          setExecutiveMood('impaciente', 'Data Trailer • p. 181',
+            '«¡Me quedan menos de 30 segundos! Si ya tienes el núcleo de tu historia, dispara el <strong>DATA TRAILER</strong> ahora mismo o cancelo la reunión.»');
+        }
+
+        if (state.timeLeft <= 0) {
+          finishGame(false);
+        }
+      }, 1000);
+    }
+
+    function renderHearts() {
+      const container = document.getElementById('hearts-container');
+      const totalHearts = 6; // Cada corazón = 20 segundos
+      const activeHearts = Math.ceil(state.timeLeft / 20);
+      let html = '';
+
+      for (let i = 1; i <= totalHearts; i++) {
+        const full = i <= activeHearts;
+        html += `
+          <svg class="w-5 h-5 sm:w-6 sm:h-6 transition-transform duration-300 ${full ? 'scale-100' : 'scale-90 opacity-35'}" viewBox="0 0 24 24">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"
+              fill="${full ? (state.timerFrozen ? '#38bdf8' : '#ef4444') : '#334155'}"
+              stroke="${full ? '#fecaca' : '#475569'}" stroke-width="1.5"/>
+          </svg>
+        `;
+      }
+      container.innerHTML = html;
+    }
+
+    function updateHUD() {
+      // Tiempo formateado MM:SS
+      const mins = String(Math.floor(state.timeLeft / 60)).padStart(2, '0');
+      const secs = String(state.timeLeft % 60).padStart(2, '0');
+      const timerEl = document.getElementById('timer-display');
+      timerEl.textContent = `${mins}:${secs}`;
+      timerEl.className = `font-pixel text-base sm:text-lg ${
+        state.timerFrozen ? 'text-sky-300' : state.timeLeft <= 30 ? 'text-rose-400 animate-pulse' : 'text-white'
+      }`;
+
+      renderHearts();
+
+      // Rupias (Score)
+      document.getElementById('score-display').textContent = state.score;
+
+      // Barra de Permiso Ejecutivo (0% a 100%)
+      const completedCount = Object.values(state.completedSteps).filter(Boolean).length;
+      const pct = completedCount * 25;
+      document.getElementById('permission-percent').textContent = `${pct}%`;
+      document.getElementById('permission-bar').style.width = `${pct}%`;
+
+      // Habilitación botón DATA TRAILER (p. 181):
+      // Se habilita cuando Paso 1 y Paso 2 están completos, O cuando queda <30s y al menos Paso 1 está listo
+      const dtBtn = document.getElementById('data-trailer-btn');
+      const canTriggerTrailer = !state.dataTrailerUsed && (
+        (state.completedSteps[1] && state.completedSteps[2]) ||
+        (state.timeLeft <= 30 && state.completedSteps[1])
+      );
+      dtBtn.disabled = !canTriggerTrailer;
+      if (canTriggerTrailer) {
+        dtBtn.classList.add('pulse-triforce');
+      } else {
+        dtBtn.classList.remove('pulse-triforce');
+      }
+
+      // Actualizar pestañas de pasos
+      for (let s = 1; s <= 4; s++) {
+        const tab = document.getElementById(`tab-step-${s}`);
+        const isCurrent = state.currentStep === s;
+        const isDone = state.completedSteps[s];
+
+        if (isDone) {
+          tab.className = `step-tab py-2 px-1 rounded-lg border-2 ${isCurrent ? 'border-emerald-300 bg-emerald-700/60' : 'border-emerald-500/70 bg-emerald-950/60'} text-emerald-200 font-pixel text-[9px] sm:text-[10px] text-center transition`;
+        } else if (isCurrent) {
+          tab.className = 'step-tab py-2 px-1 rounded-lg border-2 border-amber-400 bg-amber-500/25 text-amber-200 font-pixel text-[9px] sm:text-[10px] text-center transition';
+        } else {
+          tab.className = 'step-tab py-2 px-1 rounded-lg border border-slate-600 bg-slate-900/70 text-slate-400 font-pixel text-[9px] sm:text-[10px] text-center transition';
+        }
+      }
+
+      // Mostrar controles de clasificación en paneles izquierdos solo en Paso 3
+      document.querySelectorAll('.step3-controls').forEach(el => {
+        el.classList.toggle('hidden', state.currentStep !== 3);
+      });
+      document.getElementById('step3-drag-hint').classList.toggle('hidden', state.currentStep !== 3);
+    }
+
+    // -------------------------------------------------------------------------
+    // 4. EXPRESIONES Y DIÁLOGOS DEL GRAN CONSEJERO (EJECUTIVO)
+    // -------------------------------------------------------------------------
+    function setExecutiveMood(mood, refText, dialogueHtml) {
+      const brows = document.getElementById('exec-brows');
+      const mouth = document.getElementById('exec-mouth');
+      const tag = document.getElementById('exec-mood-tag');
+
+      document.getElementById('study-guide-ref').textContent = refText;
+      document.getElementById('exec-dialogue').innerHTML = `${dialogueHtml} <span class="zelda-caret">▼</span>`;
+
+      if (mood === 'molesto') {
+        brows.innerHTML = `
+          <line x1="20" y1="20" x2="29" y2="26" stroke="#991b1b" stroke-width="3" stroke-linecap="round"/>
+          <line x1="44" y1="20" x2="35" y2="26" stroke="#991b1b" stroke-width="3" stroke-linecap="round"/>
+        `;
+        mouth.innerHTML = `<path d="M25 36 Q32 31 39 36" fill="none" stroke="#991b1b" stroke-width="2.5"/>`;
+        tag.textContent = '¡FURIOSO!';
+        tag.className = 'mt-1.5 text-[9px] font-pixel px-2 py-0.5 rounded bg-rose-600/30 text-rose-300 border border-rose-500';
+      } else if (mood === 'intrigado') {
+        brows.innerHTML = `
+          <line x1="21" y1="23" x2="29" y2="23" stroke="#0369a1" stroke-width="2.5" stroke-linecap="round"/>
+          <line x1="35" y1="21" x2="43" y2="23" stroke="#0369a1" stroke-width="2.5" stroke-linecap="round"/>
+        `;
+        mouth.innerHTML = `<circle cx="32" cy="34" r="3" fill="#78350f"/>`;
+        tag.textContent = 'ATENTO';
+        tag.className = 'mt-1.5 text-[9px] font-pixel px-2 py-0.5 rounded bg-sky-500/25 text-sky-300 border border-sky-400';
+      } else if (mood === 'aprobado') {
+        brows.innerHTML = `
+          <line x1="21" y1="23" x2="29" y2="22" stroke="#15803d" stroke-width="2.5" stroke-linecap="round"/>
+          <line x1="35" y1="22" x2="43" y2="23" stroke="#15803d" stroke-width="2.5" stroke-linecap="round"/>
+        `;
+        mouth.innerHTML = `<path d="M25 32 Q32 39 39 32" fill="none" stroke="#15803d" stroke-width="2.5"/>`;
+        tag.textContent = 'CONVENCIDO';
+        tag.className = 'mt-1.5 text-[9px] font-pixel px-2 py-0.5 rounded bg-emerald-500/25 text-emerald-300 border border-emerald-400';
+      } else {
+        // impaciente por defecto
+        brows.innerHTML = `
+          <line x1="21" y1="22" x2="29" y2="25" stroke="#451a03" stroke-width="2.5" stroke-linecap="round"/>
+          <line x1="43" y1="22" x2="35" y2="25" stroke="#451a03" stroke-width="2.5" stroke-linecap="round"/>
+        `;
+        mouth.innerHTML = `<line x1="26" y1="34" x2="38" y2="34" stroke="#78350f" stroke-width="2.5" stroke-linecap="round"/>`;
+        tag.textContent = 'IMPACIENTE';
+        tag.className = 'mt-1.5 text-[9px] font-pixel px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-400/40';
       }
     }
 
-    /**
-     * 7 PASOS SECUENCIALES (4 FASES — RÚBRICA EXACTA DE 250 PUNTOS DSTPC)
-     */
-    const AUDIT_STEPS = [
-      {
-        phase: 0,
-        phaseLabel: 'FASE 1 · FILTRADO 4D Y PODA (CAP. 5)',
-        title: 'Auditoría del Panel 6 (Tabla de 120 filas CTR)',
-        prompt: 'El equipo técnico insiste en mantener las 120 filas de clics y sesiones web porque "muestran interés del cliente". ¿Qué decides?',
-        targetPanel: 'p6',
-        rubricKey: 'Poda de Tablas (CTR)',
-        options: [
-          {
-            key: 'A',
-            text: 'Podar el Panel 6 por completo: incurre en Falsificación #3 (Decoración/Ruido) y no supera el Test del "¿Y qué?" sobre el EBITDA.',
-            correct: true,
-            points: 40,
-            loadDelta: -14,
-            newState: 'pruned',
-            cooQuote: '"¡Por fin alguien limpia esta basura! Los clics no me explican la caída del EBITDA."',
-            fb: 'Correcto (+40 pts). Transición de Continuo/Abstracto a Finito/Concreto (Cap. 4 y 5): toda métrica sin vínculo accionable al P&L debe podarse.'
-          },
-          {
-            key: 'B',
-            text: 'Mantener la tabla de CTR y agregar un filtro interactivo para que Victoria explore las 120 microzonas.',
-            correct: false,
-            points: -30,
-            loadDelta: 4,
-            cooQuote: '"¿120 filas de clics en medio de una crisis de margen? ¡Me haces perder tiempo!"',
-            fb: 'Penalización (-30 pts). Incurriste en Falsificación #3 (Decoración de datos). Aplica el Test del "¿Y qué?" y poda el Panel 6.'
-          }
-        ]
-      },
-      {
-        phase: 0,
-        phaseLabel: 'FASE 1 · FILTRADO 4D Y PODA (CAP. 5)',
-        title: 'Auditoría del Panel 3 (Barras 3D con Eje Truncado)',
-        prompt: 'Marketing muestra un cumplimiento de pauta del 98% en barras 3D con eje Y iniciando en 85%, exagerando variaciones mínimas.',
-        targetPanel: 'p3',
-        rubricKey: null, // Calibración obligatoria de Fase 1 (sin alterar techo de 250 pts)
-        options: [
-          {
-            key: 'A',
-            text: 'Aplanar a barras 2D limpias y restaurar la línea base cero (0%) obligatoria para eliminar la distorsión visual.',
-            correct: true,
-            points: 0,
-            loadDelta: -10,
-            newState: 'healed',
-            cooQuote: '"Ahora sí veo la proporción real: Marketing cumplió 98% vs 94%, no es el origen de la fuga."',
-            fb: 'Calibrado (Fase 1 completada). Eliminar falso 3D y restaurar el eje cero (0%) devuelve integridad visual al gráfico de barras.'
-          },
-          {
-            key: 'B',
-            text: 'Conservar el gráfico 3D con eje en 85% porque resalta dramáticamente el desempeño de Marketing.',
-            correct: false,
-            points: -15,
-            loadDelta: 4,
-            cooQuote: '"Ese eje truncado es engañoso. No me muestres gráficos rotos en comité."',
-            fb: 'Penalización (-15 pts). Truncar el eje Y en gráficos de barras viola la integridad perceptual (Cap. 7).'
-          }
-        ]
-      },
-      {
-        phase: 1,
-        phaseLabel: 'FASE 2 · CORRECCIÓN GESTALT Y ESCALAS (CAP. 7)',
-        title: 'Cirugía del Panel 1 (Donut 3D de 9 Costos)',
-        prompt: 'El Donut de 9 categorías sin ordenar impide comparar magnitudes exactas de sobrecosto. ¿Cómo lo reestructuras?',
-        targetPanel: 'p1',
-        rubricKey: 'Pie / Donut Chart',
-        options: [
-          {
-            key: 'A',
-            text: 'Mantener el Donut pero aplicar colores neón más vivos para diferenciar mejor los 9 arcos.',
-            correct: false,
-            points: -25,
-            loadDelta: 4,
-            cooQuote: '"Sigo sin poder comparar qué costo explotó más. Los anillos con 9 pedazos no sirven."',
-            fb: 'Penalización (-25 pts). La corteza visual humana no decodifica áreas angulares con más de 4 categorías (Cap. 7).'
-          },
-          {
-            key: 'B',
-            text: 'Reemplazar por Barras Horizontales Ordenadas mostrando la Varianza Absoluta vs. presupuesto (+$680K en Flete Aéreo).',
-            correct: true,
-            points: 35,
-            loadDelta: -14,
-            newState: 'healed',
-            cooQuote: '"¡Alto ahí! +$680K de sobrecosto solo en Flete Aéreo. Ahora sí estamos hablando de P&L."',
-            fb: 'Correcto (+35 pts). Taxonomía de Comparación (Cap. 7): las barras horizontales ordenadas maximizan la precisión comparativa.'
-          }
-        ]
-      },
-      {
-        phase: 1,
-        phaseLabel: 'FASE 2 · CORRECCIÓN GESTALT Y ESCALAS (CAP. 7)',
-        title: 'Cirugía del Panel 4 (Mapa de Calor Arcoíris)',
-        prompt: 'La matriz de retención y rentabilidad usa una escala de arcoíris (rojo a violeta) que oculta el punto de equilibrio (0%).',
-        targetPanel: 'p4',
-        rubricKey: 'Paleta de Calor (Breakeven)',
-        options: [
-          {
-            key: 'A',
-            text: 'Cambiar a una Paleta Divergente Bicolor con punto neutro claro en Breakeven (0%) y extremos oscuros.',
-            correct: true,
-            points: 35,
-            loadDelta: -12,
-            newState: 'healed',
-            cooQuote: '"Excelente contraste. Identifico al instante qué celdas están destruyendo margen bajo 0%."',
-            fb: 'Correcto (+35 pts). Escalas cromáticas y Breakeven (Cap. 7): los datos divergentes exigen punto medio neutro y valores altos en tonos oscuros.'
-          },
-          {
-            key: 'B',
-            text: 'Aplicar una paleta secuencial de un solo tono azul de claro a oscuro sin punto medio.',
-            correct: false,
-            points: -20,
-            loadDelta: 4,
-            cooQuote: '"¿Dónde empieza la pérdida y dónde la ganancia? Ese azul único esconde el punto de equilibrio."',
-            fb: 'Penalización (-20 pts). Una escala secuencial oculta el punto de quiebre natural (Breakeven 0%).'
-          }
-        ]
-      },
-      {
-        phase: 2,
-        phaseLabel: 'FASE 3 · AISLAMIENTO PREATENTIVO (CAP. 7)',
-        title: 'Cirugía del Panel 2 (Spaghetti de 10 Líneas)',
-        prompt: '10 regiones en colores neón sobre cuadrícula negra con leyenda lejana ocultan dónde colapsó el EBITDA.',
-        targetPanel: 'p2',
-        rubricKey: 'Líneas Spaghetti (Gray-Out)',
-        options: [
-          {
-            key: 'A',
-            text: 'Aplicar Gray-out (#CBD5E1) a 9 regiones, destacar Región Norte en carmesí doble grosor y usar Etiquetado Directo.',
-            correct: true,
-            points: 50,
-            loadDelta: -16,
-            newState: 'healed',
-            cooQuote: '"¡Aha! El colapso de -420 bps está concentrado exclusivamente en la Región Norte."',
-            fb: 'Correcto (+50 pts). Ley de Proximidad y Preatención (Cap. 7): Gray-out + acento único + etiquetado directo abren el Carril Rápido.'
-          },
-          {
-            key: 'B',
-            text: 'Mantener las 10 líneas de colores distintos para no perder el detalle visual de ninguna región.',
-            correct: false,
-            points: -35,
-            loadDelta: 4,
-            cooQuote: '"Si todo grita con color neón, nada destaca. ¡Limpia ese espagueti!"',
-            fb: 'Penalización (-35 pts). Retener 10 colores compitiendo satura la memoria de trabajo (Sistema 2).'
-          }
-        ]
-      },
-      {
-        phase: 2,
-        phaseLabel: 'FASE 3 · AISLAMIENTO PREATENTIVO (CAP. 7)',
-        title: 'Cirugía del Panel 5 (Dispersión Logística)',
-        prompt: '80 puntos azules idénticos ocultan 3 clientes atípicos que exigen fletes aéreos de emergencia no facturados.',
-        targetPanel: 'p5',
-        rubricKey: 'Outliers en Dispersión',
-        options: [
-          {
-            key: 'A',
-            text: 'Ignorar los 3 puntos aislados porque representan menos del 4% del total de clientes.',
-            correct: false,
-            points: -20,
-            loadDelta: 4,
-            cooQuote: '"¿Ignorar los outliers? ¡Justo ahí suele esconderse la hemorragia de costos!"',
-            fb: 'Penalización (-20 pts). Descartar anomalías sin auditar su impacto en P&L impide hallar la causa raíz.'
-          },
-          {
-            key: 'B',
-            text: 'Aplicar Ley de Encierro (Enclosure): atenuar el resto a gris, sombrear los 3 outliers y anotar la causa de negocio.',
-            correct: true,
-            points: 40,
-            loadDelta: -12,
-            newState: 'healed',
-            cooQuote: '"Tres cuentas en el Norte pidiendo envíos aéreos sin cargo... ¡Ahora tenemos la causa raíz exacta!"',
-            fb: 'Correcto (+40 pts). Ley de Encierro y Figura-Fondo (Cap. 6 y 7): aislar y anotar la anomalía guía la decisión operativa.'
-          }
-        ]
-      },
-      {
-        phase: 3,
-        phaseLabel: 'FASE 4 · CLÍMAX Y DATA TRAILER AL P&L (CAP. 6)',
-        title: 'Selección del Titular Ejecutivo (El Clímax)',
-        prompt: 'Ensambla la cabecera ejecutiva aplicando Ingeniería Inversa y monetizando el impacto para que la COO apruebe el plan hoy:',
-        targetPanel: null,
-        rubricKey: 'Titular Ejecutivo (Clímax P&L)',
-        options: [
-          {
-            key: 'A',
-            text: 'OP-A (Descriptivo): "Análisis multidimensional de márgenes, costos y fletes del Q3".',
-            correct: false,
-            points: -40,
-            loadDelta: 4,
-            cooQuote: '"Ese título no me dice nada. No quiero el nombre de una carpeta, quiero la conclusión."',
-            fb: 'Penalización (-40 pts). Un título descriptivo desperdicia el espacio más valioso de la lámina ejecutiva.'
-          },
-          {
-            key: 'B',
-            text: 'OP-B (Correlación sin P&L): "La Región Norte aumentó sus envíos aéreos un 45% durante septiembre".',
-            correct: false,
-            points: -40,
-            loadDelta: 4,
-            cooQuote: '"¿Y qué? ¿Cuánto dinero perdimos y qué acción propones ejecutar hoy?"',
-            fb: 'Penalización (-40 pts). Falta monetización en P&L y recomendación accionable (Test del "¿Y qué?").'
-          },
-          {
-            key: 'C',
-            text: 'OP-C (Insight Monetizado): "Fuga de Margen Identificada: Despachos aéreos de emergencia en Región Norte generaron una pérdida de $680K en P&L del Q3. Decisión: Reconfigurar inventario central y suspender fletes no autorizados para recuperar 3.8 pts de EBITDA en Q4".',
-            correct: true,
-            points: 50,
-            loadDelta: -10,
-            newState: null,
-            headlineClean: 'Fuga de Margen Identificada: Despachos aéreos de emergencia en la Región Norte generaron una pérdida de $680K en el P&L del Q3. Decisión: Reconfigurar el inventario central y suspender fletes no autorizados para recuperar 3.8 puntos de EBITDA en el Q4.',
-            cooQuote: '"¡Brillante! Claro, monetizado y accionable. Revisemos tu dashboard final antes del dictamen."',
-            fb: '¡Clímax perfecto (+50 pts)! Regla del Clímax y Data Trailer (Cap. 6): impacto financiero explícito + decisión concreta.'
-          }
-        ]
+    function penalizePlayer(secondsLost, reasonText, dialogueText, refText) {
+      RetroAudio.hurt();
+      state.timeLeft = Math.max(0, state.timeLeft - secondsLost);
+      state.mistakes.push(reasonText);
+
+      const workspace = document.getElementById('game-workspace');
+      workspace.classList.remove('hurt-shake');
+      void workspace.offsetWidth; // reflow para reiniciar animación
+      workspace.classList.add('hurt-shake');
+
+      setExecutiveMood('molesto', refText, dialogueText);
+      updateHUD();
+
+      if (state.timeLeft <= 0) {
+        finishGame(false);
       }
-    ];
+    }
 
-    /**
-     * CONTROLADOR PRINCIPAL DEL SIMULADOR
-     */
-    class ExecutiveWarRoomGame {
-      constructor() {
-        this.audio = new HyruleAudioEngine();
-        this.timeLimit = 120;
-        this.timeLeft = 120;
-        this.timerId = null;
-        this.active = false;
-
-        this.stepIdx = 0;
-        this.score = 0;
-        this.load = 96;
-        this.panels = { p1: 'sick', p2: 'sick', p3: 'sick', p4: 'sick', p5: 'sick', p6: 'sick' };
-        this.rubric = {};
-        this.phasesDone = [false, false, false, false];
-        this.selectedHeadline = '';
-        this.endedByTimeout = false;
-        this.showBeforeMode = false;
-
-        this.hiScore = this.loadHi();
-        this.updateHUD();
-      }
-
-      loadHi() {
-        try {
-          return parseInt(localStorage.getItem('warroom_zelda_hi') || '0', 10) || 0;
-        } catch (e) {
-          return 0;
+    // -------------------------------------------------------------------------
+    // 5. INSPECCIÓN DE PANELES SHEIKAH (LADO IZQUIERDO)
+    // -------------------------------------------------------------------------
+    function inspectPanel(panelId) {
+      RetroAudio.cursor();
+      const info = {
+        panel1: {
+          ref: 'Punto de Historia: Drill Down • p. 169',
+          msg: '«[PIEDRA SHEIKAH - PANEL 1]: Al hacer <strong>Drill Down</strong> desde el gasto logístico general ($480K/sem), descubrimos que el 100% del sobrecosto de +$80K semanales proviene de despachos urgentes en la <strong>Línea 4</strong>.»'
+        },
+        panel2: {
+          ref: 'Puntos No Usados • p. 176',
+          msg: '«[PIEDRA SHEIKAH - PANEL 2]: Las ventas por producto (Escudos 42%, Arcos 35%, Pociones 23%) están estables. No explican la fuga de costos logísticos; incluirlas sería <em>desfile de datos</em>.»'
+        },
+        panel4: {
+          ref: 'Puntos No Usados • p. 176',
+          msg: '«[PIEDRA SHEIKAH - PANEL 4]: Los clics y CPA de marketing digital son métricas tangenciales. Distrarían al Consejo Real del cuello de botella operativo.»'
         }
+      };
+
+      if (info[panelId]) {
+        setExecutiveMood('intrigado', info[panelId].ref, info[panelId].msg);
+      }
+    }
+
+    // -------------------------------------------------------------------------
+    // 6. TÁCTICAS AVANZADAS: DATA TRAILER (p. 181) Y TÉCNICA 2+2
+    // -------------------------------------------------------------------------
+    function activateDataTrailer() {
+      if (state.dataTrailerUsed) return;
+      RetroAudio.ocarinaTrailer();
+      state.dataTrailerUsed = true;
+      state.timerFrozen = true;
+
+      document.getElementById('timer-status').textContent = 'CONGELADO (TRAILER)';
+      document.getElementById('timer-status').className = 'block text-[9px] font-bold text-sky-300 uppercase tracking-wider';
+
+      setExecutiveMood('aprobado', 'El Data Trailer • p. 181',
+        '«🎶 <strong>¡DATA TRAILER ACTIVADO!</strong> Me diste el contexto ($400K/sem), la tensión ($80K de brecha) y el impacto anual ($1.2M) en 15 segundos. <strong>Tienes mi atención:</strong> detengo el reloj y me quedo a escuchar tus Rising Insights y opciones de solución.»');
+
+      updateHUD();
+    }
+
+    function triggerTwoPlusTwo() {
+      if (state.twoPlusTwoUsed) {
+        setExecutiveMood('intrigado', 'Técnica 2+2 • Cap. 6',
+          '«Ya aplicaste la <strong>Técnica 2+2</strong> ("¿Ve usted lo que yo veo?") en el Panel 3 y ganaste las +20 Rupias de bonificación.»');
+        return;
       }
 
-      saveHi(val) {
-        if (val > this.hiScore) {
-          this.hiScore = val;
-          try {
-            localStorage.setItem('warroom_zelda_hi', String(val));
-          } catch (e) {}
-        }
+      RetroAudio.cursor();
+      const callout = document.getElementById('panel3-callout-group');
+      const btn = document.getElementById('btn-two-plus-two');
+      if (!callout) return;
+
+      // Ocultar anotación por 3 segundos para que el ejecutivo deduzca el cruce por sí mismo
+      callout.style.opacity = '0';
+      btn.disabled = true;
+      btn.textContent = '⏳ Deduciendo (3s)...';
+
+      setExecutiveMood('intrigado', 'Técnica 2+2 ("¿Ve usted lo que yo veo?")',
+        '«Mmm... ocultaste la etiqueta del Panel 3 para que yo mismo conecte los puntos. Veo que en <strong>Mayo</strong> la línea roja del flete aéreo cruza y dispara sobre el terrestre... ¡Ajá! Ahí nació el sobrecosto.»');
+
+      setTimeout(() => {
+        callout.style.opacity = '1';
+        state.twoPlusTwoUsed = true;
+        state.score += 20;
+        RetroAudio.rupeeGain();
+        btn.disabled = false;
+        btn.textContent = '✅ 2+2 Aplicada (+20)';
+        btn.className = 'text-[10px] px-2 py-1 rounded bg-emerald-900 border border-emerald-400 text-emerald-200 font-bold';
+
+        setExecutiveMood('aprobado', 'Técnica 2+2 Completada (+20 Rupias)',
+          '«¡Excelente recurso! Al dejarme deducir la intersección de Mayo por mí mismo antes de revelarla, mi retención del hallazgo se multiplicó. <strong>+20 Rupias</strong>.»');
+        updateHUD();
+      }, 3000);
+    }
+
+    // -------------------------------------------------------------------------
+    // 7. NAVEGACIÓN Y RENDERIZADO DE LOS 4 PASOS DE INGENIERÍA INVERSA
+    // -------------------------------------------------------------------------
+    function goToStep(stepNum) {
+      RetroAudio.cursor();
+      state.currentStep = stepNum;
+      updateHUD();
+      renderStepWorkspace();
+    }
+
+    function renderStepWorkspace() {
+      const container = document.getElementById('step-workspace');
+      const s = state.currentStep;
+
+      if (s === 1) {
+        container.innerHTML = `
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="font-pixel text-[10px] sm:text-xs text-amber-300">PASO 1: IDENTIFICAR EL MOMENTO AHA</span>
+              <span class="text-xs font-bold text-emerald-400">+50 Rupias</span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-200">
+              <strong>Regla DSTPC (p. 174):</strong> Empieza por el clímax. «Si no puedes sintetizar tu <em>Momento Aha</em> en una simple oración ligada al valor económico del <strong>P&L anualizado</strong>, aún no lo has encontrado.»
+            </p>
+
+            <div class="space-y-2 pt-1">
+              <button onclick="evaluateStep1('A')" class="w-full text-left p-3 rounded-lg bg-slate-900/90 hover:bg-slate-800 border border-slate-600 hover:border-amber-400 transition">
+                <span class="font-pixel text-[10px] text-sky-400 block mb-1">OPCIÓN A</span>
+                <span class="text-xs sm:text-sm text-slate-100">«Los costos logísticos semanales muestran una tendencia fluctuante durante el tercer trimestre en el tablero.»</span>
+              </button>
+
+              <button onclick="evaluateStep1('B')" class="w-full text-left p-3 rounded-lg bg-slate-900/90 hover:bg-slate-800 border border-slate-600 hover:border-amber-400 transition">
+                <span class="font-pixel text-[10px] text-sky-400 block mb-1">OPCIÓN B</span>
+                <span class="text-xs sm:text-sm text-slate-100">«La categoría de fletes aéreos urgentes creció un 40% respecto al mes de mayo.»</span>
+              </button>
+
+              <button onclick="evaluateStep1('C')" class="w-full text-left p-3 rounded-lg bg-slate-900/90 hover:bg-slate-800 border border-slate-600 hover:border-emerald-400 transition">
+                <span class="font-pixel text-[10px] text-amber-300 block mb-1">OPCIÓN C</span>
+                <span class="text-xs sm:text-sm text-white font-medium">«Un cuello de botella en despachos urgentes de la Línea 4 está generando un sobrecosto anualizado de <strong>$1.2M en el P&L operativo</strong>.»</span>
+              </button>
+            </div>
+          </div>
+          <div class="pt-3 flex justify-end">
+            ${state.completedSteps[1] ? `<button onclick="goToStep(2)" class="nintendo-btn px-4 py-2 text-xs font-pixel">SIGUIENTE: PASO 2 ▶</button>` : `<span class="text-[11px] text-slate-400 italic">Selecciona el titular ejecutivo correcto para avanzar.</span>`}
+          </div>
+        `;
+      } else if (s === 2) {
+        container.innerHTML = `
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="font-pixel text-[10px] sm:text-xs text-amber-300">PASO 2: SETTING & ANZUELO (HOOK)</span>
+              <span class="text-xs font-bold text-emerald-400">+40 Rupias</span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-200">
+              <strong>Regla DSTPC (p. 175):</strong> La audiencia quiere insights, <strong>no una auditoría de consultas SQL ni limpieza de datos</strong>. Construye tensión contrastando la normalidad (<em>Setting</em>) contra lo que debería ser (<em>Hook</em>).
+            </p>
+
+            <div class="space-y-2 pt-1">
+              <button onclick="evaluateStep2('TRAP')" class="w-full text-left p-3 rounded-lg bg-slate-900/90 hover:bg-slate-800 border border-slate-600 hover:border-rose-400 transition">
+                <span class="font-pixel text-[10px] text-sky-400 block mb-1">OPCIÓN A (AUDITORÍA TÉCNICA)</span>
+                <span class="text-xs sm:text-sm text-slate-100">«Primero extrajimos 450,000 filas vía SQL, eliminamos valores atípicos nulos y cruzamos las tablas de ERP antes de graficar.»</span>
+              </button>
+
+              <button onclick="evaluateStep2('B')" class="w-full text-left p-3 rounded-lg bg-slate-900/90 hover:bg-slate-800 border border-slate-600 hover:border-amber-400 transition">
+                <span class="font-pixel text-[10px] text-sky-400 block mb-1">OPCIÓN B (SOLO NORMALIDAD)</span>
+                <span class="text-xs sm:text-sm text-slate-100">«Nuestra planta logística opera históricamente bajo un presupuesto semanal estándar de $400K.»</span>
+              </button>
+
+              <button onclick="evaluateStep2('C')" class="w-full text-left p-3 rounded-lg bg-slate-900/90 hover:bg-slate-800 border border-slate-600 hover:border-emerald-400 transition">
+                <span class="font-pixel text-[10px] text-amber-300 block mb-1">OPCIÓN C (SETTING + HOOK DE TENSIÓN)</span>
+                <span class="text-xs sm:text-sm text-white font-medium">«<strong>Setting:</strong> La planta opera con un costo estándar de $400K/sem. <strong>Anzuelo:</strong> La meta exige reducir el 25%, pero la brecha se amplió <strong>$80K esta semana</strong>.»</span>
+              </button>
+            </div>
+          </div>
+          <div class="pt-3 flex justify-between items-center">
+            <button onclick="goToStep(1)" class="text-xs text-slate-300 hover:text-amber-300 underline">◀ Paso 1</button>
+            ${state.completedSteps[2] ? `<button onclick="goToStep(3)" class="nintendo-btn px-4 py-2 text-xs font-pixel">SIGUIENTE: PASO 3 ▶</button>` : `<span class="text-[11px] text-slate-400 italic">Evita explicar procesos técnicos.</span>`}
+          </div>
+        `;
+      } else if (s === 3) {
+        const usedPanels = Object.entries(state.panelClassification).filter(([_, v]) => v === 'used').map(([k]) => k);
+        const discPanels = Object.entries(state.panelClassification).filter(([_, v]) => v === 'discarded').map(([k]) => k);
+
+        const labels = {
+          panel1: 'Panel 1: Gasto Logístico (Drill Down p.169)',
+          panel2: 'Panel 2: Ventas por Producto',
+          panel3: 'Panel 3: Órdenes Urgentes (Intersección p.165)',
+          panel4: 'Panel 4: Marketing Digital / Clics'
+        };
+
+        container.innerHTML = `
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span class="font-pixel text-[10px] sm:text-xs text-amber-300">PASO 3: FILTRAR RISING INSIGHTS</span>
+              <span class="text-xs font-bold text-emerald-400">+40 Rupias</span>
+            </div>
+            <p class="text-xs text-slate-200">
+              <strong>Regla DSTPC (p. 176):</strong> Separa los <em>Insights de Ascenso</em> indispensables de los <em>Puntos no usados</em>. Arrastra los paneles de la Piedra Sheikah o usa sus botones <strong>+ Guion / Descartar</strong>.
+            </p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
+              <!-- Columna Soporte: Rising Insights -->
+              <div ondragover="allowDrop(event)" ondragleave="leaveDrop(event)" ondrop="handleDrop(event, 'used')" class="drop-zone p-2.5 min-h-[122px] flex flex-col justify-between">
+                <div>
+                  <span class="font-pixel text-[9px] text-emerald-300 block mb-1.5">✅ RISING INSIGHTS (USADOS)</span>
+                  <div class="space-y-1">
+                    ${usedPanels.length === 0 ? '<p class="text-[11px] text-slate-400 italic">Arrastra aquí los 2 paneles causales...</p>' :
+                      usedPanels.map(p => `
+                        <div class="flex items-center justify-between bg-emerald-950/90 border border-emerald-400/60 rounded px-2 py-1 text-[11px] text-emerald-100">
+                          <span>${labels[p]}</span>
+                          <button onclick="classifyPanel('${p}', 'unassigned')" class="text-rose-300 hover:text-white font-bold ml-1">✕</button>
+                        </div>
+                      `).join('')
+                    }
+                  </div>
+                </div>
+              </div>
+
+              <!-- Columna Descarte: Puntos no usados -->
+              <div ondragover="allowDrop(event)" ondragleave="leaveDrop(event)" ondrop="handleDrop(event, 'discarded')" class="drop-zone p-2.5 min-h-[122px] flex flex-col justify-between">
+                <div>
+                  <span class="font-pixel text-[9px] text-slate-300 block mb-1.5">🗑️ PUNTOS NO USADOS (DESCARTE)</span>
+                  <div class="space-y-1">
+                    ${discPanels.length === 0 ? '<p class="text-[11px] text-slate-400 italic">Arrastra aquí las métricas distractoras...</p>' :
+                      discPanels.map(p => `
+                        <div class="flex items-center justify-between bg-slate-800/90 border border-slate-500 rounded px-2 py-1 text-[11px] text-slate-300">
+                          <span>${labels[p]}</span>
+                          <button onclick="classifyPanel('${p}', 'unassigned')" class="text-amber-300 hover:text-white font-bold ml-1">✕</button>
+                        </div>
+                      `).join('')
+                    }
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+              <span class="text-[11px] text-amber-200">💡 Tip: Prueba la <strong>Técnica 2+2</strong> en el Panel 3 (+20 Rupias extra).</span>
+              <button onclick="evaluateStep3()" class="nintendo-btn px-3.5 py-1.5 text-[11px] font-pixel">
+                VALIDAR CURADURÍA
+              </button>
+            </div>
+          </div>
+
+          <div class="pt-2 flex justify-between items-center border-t border-slate-700/60 mt-2">
+            <button onclick="goToStep(2)" class="text-xs text-slate-300 hover:text-amber-300 underline">◀ Paso 2</button>
+            ${state.completedSteps[3] ? `<button onclick="goToStep(4)" class="nintendo-btn px-4 py-2 text-xs font-pixel">SIGUIENTE: PASO 4 ▶</button>` : `<span class="text-[11px] text-slate-400">Clasifica los 4 paneles para validar.</span>`}
+          </div>
+        `;
+      } else if (s === 4) {
+        container.innerHTML = `
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="font-pixel text-[10px] sm:text-xs text-amber-300">PASO 4: PRESCRIPCIÓN Y PRÓXIMOS PASOS</span>
+              <span class="text-xs font-bold text-emerald-400">+50 Rupias</span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-200">
+              <strong>Regla DSTPC (p. 179):</strong> Una historia de datos no termina en el hallazgo; debe empoderar a la audiencia a actuar comparando alternativas concretas de solución.
+            </p>
+
+            <div class="space-y-2 pt-1">
+              <button onclick="evaluateStep4('TRAP')" class="w-full text-left p-3 rounded-lg bg-slate-900/90 hover:bg-slate-800 border border-slate-600 hover:border-rose-400 transition">
+                <span class="font-pixel text-[10px] text-sky-400 block mb-1">OPCIÓN A (CIERRE PASIVO)</span>
+                <span class="text-xs sm:text-sm text-slate-100">Proyectar una lámina final abierta que diga: <em>«¿Preguntas o comentarios del Consejo?»</em> y esperar instrucciones.</span>
+              </button>
+
+              <button onclick="evaluateStep4('B')" class="w-full text-left p-3 rounded-lg bg-slate-900/90 hover:bg-slate-800 border border-slate-600 hover:border-amber-400 transition">
+                <span class="font-pixel text-[10px] text-sky-400 block mb-1">OPCIÓN B (SOLO DIAGNÓSTICO)</span>
+                <span class="text-xs sm:text-sm text-slate-100">«Recomendamos seguir monitoreando el tablero de fletes aéreos durante el próximo trimestre para confirmar la tendencia.»</span>
+              </button>
+
+              <button onclick="evaluateStep4('C')" class="w-full text-left p-3 rounded-lg bg-slate-900/90 hover:bg-slate-800 border border-slate-600 hover:border-emerald-400 transition">
+                <span class="font-pixel text-[10px] text-amber-300 block mb-1">OPCIÓN C (MATRIZ PRESCRIPTIVA A vs B)</span>
+                <span class="text-xs sm:text-sm text-white font-medium">
+                  • <strong>Opción A (Recomendada):</strong> Reparar selladora Línea 4 (Costo: $80K | Ahorro neto capturado: <strong>$1.12M anuales</strong>).<br/>
+                  • <strong>Opción B:</strong> Recontratar proveedor de resina (Costo: $150K).<br/>
+                  • <strong>Acción:</strong> Autorizar Opción A para capturar ahorro en Q4.
+                </span>
+              </button>
+            </div>
+          </div>
+          <div class="pt-3 flex justify-between items-center">
+            <button onclick="goToStep(3)" class="text-xs text-slate-300 hover:text-amber-300 underline">◀ Paso 3</button>
+            <span class="text-[11px] text-emerald-300 font-semibold">Cierra el guion para obtener la Trifuerza DSTPC.</span>
+          </div>
+        `;
       }
+    }
 
-      /* ---------- CONTROLES DE AUDIO ---------- */
-      toggleMusic() {
-        this.audio.init();
-        this.audio.musicEnabled = !this.audio.musicEnabled;
-        if (this.audio.musicEnabled) this.audio.startMusic();
-        else this.audio.stopMusic();
-        this.audio.playClick();
-        this.updateAudioUI();
-      }
-
-      setMusicVolume(val) {
-        const v = Number(val) / 100;
-        this.audio.setVolume(v);
-        if (v > 0 && !this.audio.musicEnabled) {
-          this.audio.musicEnabled = true;
-          this.audio.startMusic();
-        }
-        this.updateAudioUI();
-      }
-
-      toggleSfx() {
-        this.audio.sfxEnabled = !this.audio.sfxEnabled;
-        if (this.audio.ctx && this.audio.sfxGain) {
-          this.audio.sfxGain.gain.setTargetAtTime(this.audio.sfxEnabled ? 0.9 : 0, this.audio.ctx.currentTime, 0.02);
-        }
-        document.getElementById('sfx-icon').textContent = this.audio.sfxEnabled ? '🔊' : '🔇';
-        if (this.audio.sfxEnabled) this.audio.playClick();
-      }
-
-      updateAudioUI() {
-        const eq = document.getElementById('music-eq');
-        const lbl = document.getElementById('music-status-lbl');
-        const playing = this.audio.musicEnabled && this.audio.isPlaying && this.audio.volume > 0;
-        eq.classList.toggle('eq-playing', playing);
-        lbl.textContent = this.audio.musicEnabled ? 'BGM' : 'OFF';
-      }
-
-      /* ---------- FLUJO DE PANTALLAS ---------- */
-      startSession() {
-        this.audio.init();
-        this.audio.playClick();
-        if (this.audio.musicEnabled) this.audio.startMusic();
-        this.updateAudioUI();
-
-        this.timeLeft = this.timeLimit;
-        this.stepIdx = 0;
-        this.score = 0;
-        this.load = 96;
-        this.panels = { p1: 'sick', p2: 'sick', p3: 'sick', p4: 'sick', p5: 'sick', p6: 'sick' };
-        this.rubric = {};
-        this.phasesDone = [false, false, false, false];
-        this.selectedHeadline = '';
-        this.endedByTimeout = false;
-        this.showBeforeMode = false;
-        this.active = true;
-
-        this.showScreen('screen-warroom');
-        this.renderDashboard();
-        this.renderCOO('"¡Facturamos +14% pero el EBITDA cayó 420 bps y no entiendo nada de este tablero!"');
-        this.renderStep();
-        this.updateHUD();
-        this.startTimer();
-      }
-
-      returnToTitle() {
-        this.audio.playClick();
-        clearInterval(this.timerId);
-        this.active = false;
-        this.audio.tensionMode = false;
-        this.showScreen('screen-welcome');
-      }
-
-      showScreen(id) {
-        ['screen-welcome', 'screen-warroom', 'screen-preview', 'screen-verdict'].forEach(s => {
-          document.getElementById(s).classList.toggle('hidden', s !== id);
-        });
-      }
-
-      /* ---------- CRONÓMETRO 120s ---------- */
-      startTimer() {
-        clearInterval(this.timerId);
-        let last = performance.now();
-        this.timerId = setInterval(() => {
-          if (!this.active) return;
-          const now = performance.now();
-          const dt = (now - last) / 1000;
-          last = now;
-          this.timeLeft = Math.max(0, this.timeLeft - dt);
-          this.updateTimerUI();
-
-          this.audio.tensionMode = (this.timeLeft <= 30 || this.load > 80);
-          if (this.timeLeft <= 0) {
-            this.finishToPreview(true);
-          }
-        }, 120);
-      }
-
-      updateTimerUI() {
-        const secs = Math.ceil(this.timeLeft);
-        const mm = String(Math.floor(secs / 60)).padStart(2, '0');
-        const ss = String(secs % 60).padStart(2, '0');
-        const clock = document.getElementById('hud-clock');
-        const fill = document.getElementById('hud-timer-fill');
-        clock.textContent = `${mm}:${ss}`;
-        const pct = (this.timeLeft / this.timeLimit) * 100;
-        fill.style.width = `${pct}%`;
-
-        if (this.timeLeft > 45) {
-          fill.style.backgroundColor = '#10b981';
-          clock.style.color = '#fefce8';
-        } else if (this.timeLeft > 25) {
-          fill.style.backgroundColor = '#facc15';
-          clock.style.color = '#facc15';
+    // -------------------------------------------------------------------------
+    // 8. EVALUACIÓN DE DECISIONES POR PASO
+    // -------------------------------------------------------------------------
+    function evaluateStep1(choice) {
+      if (choice === 'C') {
+        if (!state.completedSteps[1]) {
+          state.completedSteps[1] = true;
+          state.score += 50;
+          RetroAudio.rupeeGain();
         } else {
-          fill.style.backgroundColor = '#ef4444';
-          clock.style.color = '#f87171';
+          RetroAudio.cursor();
         }
+        setExecutiveMood('intrigado', 'Momento Aha Monetizado • p. 174',
+          '«¡Ahora sí hablas mi idioma! Un cuello de botella en la Línea 4 nos cuesta <strong>$1.2M anuales en el P&L</strong>. Ya tienes mi atención inicial (+50 Rupias). Dame el contexto y la tensión en el Paso 2.»');
+        updateHUD();
+        renderStepWorkspace();
+      } else if (choice === 'A') {
+        penalizePlayer(15,
+          'Paso 1: Elegiste una observación descriptiva ("tendencia fluctuante") en lugar de un Momento Aha.',
+          '«"Tendencia fluctuante" es una simple observación descriptiva, no un insight (p. 174). ¡No me hagas leer el gráfico, dime cuánto dinero estamos perdiendo! (-15s)»',
+          'Error: Observación vs. Insight • p. 174');
+      } else {
+        penalizePlayer(15,
+          'Paso 1: Presentaste un porcentaje aislado (+40%) sin traducirlo a impacto financiero anualizado en el P&L.',
+          '«Un porcentaje aislado (+40%) no me dice si es relevante para el negocio. Tradúcelo a impacto anualizado en el P&L (p. 174). (-15s)»',
+          'Error: Falta Monetización P&L • p. 174');
       }
+    }
 
-      /* ---------- HUD (5 CORAZONES + 4 MEDALLONES + RUPIAS) ---------- */
-      updateHUD() {
-        // 5 Corazones vinculados a la calma (100 - load)
-        const calm = Math.max(0, Math.min(100, 100 - this.load));
-        const danger = calm <= 30;
-        let heartsHtml = '';
-        for (let i = 0; i < 5; i++) {
-          const fullAt = (i + 1) * 20;
-          const halfAt = i * 20 + 10;
-          let st = 'empty';
-          if (calm >= fullAt) st = 'full';
-          else if (calm >= halfAt) st = 'half';
-          const cls = danger && st !== 'empty' ? 'heart-danger' : '';
-          heartsHtml += `
-            <svg viewBox="0 0 24 22" width="18" height="17" class="${cls}">
-              <path d="M12 20.5L10.55 19.18C5.4 14.5 2 11.42 2 7.65C2 4.57 4.42 2.15 7.5 2.15C9.24 2.15 10.91 2.96 12 4.24C13.09 2.96 14.76 2.15 16.5 2.15C19.58 2.15 22 4.57 22 7.65C22 11.42 18.6 14.5 13.45 19.18L12 20.5Z"
-                fill="${st === 'full' ? '#ef4444' : '#1e293b'}" stroke="#facc15" stroke-width="1.6"/>
-              ${st === 'half' ? `
-                <clipPath id="hc-${i}"><rect x="0" y="0" width="12" height="22"/></clipPath>
-                <path clip-path="url(#hc-${i})" d="M12 20.5L10.55 19.18C5.4 14.5 2 11.42 2 7.65C2 4.57 4.42 2.15 7.5 2.15C9.24 2.15 10.91 2.96 12 4.24C13.09 2.96 14.76 2.15 16.5 2.15C19.58 2.15 22 4.57 22 7.65C22 11.42 18.6 14.5 13.45 19.18L12 20.5Z" fill="#ef4444"/>
-              ` : ''}
-            </svg>
-          `;
-        }
-        document.getElementById('hud-hearts').innerHTML = heartsHtml;
-
-        const loadTxt = document.getElementById('hud-load-text');
-        loadTxt.textContent = `CARGA ${this.load}%`;
-        loadTxt.style.color = this.load > 70 ? '#f87171' : (this.load >= 40 ? '#facc15' : '#34d399');
-
-        // Medallones de Fase
-        const curPhase = this.stepIdx < AUDIT_STEPS.length ? AUDIT_STEPS[this.stepIdx].phase : 3;
-        for (let p = 0; p < 4; p++) {
-          const el = document.getElementById(`med-${p}`);
-          el.className = 'medallion';
-          if (this.phasesDone[p]) el.classList.add('done');
-          else if (this.active && p === curPhase) el.classList.add('active');
-        }
-
-        // Puntaje y HI
-        const clamped = Math.max(0, Math.min(250, this.score));
-        document.getElementById('hud-score').textContent = `${String(clamped).padStart(3, '0')}/250`;
-        document.getElementById('hud-hi').textContent = String(this.hiScore).padStart(3, '0');
-        this.updateTimerUI();
-      }
-
-      /* ---------- AVATAR PIXEL-ART COO REACTIVO ---------- */
-      renderCOO(quoteText) {
-        const frame = document.getElementById('coo-avatar-frame');
-        const svg = document.getElementById('coo-avatar-svg');
-        const moodEl = document.getElementById('coo-mood');
-        const loadFill = document.getElementById('load-fill');
-        const loadLbl = document.getElementById('load-pct-label');
-
-        if (quoteText) {
-          document.getElementById('coo-quote').textContent = quoteText;
-        }
-
-        loadFill.style.width = `${this.load}%`;
-        loadLbl.textContent = `${this.load}%`;
-
-        let mood = 'angry';
-        if (this.load < 40) mood = 'convinced';
-        else if (this.load <= 70) mood = 'skeptical';
-
-        if (mood === 'angry') {
-          frame.style.borderColor = '#ef4444';
-          frame.style.backgroundColor = '#2a0d12';
-          moodEl.textContent = 'FURIOSA';
-          moodEl.style.background = '#fee2e2';
-          moodEl.style.color = '#991b1b';
-          loadFill.style.backgroundColor = '#ef4444';
-          loadLbl.style.color = '#f87171';
-        } else if (mood === 'skeptical') {
-          frame.style.borderColor = '#facc15';
-          frame.style.backgroundColor = '#2b2209';
-          moodEl.textContent = 'ESCÉPTICA';
-          moodEl.style.background = '#fef3c7';
-          moodEl.style.color = '#92400e';
-          loadFill.style.backgroundColor = '#facc15';
-          loadLbl.style.color = '#facc15';
+    function evaluateStep2(choice) {
+      if (choice === 'C') {
+        if (!state.completedSteps[2]) {
+          state.completedSteps[2] = true;
+          state.score += 40;
+          RetroAudio.rupeeGain();
         } else {
-          frame.style.borderColor = '#10b981';
-          frame.style.backgroundColor = '#082c21';
-          moodEl.textContent = 'CONVENCIDA';
-          moodEl.style.background = '#d1fae5';
-          moodEl.style.color = '#065f46';
-          loadFill.style.backgroundColor = '#10b981';
-          loadLbl.style.color = '#34d399';
+          RetroAudio.cursor();
         }
+        setExecutiveMood('intrigado', 'Setting & Anzuelo • p. 175',
+          '«Clarísimo: normalidad en $400K/sem y una brecha aguda de $80K contra la meta del -25% (+40 Rupias). <em>Tip:</em> Ya puedes activar el <strong>DATA TRAILER</strong> o pasar al Paso 3.»');
+        updateHUD();
+        renderStepWorkspace();
+      } else if (choice === 'TRAP') {
+        penalizePlayer(30,
+          'Paso 2: Explicaste la extracción SQL y limpieza de datos al ejecutivo (-30 segundos de penalización).',
+          '«¡Basta! No me interesa tu consulta SQL ni cómo limpiaste las filas (p. 175). ¡Me estás haciendo perder tiempo valioso! <strong>(-30 segundos)</strong>»',
+          '¡TRAMPA! Metodología Analítica • p. 175');
+      } else {
+        penalizePlayer(15,
+          'Paso 2: Estableciste el Setting ($400K) pero omitiste el Anzuelo (la brecha de $80K vs meta).',
+          '«Me dijiste lo normal ($400K), pero falta el <strong>Anzuelo</strong>: contrastar lo que es contra la meta de reducción del 25% para generar tensión narrativa (-15s).»',
+          'Error: Anzuelo Incompleto • p. 175');
+      }
+    }
 
-        const expr = mood === 'convinced'
-          ? `<path d="M25 36 Q32 42 39 36" fill="none" stroke="#065f46" stroke-width="2.5" stroke-linecap="round"/>`
-          : mood === 'skeptical'
-            ? `<line x1="25" y1="38" x2="39" y2="38" stroke="#1e293b" stroke-width="2.5" stroke-linecap="round"/>
-               <line x1="22" y1="24" x2="29" y2="25" stroke="#1e293b" stroke-width="2"/>`
-            : `<path d="M25 40 Q32 34 39 40" fill="none" stroke="#b91c1c" stroke-width="2.5" stroke-linecap="round"/>
-               <line x1="22" y1="23" x2="29" y2="27" stroke="#7f1d1d" stroke-width="2.5"/>
-               <line x1="42" y1="23" x2="35" y2="27" stroke="#7f1d1d" stroke-width="2.5"/>
-               <polygon points="53,10 48,20 53,20 49,30 59,17 54,17" fill="#ef4444"/>`;
+    // Drag & Drop y Clasificación Paso 3
+    function handleDragStart(ev, panelId) {
+      ev.dataTransfer.setData('text/plain', panelId);
+    }
 
-        svg.innerHTML = `
-          <rect x="16" y="10" width="32" height="12" rx="4" fill="#1e293b"/>
-          <polygon points="24,10 28,4 32,10 36,4 40,10" fill="#facc15" stroke="#78350f" stroke-width="1"/>
-          <rect x="18" y="18" width="28" height="26" rx="6" fill="#fde68a" stroke="#78350f" stroke-width="2"/>
-          <rect x="24" y="27" width="4" height="5" rx="1" fill="#0f172a"/>
-          <rect x="36" y="27" width="4" height="5" rx="1" fill="#0f172a"/>
-          ${expr}
-          <path d="M12 60 L16 45 L48 45 L52 60 Z" fill="#0f241c" stroke="#facc15" stroke-width="2"/>
-          <polygon points="32,45 27,54 32,60 37,54" fill="#facc15"/>
+    function allowDrop(ev) {
+      ev.preventDefault();
+      ev.currentTarget.classList.add('drag-over');
+    }
+
+    function leaveDrop(ev) {
+      ev.currentTarget.classList.remove('drag-over');
+    }
+
+    function handleDrop(ev, zone) {
+      ev.preventDefault();
+      ev.currentTarget.classList.remove('drag-over');
+      const panelId = ev.dataTransfer.getData('text/plain');
+      if (panelId) classifyPanel(panelId, zone);
+    }
+
+    function classifyPanel(panelId, zone) {
+      RetroAudio.cursor();
+      state.panelClassification[panelId] = zone;
+
+      const cardEl = document.getElementById(`panel-card-${panelId.replace('panel', '')}`);
+      cardEl.classList.remove('selected-used', 'selected-discarded');
+      if (zone === 'used') cardEl.classList.add('selected-used');
+      if (zone === 'discarded') cardEl.classList.add('selected-discarded');
+
+      if (state.currentStep === 3) {
+        renderStepWorkspace();
+      }
+    }
+
+    function evaluateStep3() {
+      const c = state.panelClassification;
+      if (c.panel1 === 'unassigned' || c.panel2 === 'unassigned' || c.panel3 === 'unassigned' || c.panel4 === 'unassigned') {
+        RetroAudio.hurt();
+        setExecutiveMood('impaciente', 'Curaduría Incompleta • p. 176',
+          '«Aún tienes paneles sin clasificar. Decide cuáles entran como <strong>Rising Insights</strong> y cuáles van al cofre de <strong>Puntos no usados</strong>.»');
+        return;
+      }
+
+      const isCorrect = (c.panel1 === 'used' && c.panel3 === 'used' && c.panel2 === 'discarded' && c.panel4 === 'discarded');
+
+      if (isCorrect) {
+        if (!state.completedSteps[3]) {
+          state.completedSteps[3] = true;
+          state.score += 40;
+          RetroAudio.rupeeGain();
+        } else {
+          RetroAudio.cursor();
+        }
+        setExecutiveMood('intrigado', 'Rising Insights Curados • pp. 165, 169, 176',
+          '«¡Cirugía narrativa perfecta! Descartaste el ruido de Ventas y Marketing, y dejaste solo el <strong>Drill Down</strong> del gasto (Panel 1) y la <strong>Intersección</strong> de mayo (Panel 3) (+40 Rupias). Ahora dame opciones de acción en el Paso 4.»');
+        updateHUD();
+        renderStepWorkspace();
+      } else {
+        penalizePlayer(15,
+          'Paso 3: Mezclaste métricas distractores (Ventas o Marketing) dentro de los Rising Insights o descartaste evidencia causal.',
+          '«¡Cuidado! Incluir ventas por producto o clics de marketing diluye la historia, y quitar el Drill Down o la Intersección deja el problema sin prueba causal (p. 176). (-15s)»',
+          'Error: Ruido en la Historia • p. 176');
+      }
+    }
+
+    function evaluateStep4(choice) {
+      if (!state.completedSteps[1] || !state.completedSteps[2] || !state.completedSteps[3]) {
+        RetroAudio.hurt();
+        setExecutiveMood('impaciente', 'Orden de Ingeniería Inversa • p. 172',
+          '«Antes de cerrar con la recomendación final, completa los Pasos 1, 2 y 3 para que tu guion tenga sustento completo.»');
+        return;
+      }
+
+      if (choice === 'C') {
+        if (!state.completedSteps[4]) {
+          state.completedSteps[4] = true;
+          state.score += 50;
+        }
+        RetroAudio.triforceFanfare();
+        setExecutiveMood('aprobado', 'Prescripción Ejecutiva • p. 179',
+          '«¡Trato hecho! Comparaste costo y retorno entre Opción A ($80K para capturar $1.12M netos) y Opción B ($150K). Autorizo reparar la selladora de la Línea 4 hoy mismo.»');
+        updateHUD();
+        setTimeout(() => finishGame(true), 800);
+      } else if (choice === 'TRAP') {
+        penalizePlayer(25,
+          'Paso 4: Cerraste la presentación con una lámina abierta de "¿Preguntas o comentarios?" sin prescripción.',
+          '«¿"Preguntas o comentarios"? ¡No me traigas un problema de $1.2M sin opciones de solución evaluadas! (p. 179). (-25s)»',
+          '¡FALLA CRÍTICA! Sin Prescripción • p. 179');
+      } else {
+        penalizePlayer(15,
+          'Paso 4: Propusiste "seguir monitoreando" en lugar de presentar alternativas concretas de intervención (Opciones A vs B).',
+          '«Seguir monitoreando nos cuesta $80K cada semana. Necesito opciones concretas con costo y beneficio para decidir ahora (p. 179). (-15s)»',
+          'Error: Pasividad Ejecutiva • p. 179');
+      }
+    }
+
+    // -------------------------------------------------------------------------
+    // 9. CIERRE DE PARTIDA Y DICTAMEN DE CERTIFICACIÓN DSTPC
+    // -------------------------------------------------------------------------
+    function finishGame(won) {
+      if (state.ended) return;
+      state.ended = true;
+      clearInterval(state.timerInterval);
+
+      const modal = document.getElementById('end-modal');
+      const title = document.getElementById('end-title');
+      const icon = document.getElementById('end-badge-icon');
+      const rank = document.getElementById('final-rank');
+      const feedbackBox = document.getElementById('end-feedback-box');
+
+      const mins = String(Math.floor(state.timeLeft / 60)).padStart(2, '0');
+      const secs = String(state.timeLeft % 60).padStart(2, '0');
+
+      document.getElementById('final-score').textContent = `${state.score} / 200`;
+      document.getElementById('final-time').textContent = `${mins}:${secs}`;
+
+      if (won) {
+        icon.textContent = '🔺';
+        title.textContent = '¡TRIFUERZA DEL DATA STORYTELLING OBTENIDA!';
+        title.className = 'font-pixel text-sm sm:text-lg text-amber-300 mt-1';
+        rank.textContent = state.score === 200 ? 'SABIO SUPREMO' : 'HÉROE DSTPC';
+      } else {
+        RetroAudio.hurt();
+        icon.textContent = '⏳';
+        title.textContent = 'TIEMPO AGOTADO — EL CONSEJO SE RETIRÓ';
+        title.className = 'font-pixel text-sm sm:text-lg text-rose-400 mt-1';
+        rank.textContent = 'APRENDIZ';
+      }
+
+      let summaryHtml = `
+        <p class="font-bold text-amber-300">📋 Auditoría de Competencias (CertiProf DSTPC Cap. 6):</p>
+        <ul class="space-y-1.5 text-slate-200">
+          <li>${state.completedSteps[1] ? '✅' : '❌'} <strong>Paso 1 (Momento Aha - p. 174):</strong> ${state.completedSteps[1] ? 'Sintetizado en una oración ligada al P&L anualizado ($1.2M).' : 'Pendiente monetizar el hallazgo en el P&L.'}</li>
+          <li>${state.completedSteps[2] ? '✅' : '❌'} <strong>Paso 2 (Setting & Hook - p. 175):</strong> ${state.completedSteps[2] ? 'Tensión establecida ($400K vs brecha de $80K) sin jerga SQL.' : 'Pendiente estructurar inicio sin metodología.'}</li>
+          <li>${state.completedSteps[3] ? '✅' : '❌'} <strong>Paso 3 (Rising Insights - p. 176):</strong> ${state.completedSteps[3] ? 'Drill Down (Panel 1) e Intersección (Panel 3) aislados del ruido.' : 'Pendiente filtrar paneles causales vs. no usados.'}</li>
+          <li>${state.completedSteps[4] ? '✅' : '❌'} <strong>Paso 4 (Prescripción - p. 179):</strong> ${state.completedSteps[4] ? 'Opciones A vs B comparadas con recomendación accionable.' : 'Pendiente cerrar con opciones de solución.'}</li>
+          <li>${state.dataTrailerUsed ? '🎶' : '▫️'} <strong>Táctica Data Trailer (p. 181):</strong> ${state.dataTrailerUsed ? 'Activado con éxito para asegurar la atención ejecutiva.' : 'No utilizado en esta sesión.'}</li>
+          <li>${state.twoPlusTwoUsed ? '👁️' : '▫️'} <strong>Técnica 2+2 ("¿Ve usted lo que yo veo?"):</strong> ${state.twoPlusTwoUsed ? 'Aplicada (+20 Rupias de bonificación).' : 'No utilizada en esta sesión.'}</li>
+        </ul>
+      `;
+
+      if (state.mistakes.length > 0) {
+        summaryHtml += `
+          <div class="mt-2 pt-2 border-t border-rose-500/40">
+            <p class="text-rose-300 font-bold text-xs mb-1">⚠️ Penalizaciones registradas:</p>
+            <ul class="list-disc list-inside text-[11px] text-rose-200 space-y-0.5">
+              ${state.mistakes.map(m => `<li>${m}</li>`).join('')}
+            </ul>
+          </div>
         `;
       }
 
-      /* ---------- RENDERIZADO DE PASO ACTUAL ---------- */
-      renderStep() {
-        const s = AUDIT_STEPS[this.stepIdx];
-        document.getElementById('phase-tag').textContent = s.phaseLabel;
-        document.getElementById('step-counter').textContent = `PASO ${this.stepIdx + 1}/${AUDIT_STEPS.length}`;
-        document.getElementById('step-title').textContent = s.title;
-        document.getElementById('step-prompt').textContent = s.prompt;
-
-        const fb = document.getElementById('step-feedback');
-        fb.classList.add('hidden');
-        fb.className = 'feedback-banner hidden';
-
-        // Resaltar panel objetivo en el dashboard izquierdo
-        ['p1', 'p2', 'p3', 'p4', 'p5', 'p6'].forEach(pid => {
-          document.getElementById(`card-${pid}`).classList.toggle('is-target', pid === s.targetPanel);
-        });
-
-        const list = document.getElementById('options-list');
-        list.innerHTML = s.options.map((opt, idx) => `
-          <button id="opt-${idx}" class="option-btn" onclick="game.selectOption(${idx})">
-            <span class="opt-key">${opt.key}</span>
-            <span>${opt.text}</span>
-          </button>
-        `).join('');
-      }
-
-      selectOption(optIdx) {
-        if (!this.active) return;
-        const s = AUDIT_STEPS[this.stepIdx];
-        const opt = s.options[optIdx];
-        const fb = document.getElementById('step-feedback');
-
-        if (opt.correct) {
-          // Desactivar botones mientras avanza
-          s.options.forEach((_, i) => {
-            const b = document.getElementById(`opt-${i}`);
-            if (b) b.disabled = true;
-          });
-
-          this.score = Math.min(250, Math.max(0, this.score + opt.points));
-          this.load = Math.max(16, this.load + opt.loadDelta);
-
-          if (s.rubricKey) {
-            this.rubric[s.rubricKey] = { ok: true, pts: opt.points };
-          }
-          if (s.targetPanel && opt.newState) {
-            this.panels[s.targetPanel] = opt.newState;
-          }
-          if (opt.headlineClean) {
-            this.selectedHeadline = opt.headlineClean;
-          }
-
-          // Verificar si se completó la fase actual
-          const nextStep = AUDIT_STEPS[this.stepIdx + 1];
-          const phaseCompleted = !nextStep || nextStep.phase !== s.phase;
-          if (phaseCompleted) {
-            this.phasesDone[s.phase] = true;
-            this.audio.playTriforceFanfare();
-          } else {
-            this.audio.playSecret();
-          }
-
-          this.saveHi(this.score);
-          this.renderDashboard();
-          this.renderCOO(opt.cooQuote);
-          this.updateHUD();
-
-          fb.textContent = opt.fb;
-          fb.className = 'feedback-banner fb-ok';
-
-          setTimeout(() => {
-            if (!this.active) return;
-            if (this.stepIdx < AUDIT_STEPS.length - 1) {
-              this.stepIdx++;
-              this.renderStep();
-              this.updateHUD();
-            } else {
-              this.finishToPreview(false);
-            }
-          }, 1250);
-        } else {
-          // Penalización con Screen-Shake
-          this.score = Math.max(0, this.score + opt.points);
-          this.load = Math.min(99, this.load + opt.loadDelta);
-          if (s.rubricKey && !this.rubric[s.rubricKey]) {
-            this.rubric[s.rubricKey] = { ok: false, pts: 0 };
-          }
-          this.audio.playError();
-          this.renderCOO(opt.cooQuote);
-          this.updateHUD();
-
-          const consoleEl = document.getElementById('console-box');
-          consoleEl.classList.remove('shake-error');
-          void consoleEl.offsetWidth;
-          consoleEl.classList.add('shake-error');
-
-          fb.textContent = opt.fb;
-          fb.className = 'feedback-banner fb-err';
-        }
-      }
-
-      /* ---------- PANTALLA 3: VISTA FINAL DEL DASHBOARD REESTRUCTURADO ---------- */
-      finishToPreview(isTimeout) {
-        this.active = false;
-        clearInterval(this.timerId);
-        this.audio.tensionMode = false;
-        this.endedByTimeout = isTimeout;
-        this.showBeforeMode = false;
-        this.saveHi(this.score);
-        this.updateHUD();
-
-        this.showScreen('screen-preview');
-        this.renderPreview();
-      }
-
-      toggleBeforeAfter() {
-        this.audio.playClick();
-        this.showBeforeMode = !this.showBeforeMode;
-        this.renderPreview();
-      }
-
-      renderPreview() {
-        const isBefore = this.showBeforeMode;
-        const btn = document.getElementById('btn-toggle-before');
-        const modeBadge = document.getElementById('preview-mode-badge');
-        const headlineEl = document.getElementById('preview-headline');
-        const loadDiff = document.getElementById('preview-load-diff');
-        const loadBar = document.getElementById('preview-load-bar');
-        const activeLbl = document.getElementById('preview-active-lbl');
-        const prunedLbl = document.getElementById('preview-pruned-lbl');
-        const timeLbl = document.getElementById('preview-time-lbl');
-
-        btn.innerHTML = isBefore
-          ? '<span>✨ Volver a Versión Final</span>'
-          : '<span>👁️ Ver Antes vs. Después</span>';
-
-        timeLbl.textContent = `Restante: ${Math.ceil(this.timeLeft)}s`;
-
-        if (isBefore) {
-          modeBadge.textContent = 'ANTES: TABLERO CRUDO INICIAL';
-          modeBadge.className = 'status-tag tag-sick';
-          headlineEl.textContent = 'Sin Titular Ejecutivo — Tablero exploratorio crudo entregado por el equipo previo (6 paneles saturados).';
-          loadDiff.textContent = '96% (CRÍTICO)';
-          loadDiff.style.color = '#f87171';
-          loadBar.style.width = '96%';
-          loadBar.style.backgroundColor = '#ef4444';
-          activeLbl.textContent = 'Activos: 6';
-          prunedLbl.textContent = 'Podados: 0';
-        } else {
-          modeBadge.textContent = 'DESPUÉS: VERSIÓN FINAL DISEÑADA';
-          modeBadge.className = 'status-tag tag-healed';
-          headlineEl.textContent = this.selectedHeadline
-            ? this.selectedHeadline
-            : '⚠️ Sesión finalizada antes de completar el Titular Ejecutivo de la Fase 4.';
-          loadDiff.textContent = `96% → ${this.load}%`;
-          loadDiff.style.color = this.load < 40 ? '#34d399' : '#facc15';
-          loadBar.style.width = `${this.load}%`;
-          loadBar.style.backgroundColor = this.load < 40 ? '#10b981' : (this.load <= 70 ? '#facc15' : '#ef4444');
-
-          const prunedCount = Object.values(this.panels).filter(st => st === 'pruned').length;
-          activeLbl.textContent = `Activos: ${6 - prunedCount}`;
-          prunedLbl.textContent = `Podados: ${prunedCount}`;
-        }
-
-        const meta = [
-          { id: 'p1', title: 'Panel 1 · Composición de Costos' },
-          { id: 'p2', title: 'Panel 2 · Rendimiento Regional' },
-          { id: 'p3', title: 'Panel 3 · Adquisición Marketing' },
-          { id: 'p4', title: 'Panel 4 · Matriz de Retención' },
-          { id: 'p5', title: 'Panel 5 · Dispersión Logística' },
-          { id: 'p6', title: 'Panel 6 · Tabla Operativa (120 filas CTR)' }
-        ];
-
-        const prunedTitles = [];
-        let gridHtml = '';
-
-        meta.forEach(m => {
-          const st = isBefore ? 'sick' : this.panels[m.id];
-          if (!isBefore && st === 'pruned') {
-            prunedTitles.push(m.title);
-            return;
-          }
-          const healed = st === 'healed';
-          gridHtml += `
-            <div class="preview-card ${healed ? '' : 'card-unfixed'}">
-              <div class="panel-top">
-                <span class="panel-name">${m.title}</span>
-                <span class="status-tag ${healed ? 'tag-healed' : 'tag-sick'}">${healed ? '✓ Optimizado' : '⚠️ Sin corregir'}</span>
-              </div>
-              <div class="preview-card-svg">${this.getPanelSVG(m.id, st)}</div>
-            </div>
-          `;
-        });
-
-        document.getElementById('preview-grid').innerHTML = gridHtml;
-
-        const strip = document.getElementById('preview-pruned-strip');
-        if (!isBefore && prunedTitles.length > 0) {
-          strip.classList.remove('hidden');
-          strip.innerHTML = `
-            <strong style="color:#34d399;">✂️ Elementos Podados (eliminados del dashboard):</strong>
-            ${prunedTitles.map(t => `<span class="pruned-chip">${t}</span>`).join('')}
-          `;
-        } else {
-          strip.classList.add('hidden');
-          strip.innerHTML = '';
-        }
-      }
-
-      /* ---------- PANTALLA 4: DICTAMEN FINAL ---------- */
-      showFinalVerdict() {
-        this.audio.playClick();
-        this.showScreen('screen-verdict');
-
-        const approved = !this.endedByTimeout && this.score >= 160;
-        document.getElementById('verdict-icon').textContent = approved ? '🏆' : '📋';
-        document.getElementById('verdict-title').textContent = approved
-          ? 'APROBADO POR EL DIRECTORIO — $680K CAPTURADOS'
-          : 'PROPUESTA ARCHIVADA EN EL LABERINTO DE BI';
-        document.getElementById('verdict-desc').textContent = approved
-          ? 'Victoria Thorne aprueba reconfigurar el inventario central y suspender los fletes aéreos no autorizados en la Región Norte para recuperar 3.8 puntos de EBITDA en Q4.'
-          : (this.endedByTimeout
-            ? 'Se agotaron los 120 segundos de atención sostenida de la COO antes de completar la cirugía ejecutiva.'
-            : 'Las penalizaciones por ruido visual y falsificaciones impidieron convencer al Comité de Dirección.');
-
-        document.getElementById('v-score').textContent = `${this.score}/250`;
-        document.getElementById('v-savings').textContent = approved ? '$680K' : '$0';
-        document.getElementById('v-load').textContent = `${this.load}%`;
-        document.getElementById('v-time').textContent = `${Math.ceil(this.timeLeft)}s`;
-
-        document.getElementById('verdict-medals').innerHTML = this.phasesDone.map((done, i) => `
-          <div class="medallion ${done ? 'done' : ''}" title="Fase ${i + 1}">${i + 1}</div>
-        `).join('');
-
-        const criteria = [
-          { key: 'Poda de Tablas (CTR)', max: 40 },
-          { key: 'Pie / Donut Chart', max: 35 },
-          { key: 'Paleta de Calor (Breakeven)', max: 35 },
-          { key: 'Líneas Spaghetti (Gray-Out)', max: 50 },
-          { key: 'Outliers en Dispersión', max: 40 },
-          { key: 'Titular Ejecutivo (Clímax P&L)', max: 50 }
-        ];
-
-        document.getElementById('verdict-rubric').innerHTML = criteria.map(c => {
-          const rec = this.rubric[c.key];
-          const ok = rec && rec.ok;
-          return `
-            <div class="rubric-row ${ok ? 'ok' : 'fail'}">
-              <span>${ok ? '✓' : '✕'} ${c.key}</span>
-              <span class="font-pixel" style="font-size:8px;">${ok ? `+${c.max}` : '0'} PTS</span>
-            </div>
-          `;
-        }).join('');
-
-        if (approved) this.audio.playTriforceFanfare();
-        else this.audio.playError();
-      }
-
-      /* ---------- RENDERIZADORES DE LOS 6 PANELES SVG ---------- */
-      renderDashboard() {
-        let activeCount = 0;
-        ['p1', 'p2', 'p3', 'p4', 'p5', 'p6'].forEach(pid => {
-          const st = this.panels[pid];
-          if (st !== 'pruned') activeCount++;
-          const card = document.getElementById(`card-${pid}`);
-          const tag = document.getElementById(`status-${pid}`);
-
-          card.classList.remove('is-healed', 'is-pruned');
-          if (st === 'healed') {
-            card.classList.add('is-healed');
-            tag.className = 'status-tag tag-healed';
-            tag.textContent = 'SANEADO';
-          } else if (st === 'pruned') {
-            card.classList.add('is-pruned');
-            tag.className = 'status-tag tag-pruned';
-            tag.textContent = 'PODADO';
-          } else {
-            tag.className = 'status-tag tag-sick';
-            tag.textContent = 'ENFERMO';
-          }
-          document.getElementById(`svg-${pid}`).innerHTML = this.getPanelSVG(pid, st);
-        });
-
-        const badge = document.getElementById('dash-active-badge');
-        badge.textContent = `${activeCount} PANELES ACTIVOS`;
-        badge.className = activeCount < 6 ? 'status-tag tag-healed' : 'status-tag tag-sick';
-      }
-
-      getPanelSVG(pid, state) {
-        if (pid === 'p1') {
-          return state === 'sick'
-            ? `<svg viewBox="0 0 260 135">
-                <g transform="translate(82,68)">
-                  <circle r="46" fill="none" stroke="#ef4444" stroke-width="21" stroke-dasharray="44 250"/>
-                  <circle r="46" fill="none" stroke="#f59e0b" stroke-width="21" stroke-dasharray="36 258" stroke-dashoffset="-44"/>
-                  <circle r="46" fill="none" stroke="#10b981" stroke-width="21" stroke-dasharray="34 260" stroke-dashoffset="-80"/>
-                  <circle r="46" fill="none" stroke="#3b82f6" stroke-width="21" stroke-dasharray="31 263" stroke-dashoffset="-114"/>
-                  <circle r="46" fill="none" stroke="#8b5cf6" stroke-width="21" stroke-dasharray="29 265" stroke-dashoffset="-145"/>
-                  <circle r="46" fill="none" stroke="#ec4899" stroke-width="21" stroke-dasharray="26 268" stroke-dashoffset="-174"/>
-                  <circle r="46" fill="none" stroke="#06b6d4" stroke-width="21" stroke-dasharray="24 270" stroke-dashoffset="-200"/>
-                  <circle r="46" fill="none" stroke="#84cc16" stroke-width="21" stroke-dasharray="22 272" stroke-dashoffset="-224"/>
-                  <circle r="46" fill="none" stroke="#f97316" stroke-width="21" stroke-dasharray="45 249" stroke-dashoffset="-246"/>
-                  <text y="4" text-anchor="middle" font-size="9" font-weight="800" fill="#334155">9 Costos</text>
-                </g>
-                <text x="150" y="38" font-size="8.5" fill="#475569">• Flete Aéreo 18%</text>
-                <text x="150" y="52" font-size="8.5" fill="#475569">• Almacén 14%</text>
-                <text x="150" y="66" font-size="8.5" fill="#475569">• Personal 13%</text>
-                <text x="150" y="80" font-size="8.5" fill="#475569">• Empaque 11%</text>
-                <text x="150" y="94" font-size="8.5" fill="#475569">• +5 categorías...</text>
-                <text x="150" y="116" font-size="8" font-weight="700" fill="#dc2626">Donut 3D sin ordenar</text>
-              </svg>`
-            : `<svg viewBox="0 0 260 135">
-                <text x="6" y="14" font-size="9" font-weight="800" fill="#0f241c">Varianza vs. Presupuesto ($K)</text>
-                <text x="72" y="36" text-anchor="end" font-size="8.5" font-weight="800" fill="#dc2626">Flete Aéreo</text>
-                <rect x="78" y="26" width="136" height="14" rx="3" fill="#dc2626"/>
-                <text x="218" y="36" font-size="8.5" font-weight="800" fill="#dc2626">+$680K</text>
-                <text x="72" y="58" text-anchor="end" font-size="8.5" fill="#475569">Almacén</text>
-                <rect x="78" y="48" width="44" height="14" rx="3" fill="#cbd5e1"/>
-                <text x="126" y="58" font-size="8" fill="#64748b">+$42K</text>
-                <text x="72" y="80" text-anchor="end" font-size="8.5" fill="#475569">Empaque</text>
-                <rect x="78" y="70" width="28" height="14" rx="3" fill="#cbd5e1"/>
-                <text x="110" y="80" font-size="8" fill="#64748b">+$18K</text>
-                <text x="72" y="102" text-anchor="end" font-size="8.5" fill="#475569">Personal</text>
-                <rect x="78" y="92" width="16" height="14" rx="3" fill="#cbd5e1"/>
-                <text x="98" y="102" font-size="8" fill="#64748b">+$9K</text>
-                <text x="78" y="124" font-size="8" font-weight="700" fill="#059669">✓ Barras Ordenadas · Varianza P&amp;L</text>
-              </svg>`;
-        }
-
-        if (pid === 'p2') {
-          return state === 'sick'
-            ? `<svg viewBox="0 0 260 135">
-                <rect x="10" y="10" width="174" height="104" fill="#f8fafc" stroke="#0f172a" stroke-width="1.5"/>
-                <line x1="10" y1="36" x2="184" y2="36" stroke="#1e293b" stroke-width="1"/>
-                <line x1="10" y1="62" x2="184" y2="62" stroke="#1e293b" stroke-width="1"/>
-                <line x1="10" y1="88" x2="184" y2="88" stroke="#1e293b" stroke-width="1"/>
-                <polyline points="16,40 62,38 118,44 178,40" fill="none" stroke="#ff00ff" stroke-width="2"/>
-                <polyline points="16,50 62,54 118,48 178,52" fill="none" stroke="#00cc00" stroke-width="2"/>
-                <polyline points="16,58 62,56 118,62 178,58" fill="none" stroke="#00aaff" stroke-width="2"/>
-                <polyline points="16,68 62,72 118,66 178,70" fill="none" stroke="#ffaa00" stroke-width="2"/>
-                <polyline points="16,78 62,74 118,82 178,79" fill="none" stroke="#9900ff" stroke-width="2"/>
-                <polyline points="16,44 62,52 118,82 178,108" fill="none" stroke="#ef4444" stroke-width="2"/>
-                <rect x="190" y="10" width="64" height="104" rx="4" fill="#f1f5f9" stroke="#94a3b8"/>
-                <text x="196" y="24" font-size="7.5" font-weight="700" fill="#475569">LEYENDA</text>
-                <text x="196" y="38" font-size="7" fill="#ff00ff">■ R1 Sur</text>
-                <text x="196" y="50" font-size="7" fill="#00aa00">■ R2 Este</text>
-                <text x="196" y="62" font-size="7" fill="#0088cc">■ R3 Oeste</text>
-                <text x="196" y="74" font-size="7" fill="#ef4444">■ R4 Norte</text>
-                <text x="196" y="88" font-size="7" fill="#64748b">+6 líneas...</text>
-              </svg>`
-            : `<svg viewBox="0 0 260 135">
-                <line x1="14" y1="112" x2="186" y2="112" stroke="#cbd5e1" stroke-width="1.5"/>
-                <polyline points="18,38 70,36 126,40 182,37" fill="none" stroke="#cbd5e1" stroke-width="1.6"/>
-                <polyline points="18,48 70,51 126,46 182,49" fill="none" stroke="#cbd5e1" stroke-width="1.6"/>
-                <polyline points="18,58 70,56 126,60 182,57" fill="none" stroke="#cbd5e1" stroke-width="1.6"/>
-                <polyline points="18,68 70,70 126,66 182,69" fill="none" stroke="#cbd5e1" stroke-width="1.6"/>
-                <text x="188" y="54" font-size="7.5" fill="#94a3b8">9 regiones</text>
-                <polyline points="18,42 70,50 126,84 182,106" fill="none" stroke="#dc2626" stroke-width="3.6" stroke-linecap="round"/>
-                <circle cx="182" cy="106" r="4" fill="#dc2626"/>
-                <text x="190" y="104" font-size="8.5" font-weight="800" fill="#dc2626">Norte</text>
-                <text x="190" y="115" font-size="7.5" font-weight="700" fill="#7f1d1d">-420 bps</text>
-                <text x="14" y="129" font-size="8" font-weight="700" fill="#059669">✓ Gray-Out + Etiquetado Directo</text>
-              </svg>`;
-        }
-
-        if (pid === 'p3') {
-          return state === 'sick'
-            ? `<svg viewBox="0 0 260 135">
-                <rect x="6" y="6" width="248" height="123" rx="6" fill="#1e293b"/>
-                <text x="26" y="24" font-size="8" font-weight="700" fill="#f87171">Eje Y: 85%</text>
-                <line x1="38" y1="106" x2="236" y2="106" stroke="#64748b"/>
-                <rect x="62" y="38" width="38" height="68" fill="#3b82f6"/>
-                <polygon points="100,38 110,30 110,98 100,106" fill="#1d4ed8"/>
-                <text x="81" y="33" text-anchor="middle" font-size="8.5" font-weight="700" fill="#ffffff">98%</text>
-                <rect x="144" y="64" width="38" height="42" fill="#3b82f6"/>
-                <polygon points="182,64 192,56 192,98 182,106" fill="#1d4ed8"/>
-                <text x="163" y="59" text-anchor="middle" font-size="8.5" font-weight="700" fill="#ffffff">94%</text>
-                <text x="130" y="122" text-anchor="middle" font-size="8" fill="#fca5a5">Barras 3D · Base truncada 85%</text>
-              </svg>`
-            : `<svg viewBox="0 0 260 135">
-                <line x1="38" y1="104" x2="235" y2="104" stroke="#94a3b8" stroke-width="1.5"/>
-                <text x="32" y="107" text-anchor="end" font-size="8" font-weight="700" fill="#059669">0%</text>
-                <text x="32" y="26" text-anchor="end" font-size="8" fill="#64748b">100%</text>
-                <rect x="68" y="24" width="44" height="80" rx="3" fill="#64748b"/>
-                <text x="90" y="19" text-anchor="middle" font-size="8.5" font-weight="700" fill="#0f172a">98%</text>
-                <rect x="148" y="28" width="44" height="76" rx="3" fill="#94a3b8"/>
-                <text x="170" y="23" text-anchor="middle" font-size="8.5" font-weight="700" fill="#0f172a">94%</text>
-                <text x="130" y="124" text-anchor="middle" font-size="8" font-weight="700" fill="#059669">✓ 2D Limpio · Línea Base 0%</text>
-              </svg>`;
-        }
-
-        if (pid === 'p4') {
-          const rainbow = ['#ef4444', '#f97316', '#facc15', '#22c55e', '#3b82f6', '#8b5cf6'];
-          const div = ['#991b1b', '#fca5a5', '#f8fafc', '#f8fafc', '#93c5fd', '#1e3a8a'];
-          const cols = state === 'sick' ? rainbow : div;
-          let cells = '';
-          for (let r = 0; r < 2; r++) {
-            for (let c = 0; c < 6; c++) {
-              cells += `<rect x="${18 + c * 37}" y="${18 + r * 36}" width="33" height="32" rx="3" fill="${cols[(c + r) % 6]}" stroke="#cbd5e1"/>`;
-            }
-          }
-          return `<svg viewBox="0 0 260 135">
-            ${cells}
-            <text x="130" y="114" text-anchor="middle" font-size="8" font-weight="700" fill="${state === 'sick' ? '#dc2626' : '#059669'}">
-              ${state === 'sick' ? 'Escala Arcoíris sin punto neutro' : '✓ Divergente: (-) Rojo · 0% Neutro · (+) Azul'}
-            </text>
-          </svg>`;
-        }
-
-        if (pid === 'p5') {
-          let dots = '';
-          for (let i = 0; i < 36; i++) {
-            const x = 24 + ((i * 37) % 148);
-            const y = 48 + ((i * 29) % 62);
-            dots += `<circle cx="${x}" cy="${y}" r="2.8" fill="${state === 'sick' ? '#38bdf8' : '#cbd5e1'}"/>`;
-          }
-          const outliers = [{ x: 204, y: 28 }, { x: 220, y: 20 }, { x: 214, y: 38 }];
-          return `<svg viewBox="0 0 260 135">
-            <line x1="18" y1="114" x2="244" y2="114" stroke="#cbd5e1"/>
-            <line x1="18" y1="14" x2="18" y2="114" stroke="#cbd5e1"/>
-            ${dots}
-            ${state === 'healed' ? `
-              <ellipse cx="213" cy="29" rx="22" ry="18" fill="rgba(220,38,38,0.14)" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="3,2"/>
-              <text x="144" y="23" font-size="8" font-weight="800" fill="#dc2626">3 Outliers:</text>
-              <text x="136" y="34" font-size="7.5" font-weight="700" fill="#7f1d1d">Flete aéreo</text>
-            ` : ''}
-            ${outliers.map(o => `<circle cx="${o.x}" cy="${o.y}" r="${state === 'healed' ? 4.4 : 2.8}" fill="${state === 'healed' ? '#dc2626' : '#38bdf8'}"/>`).join('')}
-            <text x="130" y="129" text-anchor="middle" font-size="8" font-weight="700" fill="${state === 'healed' ? '#059669' : '#64748b'}">
-              ${state === 'healed' ? '✓ Ley de Encierro + Causa Raíz' : '80 puntos iguales (Outliers ocultos)'}
-            </text>
-          </svg>`;
-        }
-
-        // Panel 6
-        return state === 'sick'
-          ? `<div style="width:100%; font-family:monospace; font-size:9px; border:1px solid #cbd5e1; border-radius:6px; overflow:hidden; color:#0f172a;">
-              <div style="display:grid; grid-template-columns:repeat(4,1fr); background:#1e293b; color:#fff; font-weight:700; padding:4px 6px;">
-                <span>Zona</span><span>Clics</span><span>CTR</span><span>Rebote</span>
-              </div>
-              <div style="display:grid; grid-template-columns:repeat(4,1fr); padding:3px 6px; background:#fff; border-top:1px solid #e2e8f0;"><span>Z-01</span><span>14,203</span><span>1.4%</span><span>62%</span></div>
-              <div style="display:grid; grid-template-columns:repeat(4,1fr); padding:3px 6px; background:#f8fafc; border-top:1px solid #e2e8f0;"><span>Z-02</span><span>9,812</span><span>1.1%</span><span>58%</span></div>
-              <div style="display:grid; grid-template-columns:repeat(4,1fr); padding:3px 6px; background:#fff; border-top:1px solid #e2e8f0;"><span>Z-03</span><span>21,040</span><span>1.8%</span><span>64%</span></div>
-              <div style="display:grid; grid-template-columns:repeat(4,1fr); padding:3px 6px; background:#f8fafc; border-top:1px solid #e2e8f0;"><span>Z-04</span><span>6,455</span><span>0.9%</span><span>71%</span></div>
-              <div style="padding:4px 6px; background:#fee2e2; color:#b91c1c; font-weight:700; text-align:center; border-top:1px solid #fca5a5;">... 116 filas más sin impacto P&amp;L ...</div>
-            </div>`
-          : `<div style="text-align:center; padding:18px 8px;">
-              <div class="font-pixel" style="font-size:9px; color:#34d399;">✂️ PODADO · FALSIFICACIÓN #3</div>
-              <p style="font-size:11.5px; color:#a7f3d0; margin-top:8px; font-weight:600;">Tabla de 120 filas eliminada · Espacio visual liberado</p>
-            </div>`;
-      }
+      feedbackBox.innerHTML = summaryHtml;
+      modal.classList.remove('hidden');
     }
 
-    const game = new ExecutiveWarRoomGame();
+    // Inicializar corazones visuales antes de iniciar
+    renderHearts();
   </script>
 </body>
 </html>
