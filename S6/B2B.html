@@ -1,0 +1,1600 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Taller Aplicado: La Paradoja del Registro B2B — Refinamiento y Capas Narrativas (Semana 6 · CertiProf DSTPC)</title>
+<style>
+  :root {
+    --navy: #0f2942;
+    --navy-light: #1e3a5f;
+    --cyan: #0284c7;
+    --cyan-soft: #e0f2fe;
+    --cobalt: #1e40af;
+    --cobalt-soft: #dbeafe;
+    --emerald: #059669;
+    --emerald-soft: #d1fae5;
+    --amber: #d97706;
+    --amber-soft: #fef3c7;
+    --crimson: #be123c;
+    --crimson-soft: #ffe4e6;
+    --bg: #f1f5f9;
+    --card: #ffffff;
+    --text: #1e293b;
+    --muted: #475569;
+    --border: #cbd5e1;
+    --radius: 12px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+  }
+
+  /* Encabezado Institucional */
+  header {
+    background: linear-gradient(135deg, var(--navy) 0%, #163a5f 100%);
+    color: #ffffff;
+    padding: 22px 20px;
+    border-bottom: 4px solid var(--cyan);
+  }
+  .wrap { max-width: 1200px; margin: 0 auto; }
+  .header-flex {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+  }
+  .badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.16);
+    border: 1px solid rgba(255,255,255,0.32);
+    padding: 3px 12px;
+    border-radius: 20px;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    margin-bottom: 6px;
+  }
+  header h1 { font-size: clamp(1.25rem, 2.3vw, 1.72rem); font-weight: 800; line-height: 1.25; }
+  header p { font-size: 14px; color: #cbd5e1; margin-top: 4px; max-width: 780px; }
+
+  .meta-box {
+    background: rgba(15, 23, 42, 0.45);
+    border: 1px solid rgba(255,255,255,0.22);
+    border-radius: 10px;
+    padding: 10px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 270px;
+  }
+  .meta-box label { font-size: 11px; text-transform: uppercase; color: #94a3b8; font-weight: 700; letter-spacing: 0.4px; }
+  .meta-box input {
+    background: #ffffff;
+    border: none;
+    border-radius: 6px;
+    padding: 7px 10px;
+    font-size: 13.5px;
+    color: var(--navy);
+    font-weight: 600;
+  }
+
+  /* Barra de Navegación Pegajosa 1 -> 2 -> 3 */
+  .nav-bar {
+    background: #ffffff;
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    box-shadow: 0 2px 8px rgba(15,23,42,0.05);
+  }
+  .nav-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    overflow-x: auto;
+    padding: 0 12px;
+  }
+  .tab-btn {
+    flex: 1;
+    appearance: none;
+    border: none;
+    background: transparent;
+    padding: 14px 16px;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--muted);
+    cursor: pointer;
+    border-bottom: 4px solid transparent;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    white-space: nowrap;
+    transition: all 0.2s;
+  }
+  .tab-btn:hover { background: #f8fafc; color: var(--navy); }
+  .tab-btn.active {
+    color: var(--cyan);
+    border-bottom-color: var(--cyan);
+    background: #f0f9ff;
+  }
+  .step-dot {
+    width: 25px;
+    height: 25px;
+    border-radius: 50%;
+    background: #e2e8f0;
+    color: #334155;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12.5px;
+    font-weight: 800;
+  }
+  .tab-btn.active .step-dot { background: var(--cyan); color: #ffffff; }
+
+  main { max-width: 1200px; margin: 24px auto 54px auto; padding: 0 16px; }
+  .panel { display: none; }
+  .panel.active { display: block; animation: fadeIn 0.25s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* Tarjetas */
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px;
+    margin-bottom: 22px;
+    box-shadow: 0 2px 6px rgba(15,23,42,0.03);
+  }
+  .card h2 { font-size: 19px; color: var(--navy); margin-bottom: 8px; font-weight: 800; }
+  .card h3 { font-size: 16px; color: var(--navy); margin-bottom: 8px; font-weight: 700; }
+
+  /* Bloque Narrativa del Caso */
+  .case-banner {
+    background: linear-gradient(135deg, #f0f9ff 0%, #eff6ff 100%);
+    border: 1px solid #bae6fd;
+    border-left: 5px solid var(--navy);
+    border-radius: 10px;
+    padding: 18px 20px;
+    margin-bottom: 22px;
+  }
+  .case-banner .kicker {
+    font-size: 11.5px;
+    font-weight: 800;
+    text-transform: uppercase;
+    color: var(--cyan);
+    letter-spacing: 0.5px;
+    margin-bottom: 4px;
+  }
+  .case-banner h2 { font-size: 19px; color: var(--navy); margin-bottom: 8px; }
+  .case-grid-kpi {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 12px;
+    margin-top: 14px;
+  }
+  .kpi-pill {
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 11px 14px;
+  }
+  .kpi-pill span { display: block; font-size: 11.5px; color: var(--muted); font-weight: 700; text-transform: uppercase; }
+  .kpi-pill strong { font-size: 17px; color: var(--navy); }
+  .kpi-pill.alert strong { color: var(--crimson); }
+  .kpi-pill.good strong { color: var(--emerald); }
+
+  /* Tarjetas Teoría Capítulo 8 */
+  .theory-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(255px, 1fr));
+    gap: 14px;
+    margin-top: 12px;
+  }
+  .theory-card {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-top: 4px solid var(--cyan);
+    border-radius: 10px;
+    padding: 16px;
+  }
+  .theory-card.c2 { border-top-color: var(--cobalt); }
+  .theory-card.c3 { border-top-color: var(--amber); }
+  .theory-card.c4 { border-top-color: var(--emerald); }
+  .theory-tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 800;
+    color: var(--navy);
+    background: #e2e8f0;
+    padding: 2px 8px;
+    border-radius: 4px;
+    margin-bottom: 6px;
+  }
+  .theory-card h4 { font-size: 14.5px; color: var(--navy); margin-bottom: 6px; }
+  .theory-card p { font-size: 13.5px; color: var(--muted); }
+
+  /* Tabla Dataset 12 Semanas */
+  .table-wrap { overflow-x: auto; margin-top: 12px; border-radius: 8px; border: 1px solid var(--border); }
+  .data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13.5px;
+  }
+  .data-table th {
+    background: var(--navy);
+    color: #ffffff;
+    text-align: left;
+    padding: 10px 12px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .data-table td {
+    padding: 9px 12px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: middle;
+  }
+  .data-table tr:nth-child(even) td { background: #f8fafc; }
+  .data-table tr.row-highlight td {
+    background: #fff1f2;
+    color: #881337;
+    font-weight: 600;
+  }
+  .data-table tr.row-launch td {
+    background: #eff6ff;
+    color: #1e3a8a;
+    font-weight: 600;
+  }
+
+  /* Botones */
+  .btn {
+    appearance: none;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 16px;
+    font-size: 13.5px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    transition: all 0.15s;
+  }
+  .btn-primary { background: var(--cyan); color: #ffffff; }
+  .btn-primary:hover { background: #0369a1; }
+  .btn-navy { background: var(--navy); color: #ffffff; }
+  .btn-navy:hover { background: var(--navy-light); }
+  .btn-green { background: var(--emerald); color: #ffffff; }
+  .btn-green:hover { background: #047857; }
+  .btn-outline { background: #ffffff; color: var(--navy); border: 1.5px solid var(--border); }
+  .btn-outline:hover { border-color: var(--cyan); background: #f0f9ff; }
+  .btn-sm { padding: 6px 11px; font-size: 12.5px; }
+
+  /* Layout 2 Columnas Paso 2 */
+  .lab-grid {
+    display: grid;
+    grid-template-columns: 1.22fr 0.78fr;
+    gap: 22px;
+    align-items: start;
+  }
+  @media (max-width: 960px) { .lab-grid { grid-template-columns: 1fr; } }
+
+  /* Selector de Secuencia de Capas */
+  .layer-nav {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+  @media (max-width: 720px) { .layer-nav { grid-template-columns: 1fr 1fr; } }
+  .layer-btn {
+    appearance: none;
+    border: 2px solid var(--border);
+    background: #ffffff;
+    border-radius: 9px;
+    padding: 10px 10px;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .layer-btn:hover { border-color: var(--cyan); background: #f8fafc; }
+  .layer-btn.active {
+    border-color: var(--cobalt);
+    background: #eff6ff;
+    box-shadow: 0 2px 6px rgba(30, 64, 175, 0.12);
+  }
+  .layer-btn.active.raw-btn {
+    border-color: var(--crimson);
+    background: #fff1f2;
+  }
+  .layer-btn span { display: block; font-size: 10.5px; font-weight: 800; text-transform: uppercase; color: var(--muted); }
+  .layer-btn.active span { color: var(--cobalt); }
+  .layer-btn.active.raw-btn span { color: var(--crimson); }
+  .layer-btn strong { display: block; font-size: 13px; color: var(--navy); margin-top: 2px; line-height: 1.25; }
+
+  /* Escenario Visual SVG */
+  .viz-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding-bottom: 12px;
+    margin-bottom: 12px;
+    border-bottom: 1px solid #e2e8f0;
+  }
+  .vision-switch {
+    display: inline-flex;
+    background: #f1f5f9;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 3px;
+  }
+  .vision-switch button {
+    appearance: none;
+    border: none;
+    background: transparent;
+    padding: 5px 10px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--muted);
+    cursor: pointer;
+  }
+  .vision-switch button.active { background: var(--navy); color: #ffffff; }
+
+  .viz-stage {
+    border-radius: 10px;
+    padding: 16px;
+    transition: all 0.25s ease;
+  }
+  .viz-stage.spaghetti-mode {
+    background: #cbd5e1;
+    border: 3px solid #334155;
+  }
+  .viz-stage.polished-mode {
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+  }
+
+  .viz-header-box { margin-bottom: 8px; }
+  .viz-header-box h3 { font-size: 16px; color: #0f172a; margin-bottom: 2px; }
+  .viz-header-box.explanatory h3 { font-size: 17.5px; font-weight: 800; color: var(--navy); line-height: 1.3; }
+  .viz-header-box p { font-size: 12.5px; color: var(--muted); }
+
+  /* Controles Consola Derecha */
+  .ctrl-card {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 12px 14px;
+    margin-bottom: 11px;
+  }
+  .ctrl-tag {
+    display: inline-block;
+    font-size: 10.5px;
+    font-weight: 800;
+    text-transform: uppercase;
+    color: var(--cyan);
+    margin-bottom: 4px;
+  }
+  .ctrl-label {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    cursor: pointer;
+  }
+  .ctrl-label input[type="checkbox"] {
+    margin-top: 3px;
+    width: 17px;
+    height: 17px;
+    accent-color: var(--cobalt);
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .ctrl-label strong { display: block; font-size: 13.5px; color: var(--navy); }
+  .ctrl-label span { display: block; font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+  .title-radio-group {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    margin-top: 7px;
+  }
+  .title-radio {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    padding: 8px 10px;
+    font-size: 12.5px;
+    cursor: pointer;
+  }
+  .title-radio input { margin-top: 3px; accent-color: var(--cobalt); }
+
+  /* Diagnóstico Técnico en Vivo */
+  .diag-panel {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-left: 5px solid var(--crimson);
+    border-radius: 10px;
+    padding: 15px 16px;
+    margin-top: 14px;
+  }
+  .diag-panel.healthy { border-left-color: var(--emerald); background: #f0fdf4; }
+  .diag-panel.progress { border-left-color: var(--cyan); background: #f0f9ff; }
+  .diag-panel h4 { font-size: 14.5px; color: var(--navy); margin-bottom: 6px; }
+  .diag-list { list-style: none; font-size: 13px; display: flex; flex-direction: column; gap: 5px; }
+
+  /* Preguntas Generadoras Paso 3 */
+  .question-block {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-left: 5px solid var(--navy);
+    border-radius: 10px;
+    padding: 18px;
+    margin-bottom: 16px;
+  }
+  .q-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+  .q-tag {
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    background: var(--cyan-soft);
+    color: #075985;
+    padding: 2px 9px;
+    border-radius: 4px;
+  }
+  .question-block label {
+    display: block;
+    font-weight: 800;
+    font-size: 15px;
+    color: var(--navy);
+    margin-bottom: 10px;
+  }
+  textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #94a3b8;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 14px;
+    background: #ffffff;
+    color: var(--text);
+    line-height: 1.5;
+  }
+  textarea:focus {
+    outline: none;
+    border-color: var(--cyan);
+    box-shadow: 0 0 0 3px rgba(2,132,199,0.15);
+  }
+  .guide-answer {
+    display: none;
+    margin-top: 10px;
+    background: #ecfdf5;
+    border: 1px solid #a7f3d0;
+    border-radius: 8px;
+    padding: 12px 14px;
+    font-size: 13.5px;
+    color: #064e3b;
+  }
+  .guide-answer.visible { display: block; }
+
+  .review-sheet {
+    background: #ffffff;
+    border: 2px solid var(--navy);
+    border-radius: 12px;
+    padding: 22px;
+    margin-top: 14px;
+  }
+  .sheet-item {
+    padding: 10px 0;
+    border-bottom: 1px solid #e2e8f0;
+    font-size: 14px;
+  }
+  .sheet-item:last-child { border-bottom: none; }
+
+  #toast {
+    position: fixed;
+    bottom: 22px;
+    right: 22px;
+    background: var(--navy);
+    color: #ffffff;
+    padding: 12px 18px;
+    border-radius: 8px;
+    font-size: 13.5px;
+    font-weight: 600;
+    border-left: 4px solid var(--emerald);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.18);
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(10px);
+    transition: all 0.25s;
+    z-index: 999;
+  }
+  #toast.show { opacity: 1; transform: translateY(0); }
+
+  @media print {
+    .nav-bar, .no-print, #toast { display: none !important; }
+    body { background: #ffffff; }
+    .panel { display: block !important; }
+    #step-1, #step-2 { display: none !important; }
+    .card { border: none; box-shadow: none; padding: 0; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap header-flex">
+    <div>
+      <span class="badge">SEMANA 6 · CAPÍTULO 8 (EL PULIDO) · CERTIPROF DSTPC · UNIVERSIDAD CASTRO CARAZO</span>
+      <h1>Taller Aplicado: La Paradoja del Registro B2B — Refinamiento y Capas Narrativas</h1>
+      <p>Podado de ruido visual, revelación progresiva en 3 capas y uso estratégico de anotaciones observacionales y aditivas (Brent Dykes y Dona Wong, pp. 224–270).</p>
+    </div>
+    <div class="meta-box">
+      <label for="stu-name">Estudiante o Equipo Expositor</label>
+      <input type="text" id="stu-name" placeholder="Escribe tu nombre o mesa..." oninput="updateReviewSheet()" />
+    </div>
+  </div>
+</header>
+
+<nav class="nav-bar" aria-label="Navegación del taller">
+  <div class="nav-inner">
+    <button type="button" class="tab-btn active" onclick="goStep(1)">
+      <span class="step-dot">1</span> Paso 1: Caso de estudio y fundamentos (Cap. 8)
+    </button>
+    <button type="button" class="tab-btn" onclick="goStep(2)">
+      <span class="step-dot">2</span> Paso 2: Laboratorio de pulido y capas narrativas
+    </button>
+    <button type="button" class="tab-btn" onclick="goStep(3)">
+      <span class="step-dot">3</span> Paso 3: Preguntas generadoras y entrega
+    </button>
+  </div>
+</nav>
+
+<main>
+  <!-- =================================================================== -->
+  <!-- PESTAÑA 1: CASO DE ESTUDIO Y FUNDAMENTOS (CAPÍTULO 8)               -->
+  <!-- =================================================================== -->
+  <section id="step-1" class="panel active">
+
+    <!-- 1. Narrativa del Caso de Negocio -->
+    <div class="case-banner">
+      <div class="kicker">Caso de Estudio Técnico · NovaCloud Solutions (Embudo Corporativo B2B)</div>
+      <h2>1. El Conflicto Ejecutivo: «La Paradoja del Registro B2B»</h2>
+      <p style="font-size: 14px; color: var(--text); margin-bottom: 10px;">
+        <strong>Contexto Operativo:</strong> NovaCloud Solutions lanzó su nueva plataforma SaaS corporativa B2B y solicitó un seguimiento semanal del embudo de conversión digital durante un trimestre (12 semanas). En la <strong>Semana 6</strong>, Marketing lanzó una agresiva campaña internacional con descuentos que disparó los inicios de registro en <strong>+85 %</strong> (de 50 % a 92 %). Sin embargo, la Dirección General está alarmada: la tasa de <strong>activación final y cobro recurrente se desplomó un 40 %</strong> en las semanas siguientes (de 28 % a 16 %).
+      </p>
+      <p style="font-size: 14px; color: var(--text);">
+        <strong>El Problema de Comunicación:</strong> El área de Business Intelligence entregó a la junta directiva un único gráfico de líneas abigarrado (<em>spaghetti chart</em>) con cuadrícula negra saturada, cuatro líneas neón cruzándose caóticamente y leyendas flotantes en la esquina. La junta calificó el reporte de confuso y <strong>está a punto de recortar el presupuesto de Marketing</strong> al creer que atrajo tráfico de baja calidad. Tu misión como <em>Data Storyteller</em> es refinar la visualización en <strong>3 capas narrativas progresivas</strong> para revelar la verdadera fricción oculta en la verificación legal.
+      </p>
+
+      <div class="case-grid-kpi">
+        <div class="kpi-pill good">
+          <span>Captación Semana 6 (Campaña)</span>
+          <strong>45% → 92% (+85%)</strong>
+        </div>
+        <div class="kpi-pill alert">
+          <span>Colapso Verificación Legal (S6–S8)</span>
+          <strong>32% → 20% (-12 pts)</strong>
+        </div>
+        <div class="kpi-pill alert">
+          <span>Caída Activación Final (S6–S8)</span>
+          <strong>28% → 16% (-40%)</strong>
+        </div>
+        <div class="kpi-pill">
+          <span>Meta Corporativa Anual</span>
+          <strong>25% Activación (Brecha -7 pts)</strong>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. Marco Teórico del Capítulo 8 (Brent Dykes y Dona Wong) -->
+    <div class="card">
+      <h2>2. Protocolo de Refinamiento Visual: El Pulido (Capítulo 8, pp. 224–270)</h2>
+      <p style="font-size: 14px; color: var(--muted);">
+        Al pasar de la fase exploratoria a la explicativa, <strong>Brent Dykes</strong> y <strong>Dona Wong</strong> establecen cuatro técnicas esenciales para eliminar la sobrecarga cognitiva y conducir la atención ejecutiva:
+      </p>
+
+      <div class="theory-grid">
+        <div class="theory-card">
+          <span class="theory-tag">Principio 4 · Dona Wong</span>
+          <h4>a) Poda de Ruido y Relación Data-to-Ink</h4>
+          <p>Suprimir bordes pesados, fondos oscuros, cuadrículas densas y paletas neón. Cada píxel de tinta debe representar información relevante; si todo resalta en el gráfico, nada resalta.</p>
+        </div>
+
+        <div class="theory-card c2">
+          <span class="theory-tag">Capítulo 8 · p. 251</span>
+          <h4>b) Revelación Progresiva en Capas</h4>
+          <p>En lugar de proyectar todas las series simultáneamente (<em>overplotting</em>), se construye una secuencia de <strong>capas narrativas</strong> (Lámina 1 → Lámina 2 → Lámina 3) que introduce el contexto antes del clímax.</p>
+        </div>
+
+        <div class="theory-card c3">
+          <span class="theory-tag">Capítulo 8 · p. 249</span>
+          <h4>c) Anotaciones Observacionales vs. Aditivas</h4>
+          <p>La <strong>anotación observacional</strong> describe <em>qué</em> ocurre en el dato (ej. «caída del 40 % entre S6 y S8»); la <strong>anotación aditiva</strong> aporta el contexto de negocio que explica <em>por qué</em> ocurre (causa raíz externa al gráfico).</p>
+        </div>
+
+        <div class="theory-card c4">
+          <span class="theory-tag">Capítulo 8 · p. 246</span>
+          <h4>d) Titulares Explicativos y Proximidad</h4>
+          <p>Sustituir títulos genéricos por titulares explicativos que verbalizan el hallazgo y aplicar la <strong>Ley de Proximidad</strong> (etiquetado directo al final de cada serie en lugar de leyendas externas distantes).</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. Dataset Cuantitativo Oficial (12 Semanas) -->
+    <div class="card">
+      <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
+        <div>
+          <h2 style="margin-bottom: 4px;">3. Dataset Cuantitativo Oficial — Embudo B2B NovaCloud (12 Semanas)</h2>
+          <p style="font-size: 13.5px; color: var(--muted);">
+            Tasa de conversión acumulada sobre visitantes calificados (%) y eventos operativos semanales auditados:
+          </p>
+        </div>
+        <button type="button" class="btn btn-primary btn-sm" onclick="copyDatasetTSV()">
+          📋 Copiar tabla (TSV) para Excel / Sheets / Power BI
+        </button>
+      </div>
+
+      <div class="table-wrap">
+        <table class="data-table" id="official-dataset-table">
+          <thead>
+            <tr>
+              <th>Semana</th>
+              <th>1. Inicio Registro (%)</th>
+              <th>2. Perfil Completo (%)</th>
+              <th>3. Verif. Legal (%)</th>
+              <th>4. Activación Final (%)</th>
+              <th>Evento Operativo Subyacente</th>
+            </tr>
+          </thead>
+          <tbody id="dataset-tbody"></tbody>
+        </table>
+      </div>
+
+      <div style="margin-top: 20px; display: flex; justify-content: flex-end;">
+        <button type="button" class="btn btn-navy" onclick="goStep(2)">
+          Continuar al Paso 2: Laboratorio de Pulido y Capas Narrativas &rarr;
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- =================================================================== -->
+  <!-- PESTAÑA 2: LABORATORIO DE PULIDO Y CAPAS NARRATIVAS                 -->
+  <!-- =================================================================== -->
+  <section id="step-2" class="panel">
+    <div class="card" style="padding: 18px 22px;">
+      <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 12px;">
+        <div>
+          <h2 style="margin-bottom: 2px;">Paso 2: Laboratorio de Pulido y Revelación Progresiva en 3 Capas</h2>
+          <p style="font-size: 13.5px; color: var(--muted);">
+            Compara el gráfico bruto de BI contra la secuencia refinada de 3 láminas narrativas y activa los elementos obligatorios de la Lámina 3:
+          </p>
+        </div>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+          <button type="button" class="btn btn-primary btn-sm" onclick="applyPerfectClimax()">✓ Ver Lámina 3 Refinada Completa</button>
+          <button type="button" class="btn btn-outline btn-sm" onclick="setStage('raw')">↺ Volver a Gráfico Crudo BI</button>
+        </div>
+      </div>
+
+      <!-- Navegación de Secuencia Narrativa (Estado Crudo + 3 Capas) -->
+      <div class="layer-nav" role="group" aria-label="Secuencia de capas narrativas">
+        <button type="button" class="layer-btn raw-btn active" id="stage-btn-raw" onclick="setStage('raw')">
+          <span>Estado Basal (BI)</span>
+          <strong>Gráfico Spaghetti Enfermo (4 series neón)</strong>
+        </button>
+        <button type="button" class="layer-btn" id="stage-btn-layer1" onclick="setStage('layer1')">
+          <span>Lámina 1 · Capa 1</span>
+          <strong>Línea Base: Inicio de Registro (+85% en S6)</strong>
+        </button>
+        <button type="button" class="layer-btn" id="stage-btn-layer2" onclick="setStage('layer2')">
+          <span>Lámina 2 · Capa 2</span>
+          <strong>El Cuello: Perfil y Verif. Legal (Quiebre S6–S8)</strong>
+        </button>
+        <button type="button" class="layer-btn" id="stage-btn-layer3" onclick="setStage('layer3')">
+          <span>Lámina 3 · Capa 3</span>
+          <strong>El Clímax: Activación Final y Causa Raíz</strong>
+        </button>
+      </div>
+    </div>
+
+    <div class="lab-grid">
+      <!-- COLUMNA IZQUIERDA: VISUALIZADOR SVG Y DIAGNÓSTICO TÉCNICO -->
+      <div>
+        <div class="card" style="margin-bottom: 16px;">
+          <div class="viz-toolbar">
+            <div style="display: flex; align-items: center; gap: 8px;">
+              <span style="font-size: 12px; font-weight: 700; color: var(--navy);">Accesibilidad (Principio 6):</span>
+              <div class="vision-switch">
+                <button type="button" id="btn-vis-normal" class="active" onclick="setDeuteranopia(false)">Visión Estándar</button>
+                <button type="button" id="btn-vis-deut" onclick="setDeuteranopia(true)">Deuteranopía (Rojo-Verde)</button>
+              </div>
+            </div>
+            <span id="stage-badge-status" style="font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 6px; background: var(--crimson-soft); color: #9f1239;">
+              Deficiencia Crítica: Overplotting + Ruido
+            </span>
+          </div>
+
+          <div id="viz-stage" class="viz-stage spaghetti-mode">
+            <div id="viz-header-box" class="viz-header-box">
+              <h3 id="svg-title">TASAS DE CONVERSIÓN B2B (Q3)</h3>
+              <p id="svg-subtitle">Embudo semanal completo (S1–S12) • Exportación directa desde plataforma BI</p>
+            </div>
+
+            <svg id="b2b-svg" viewBox="0 0 760 430" style="width: 100%; height: auto; display: block;" role="img" aria-label="Gráfico interactivo de conversión B2B NovaCloud">
+              <defs>
+                <filter id="deut-filter">
+                  <feColorMatrix type="matrix" values="0.625 0.375 0 0 0  0.70 0.30 0 0 0  0 0.30 0.70 0 0  0 0 0 1 0"/>
+                </filter>
+              </defs>
+              <g id="svg-layer-root"></g>
+            </svg>
+
+            <div style="margin-top: 8px; font-size: 11.5px; color: #475569; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px;">
+              <span id="svg-footer-source">Fuente: BI NovaCloud Solutions (Reporte sin curaduría visual)</span>
+              <span id="svg-footer-layer" style="font-weight: 700; color: var(--navy);">Vista actual: Estado Basal</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Panel de Diagnóstico Técnico en Vivo -->
+        <div class="diag-panel" id="live-diagnosis-panel">
+          <h4>⚠️ Diagnóstico Técnico: Gráfico Spaghetti Enfermo (3 Deficiencias del Cap. 8)</h4>
+          <ul class="diag-list" id="diagnosis-list">
+            <li>❌ <strong>Sobrecarga Cognitiva (Overplotting):</strong> 4 líneas neón de igual jerarquía se cruzan caóticamente entre las semanas 6 y 8.</li>
+            <li>❌ <strong>Violación de la Ley de Proximidad:</strong> La leyenda flotante en la esquina obliga a continuos viajes sacádicos para decodificar cada color.</li>
+            <li>❌ <strong>Falsificación por Omisión de Contexto:</strong> Muestra la caída de activación, pero oculta los 5 requisitos notariales introducidos en Semana 6.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- COLUMNA DERECHA: CONSOLA DE REFINAMIENTO DE DYKES & WONG -->
+      <div>
+        <div class="card" style="margin-bottom: 0;">
+          <h3>Consola de Refinamiento (Dykes y Wong, Cap. 8)</h3>
+          <p style="font-size: 12.5px; color: var(--muted); margin-bottom: 12px;">
+            Configura los elementos de pulido y anclaje narrativo (especialmente críticos en la <strong>Lámina 3</strong>):
+          </p>
+
+          <!-- Toggle 1: Poda de ruido + Etiquetado directo -->
+          <div class="ctrl-card">
+            <span class="ctrl-tag">Principios 4 y 5 · Data-to-Ink y Proximidad</span>
+            <label class="ctrl-label">
+              <input type="checkbox" id="chk-clean" onchange="syncControls()">
+              <div>
+                <strong>1. Podar Ruido y Activar Etiquetado Directo</strong>
+                <span>Elimina cuadrícula negra cada 5%, fondo gris y leyenda flotante; coloca etiquetas directas junto al final de cada curva.</span>
+              </div>
+            </label>
+          </div>
+
+          <!-- Toggle 2: Línea de anclaje Sem 6 + Zona sombreada -->
+          <div class="ctrl-card">
+            <span class="ctrl-tag">Capítulo 8 · p. 251 (Anclaje Temporal)</span>
+            <label class="ctrl-label">
+              <input type="checkbox" id="chk-anchor" onchange="syncControls()">
+              <div>
+                <strong>2. Línea de Anclaje Sem. 6 + Zona Sombreada</strong>
+                <span>Traza una línea vertical punteada en Semana 6 y sombrea la ventana de fricción operativa (Semanas 6 a 8).</span>
+              </div>
+            </label>
+          </div>
+
+          <!-- Toggle 3: Anotación Observacional -->
+          <div class="ctrl-card">
+            <span class="ctrl-tag">Capítulo 8 · p. 249 (El Dato)</span>
+            <label class="ctrl-label">
+              <input type="checkbox" id="chk-obs" onchange="syncControls()">
+              <div>
+                <strong>3. Anotación Observacional (Caída -40%)</strong>
+                <span>Señala con flecha en Semana 8: «Caída del 40% en clientes activos (de 28% a 16%)».</span>
+              </div>
+            </label>
+          </div>
+
+          <!-- Toggle 4: Anotación Aditiva -->
+          <div class="ctrl-card">
+            <span class="ctrl-tag">Capítulo 8 · p. 249 (Contexto de Negocio)</span>
+            <label class="ctrl-label">
+              <input type="checkbox" id="chk-add" onchange="syncControls()">
+              <div>
+                <strong>4. Anotación Aditiva (Causa Raíz Legal)</strong>
+                <span>Inserta llamada junto a Semana 6: «Se exigieron 5 formularios notariales adicionales sin aviso previo al usuario».</span>
+              </div>
+            </label>
+          </div>
+
+          <!-- Selector de Titular -->
+          <div class="ctrl-card">
+            <span class="ctrl-tag">Capítulo 8 · p. 246 (Jerarquía Tipográfica)</span>
+            <strong style="font-size: 13.5px; color: var(--navy); display: block;">5. Encabezado de la Visualización:</strong>
+            <div class="title-radio-group">
+              <label class="title-radio">
+                <input type="radio" name="titleMode" id="rad-desc" value="descriptive" checked onchange="syncControls()">
+                <span><strong>Descriptivo neutro:</strong> «Tasas de conversión B2B por etapa (S1–S12)»</span>
+              </label>
+              <label class="title-radio">
+                <input type="radio" name="titleMode" id="rad-exp" value="explanatory" onchange="syncControls()">
+                <span><strong>Explicativo (Clímax):</strong> «Campaña Fallida: La captación récord en Semana 6 colapsó la activación por burocracia en la verificación legal»</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Campo de Recomendación Ejecutiva del Estudiante -->
+          <div class="ctrl-card" style="background: #eff6ff; border-color: #93c5fd;">
+            <span class="ctrl-tag" style="color: var(--cobalt);">Prescripción al Comité Directivo</span>
+            <label for="exec-recommendation" style="font-size: 13px; font-weight: 800; color: var(--navy); display: block; margin-bottom: 5px;">
+              Redacta tu recomendación accionable para salvar el presupuesto de Marketing:
+            </label>
+            <textarea id="exec-recommendation" rows="3" placeholder="Ej.: No recortar el presupuesto de Marketing (la campaña generó +85% de registros); diferir los 5 formularios notariales para después de la activación inicial o digitalizar la firma..." oninput="updateReviewSheet()"></textarea>
+          </div>
+
+          <div style="margin-top: 14px; display: flex; justify-content: flex-end;">
+            <button type="button" class="btn btn-green" onclick="goStep(3)">
+              Ir al Paso 3: Preguntas Generadoras y Entrega &rarr;
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =================================================================== -->
+  <!-- PESTAÑA 3: PREGUNTAS GENERADORAS Y ENTREGA PARA REPASO              -->
+  <!-- =================================================================== -->
+  <section id="step-3" class="panel">
+    <div class="card">
+      <h2>Paso 3: Preguntas Generadoras de Análisis y Ficha de Entrega</h2>
+      <p style="font-size: 14px; color: var(--muted);">
+        Responde con rigor analítico las <strong>5 preguntas generadoras</strong> sobre el caso <em>NovaCloud Solutions</em> y los principios del Capítulo 8. Puedes desplegar las claves conceptuales de autoevaluación para validar tus argumentos y descargar tu documento completo de repaso.
+      </p>
+    </div>
+
+    <!-- Pregunta 1 -->
+    <div class="question-block">
+      <div class="q-meta">
+        <span class="q-tag">Pregunta 1 · Diagnóstico Visual y Ley de Proximidad (Dona Wong)</span>
+        <button type="button" class="btn btn-outline btn-sm" onclick="toggleKey(1)">💡 Ver clave conceptual de autoevaluación (DSTPC)</button>
+      </div>
+      <label for="q-ans-1">1. ¿Qué problemas perceptuales y cognitivos generaba el «gráfico spaghetti» original entregado por BI (cuadrícula negra cada 5%, cuatro colores neón cruzados y leyenda flotante), y cómo se resuelven mediante la relación Data-to-Ink y la Ley de Proximidad?</label>
+      <textarea id="q-ans-1" rows="3" placeholder="Escribe aquí tu respuesta analítica..." oninput="updateReviewSheet()"></textarea>
+      <div id="q-key-1" class="guide-answer">
+        <strong>Clave conceptual (Cap. 8, Dona Wong):</strong> La cuadrícula negra densa y los colores neón compiten por la atención visual (baja relación <em>Data-to-Ink</em>), mientras que la leyenda flotante distante obliga al ojo a realizar continuos <em>viajes sacádicos</em> entre la esquina y las curvas cruzadas. Al podar el ruido de fondo y aplicar <strong>etiquetado directo</strong> al extremo derecho de cada línea (Ley de Proximidad), el cerebro asocia etiqueta y serie de forma inmediata sin sobrecargar la memoria de trabajo.
+      </div>
+    </div>
+
+    <!-- Pregunta 2 -->
+    <div class="question-block">
+      <div class="q-meta">
+        <span class="q-tag">Pregunta 2 · Revelación Progresiva en 3 Capas (p. 251)</span>
+        <button type="button" class="btn btn-outline btn-sm" onclick="toggleKey(2)">💡 Ver clave conceptual de autoevaluación (DSTPC)</button>
+      </div>
+      <label for="q-ans-2">2. ¿Por qué es más persuasivo presentar la historia de NovaCloud en 3 láminas progresivas (Lámina 1: Inicio de Registro; Lámina 2: Perfil y Verif. Legal; Lámina 3: Activación Final) en lugar de mostrar las 4 series juntas desde el inicio?</label>
+      <textarea id="q-ans-2" rows="3" placeholder="Escribe aquí tu respuesta analítica..." oninput="updateReviewSheet()"></textarea>
+      <div id="q-key-2" class="guide-answer">
+        <strong>Clave conceptual (p. 251):</strong> La revelación progresiva controla el ritmo cognitivo de la junta directiva: primero valida el éxito de Marketing en la Lámina 1 (+85 % en registros en S6), luego evidencia el cuello de botella intermedio en la Lámina 2 (desplome de verificación legal de 32 % a 20 %) y finalmente conecta la caída de activación en la Lámina 3, evitando el <em>overplotting</em> y guiando el razonamiento causal paso a paso.
+      </div>
+    </div>
+
+    <!-- Pregunta 3 -->
+    <div class="question-block">
+      <div class="q-meta">
+        <span class="q-tag">Pregunta 3 · Anotación Observacional vs. Anotación Aditiva (p. 249)</span>
+        <button type="button" class="btn btn-outline btn-sm" onclick="toggleKey(3)">💡 Ver clave conceptual de autoevaluación (DSTPC)</button>
+      </div>
+      <label for="q-ans-3">3. Explica la diferencia técnica entre una anotación observacional y una anotación aditiva utilizando los elementos exactos incorporados en la Lámina 3 de NovaCloud Solutions.</label>
+      <textarea id="q-ans-3" rows="3" placeholder="Escribe aquí tu respuesta analítica..." oninput="updateReviewSheet()"></textarea>
+      <div id="q-key-3" class="guide-answer">
+        <strong>Clave conceptual (p. 249):</strong> La <strong>anotación observacional</strong> describe un patrón visible dentro de los propios datos («Caída del 40 % en clientes activos: de 28 % en Semana 6 a 16 % en Semana 8»). En cambio, la <strong>anotación aditiva</strong> incorpora información operativa externa al dataset para explicar el <em>porqué</em> del fenómeno («Causa raíz: se exigieron 5 formularios notariales adicionales sin aviso previo al usuario en Semana 6»).
+      </div>
+    </div>
+
+    <!-- Pregunta 4 -->
+    <div class="question-block">
+      <div class="q-meta">
+        <span class="q-tag">Pregunta 4 · Falsificación por Omisión de Contexto</span>
+        <button type="button" class="btn btn-outline btn-sm" onclick="toggleKey(4)">💡 Ver clave conceptual de autoevaluación (DSTPC)</button>
+      </div>
+      <label for="q-ans-4">4. ¿Por qué el gráfico original incurre en «falsificación por omisión de contexto» y qué riesgo estratégico corría NovaCloud si se presentaba sin la línea de anclaje de la Semana 6?</label>
+      <textarea id="q-ans-4" rows="3" placeholder="Escribe aquí tu respuesta analítica..." oninput="updateReviewSheet()"></textarea>
+      <div id="q-key-4" class="guide-answer">
+        <strong>Clave conceptual:</strong> Mostrar una caída del 40 % en activación justo tras iniciar una campaña promocional induce la falsa correlación de que la campaña atrajo usuarios de mala calidad. Omitir el cambio simultáneo de requisitos legales en Semana 6 habría llevado al Comité Directivo a tomar una decisión errónea: recortar el presupuesto de Marketing en lugar de corregir la fricción del proceso legal.
+      </div>
+    </div>
+
+    <!-- Pregunta 5 -->
+    <div class="question-block">
+      <div class="q-meta">
+        <span class="q-tag">Pregunta 5 · Decisión Prescriptiva y Gobierno de Datos</span>
+        <button type="button" class="btn btn-outline btn-sm" onclick="toggleKey(5)">💡 Ver clave conceptual de autoevaluación (DSTPC)</button>
+      </div>
+      <label for="q-ans-5">5. Con base en la Lámina 3 refinada, ¿qué acciones concretas recomendarías al Comité Directivo para recuperar la tasa de activación por encima de la meta anual del 25 %?</label>
+      <textarea id="q-ans-5" rows="3" placeholder="Escribe aquí tu respuesta analítica..." oninput="updateReviewSheet()"></textarea>
+      <div id="q-key-5" class="guide-answer">
+        <strong>Clave conceptual:</strong> (1) Mantener la inversión en campañas de adquisición de Marketing dado su retorno probado (+85 % en registros); (2) Simplificar o diferir la entrega de los 5 formularios notariales mediante validación digital progresiva (<em>KYC escalonado</em>) después de la activación inicial; y (3) Establecer protocolos de comunicación interdepartamental entre Legal, Producto y Marketing antes de modificar flujos críticos de conversión.
+      </div>
+    </div>
+
+    <!-- Vista Previa de Ficha Técnica y Exportación -->
+    <div class="card" style="border-top: 4px solid var(--emerald);">
+      <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 12px;">
+        <div>
+          <h3 style="margin: 0;">📄 Ficha Técnica de Entrega y Repaso (CertiProf DSTPC Cap. 8)</h3>
+          <p style="font-size: 13px; color: var(--muted);">Consolida automáticamente tus datos, el refinamiento de la Lámina 3, tu recomendación ejecutiva y las 5 respuestas.</p>
+        </div>
+        <div class="no-print" style="display: flex; flex-wrap: wrap; gap: 8px;">
+          <button type="button" class="btn btn-outline btn-sm" onclick="copyAllMoodle()">📋 Copiar todo para Moodle</button>
+          <button type="button" class="btn btn-primary btn-sm" onclick="downloadHtmlRepaso()">📥 Descargar Repaso (.HTML)</button>
+          <button type="button" class="btn btn-green btn-sm" onclick="downloadDocRepaso()">📄 Descargar en Word (.DOC)</button>
+          <button type="button" class="btn btn-navy btn-sm" onclick="window.print()">🖨️ Imprimir / Guardar PDF</button>
+        </div>
+      </div>
+
+      <div class="review-sheet" id="delivery-sheet">
+        <div class="sheet-item"><strong>Estudiante / Equipo Expositor:</strong> <span id="out-student">No especificado</span></div>
+        <div class="sheet-item"><strong>Fecha:</strong> <span id="out-date"></span></div>
+        <div class="sheet-item"><strong>Estado de Refinamiento en Laboratorio (Paso 2):</strong> <span id="out-lab-status"></span></div>
+        <div class="sheet-item" style="background: #eff6ff; padding: 10px; border-radius: 6px; margin: 6px 0;">
+          <strong>Recomendación Ejecutiva al Comité Directivo:</strong>
+          <div id="out-rec" style="color: #64748b; margin-top: 3px;">(Sin redactar aún en Paso 2)</div>
+        </div>
+        <div class="sheet-item"><strong>1. Diagnóstico del Gráfico Spaghetti y Ley de Proximidad:</strong> <div id="out-q1" style="color: #64748b; margin-top: 3px;">(Sin responder)</div></div>
+        <div class="sheet-item"><strong>2. Justificación de la Revelación Progresiva en 3 Capas:</strong> <div id="out-q2" style="color: #64748b; margin-top: 3px;">(Sin responder)</div></div>
+        <div class="sheet-item"><strong>3. Anotación Observacional vs. Anotación Aditiva (Lámina 3):</strong> <div id="out-q3" style="color: #64748b; margin-top: 3px;">(Sin responder)</div></div>
+        <div class="sheet-item"><strong>4. Prevención de la Falsificación por Omisión de Contexto:</strong> <div id="out-q4" style="color: #64748b; margin-top: 3px;">(Sin responder)</div></div>
+        <div class="sheet-item"><strong>5. Decisión Estratégica para Recuperar la Activación (&gt;25%):</strong> <div id="out-q5" style="color: #64748b; margin-top: 3px;">(Sin responder)</div></div>
+      </div>
+
+      <div class="no-print" style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; justify-content: flex-end;">
+        <button type="button" class="btn btn-outline btn-sm" onclick="copyAllMoodle()">📋 Copiar todo para Moodle</button>
+        <button type="button" class="btn btn-primary btn-sm" onclick="downloadHtmlRepaso()">📥 Descargar Repaso (.HTML)</button>
+        <button type="button" class="btn btn-green btn-sm" onclick="downloadDocRepaso()">📄 Descargar en Word (.DOC)</button>
+        <button type="button" class="btn btn-navy btn-sm" onclick="window.print()">🖨️ Imprimir / Guardar PDF</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+  // =========================================================================
+  // DATASET OFICIAL DE 12 SEMANAS — NOVACLOUD SOLUTIONS
+  // =========================================================================
+  const B2B_DATA = [
+    { sem: 'Sem 1',  sShort: 'S1',  reg: 45, prof: 38, leg: 31, act: 24, event: 'Línea base estándar de operación', type: 'normal' },
+    { sem: 'Sem 2',  sShort: 'S2',  reg: 46, prof: 39, leg: 32, act: 25, event: 'Operación normal', type: 'normal' },
+    { sem: 'Sem 3',  sShort: 'S3',  reg: 48, prof: 40, leg: 33, act: 26, event: 'Operación normal', type: 'normal' },
+    { sem: 'Sem 4',  sShort: 'S4',  reg: 47, prof: 39, leg: 31, act: 25, event: 'Pre-lanzamiento de campaña', type: 'normal' },
+    { sem: 'Sem 5',  sShort: 'S5',  reg: 50, prof: 41, leg: 32, act: 27, event: 'Expectativa comercial', type: 'normal' },
+    { sem: 'Sem 6',  sShort: 'S6',  reg: 92, prof: 68, leg: 30, act: 28, event: 'Lanzamiento: Campaña + Nuevos requisitos legales obligatorios', type: 'launch' },
+    { sem: 'Sem 7',  sShort: 'S7',  reg: 88, prof: 62, leg: 24, act: 20, event: 'Fricción legal: usuarios atascados sin documentos', type: 'friction' },
+    { sem: 'Sem 8',  sShort: 'S8',  reg: 85, prof: 58, leg: 20, act: 16, event: 'Abandono masivo por burocracia en verificación', type: 'friction' },
+    { sem: 'Sem 9',  sShort: 'S9',  reg: 65, prof: 50, leg: 21, act: 15, event: 'Término de pauta comercial', type: 'normal' },
+    { sem: 'Sem 10', sShort: 'S10', reg: 52, prof: 44, leg: 22, act: 16, event: 'Caída post-campaña', type: 'normal' },
+    { sem: 'Sem 11', sShort: 'S11', reg: 48, prof: 40, leg: 23, act: 17, event: 'Estabilización baja', type: 'normal' },
+    { sem: 'Sem 12', sShort: 'S12', reg: 47, prof: 39, leg: 24, act: 18, event: 'Brecha abierta vs meta anual (25%)', type: 'friction' }
+  ];
+
+  // =========================================================================
+  // ESTADO GLOBAL DEL LABORATORIO
+  // =========================================================================
+  const labState = {
+    stage: 'raw', // 'raw' | 'layer1' | 'layer2' | 'layer3'
+    clean: false,
+    anchor: false,
+    obs: false,
+    add: false,
+    titleMode: 'descriptive', // 'descriptive' | 'explanatory'
+    deuteranopia: false
+  };
+
+  // =========================================================================
+  // PESTAÑAS Y UTILIDADES
+  // =========================================================================
+  function goStep(stepNum) {
+    [1, 2, 3].forEach(n => {
+      document.getElementById('step-' + n).classList.toggle('active', n === stepNum);
+      document.querySelectorAll('.tab-btn')[n - 1].classList.toggle('active', n === stepNum);
+    });
+    updateReviewSheet();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 3200);
+  }
+
+  function toggleKey(num) {
+    document.getElementById('q-key-' + num).classList.toggle('visible');
+  }
+
+  // =========================================================================
+  // TABLA PESTAÑA 1 + COPIAR TSV
+  // =========================================================================
+  function renderDatasetTable() {
+    const tbody = document.getElementById('dataset-tbody');
+    tbody.innerHTML = B2B_DATA.map(r => {
+      const cls = r.type === 'launch' ? 'row-launch' : (r.type === 'friction' ? 'row-highlight' : '');
+      return `
+        <tr class="${cls}">
+          <td><strong>${r.sem}</strong></td>
+          <td>${r.reg}%</td>
+          <td>${r.prof}%</td>
+          <td>${r.leg}%</td>
+          <td><strong>${r.act}%</strong></td>
+          <td>${r.event}</td>
+        </tr>
+      `;
+    }).join('');
+  }
+
+  function copyDatasetTSV() {
+    const header = ['Semana', '1. Inicio Registro (%)', '2. Perfil Completo (%)', '3. Verif. Legal (%)', '4. Activacion Final (%)', 'Evento Operativo Subyacente'].join('\t');
+    const rows = B2B_DATA.map(r => [r.sem, r.reg + '%', r.prof + '%', r.leg + '%', r.act + '%', r.event].join('\t'));
+    const tsv = [header, ...rows].join('\n');
+
+    const tmp = document.createElement('textarea');
+    tmp.value = tsv;
+    document.body.appendChild(tmp);
+    tmp.select();
+    document.execCommand('copy');
+    document.body.removeChild(tmp);
+    showToast('📋 Tabla copiada en formato TSV. Pégala directamente en Excel, Google Sheets o Power BI.');
+  }
+
+  // =========================================================================
+  // CONTROL DE CAPAS Y PULIDO EN PESTAÑA 2
+  // =========================================================================
+  function setStage(stageName) {
+    labState.stage = stageName;
+    ['raw', 'layer1', 'layer2', 'layer3'].forEach(s => {
+      document.getElementById('stage-btn-' + s).classList.toggle('active', s === stageName);
+    });
+
+    if (stageName === 'raw') {
+      labState.clean = false;
+      labState.anchor = false;
+      labState.obs = false;
+      labState.add = false;
+      labState.titleMode = 'descriptive';
+    } else if (stageName === 'layer1') {
+      labState.clean = true;
+      labState.anchor = true;
+      labState.obs = false;
+      labState.add = false;
+      labState.titleMode = 'explanatory';
+    } else if (stageName === 'layer2') {
+      labState.clean = true;
+      labState.anchor = true;
+      labState.obs = false;
+      labState.add = false;
+      labState.titleMode = 'explanatory';
+    } else if (stageName === 'layer3') {
+      // En Lámina 3 dejamos activos los controles para que el estudiante los ajuste o verifique
+      labState.clean = true;
+      labState.anchor = true;
+    }
+
+    document.getElementById('chk-clean').checked = labState.clean;
+    document.getElementById('chk-anchor').checked = labState.anchor;
+    document.getElementById('chk-obs').checked = labState.obs;
+    document.getElementById('chk-add').checked = labState.add;
+    document.getElementById(labState.titleMode === 'explanatory' ? 'rad-exp' : 'rad-desc').checked = true;
+
+    renderSvgChart();
+  }
+
+  function applyPerfectClimax() {
+    labState.stage = 'layer3';
+    labState.clean = true;
+    labState.anchor = true;
+    labState.obs = true;
+    labState.add = true;
+    labState.titleMode = 'explanatory';
+
+    ['raw', 'layer1', 'layer2', 'layer3'].forEach(s => {
+      document.getElementById('stage-btn-' + s).classList.toggle('active', s === 'layer3');
+    });
+    document.getElementById('chk-clean').checked = true;
+    document.getElementById('chk-anchor').checked = true;
+    document.getElementById('chk-obs').checked = true;
+    document.getElementById('chk-add').checked = true;
+    document.getElementById('rad-exp').checked = true;
+
+    renderSvgChart();
+    showToast('✓ Lámina 3 Refinada completa con anotaciones observacional y aditiva.');
+  }
+
+  function syncControls() {
+    labState.clean = document.getElementById('chk-clean').checked;
+    labState.anchor = document.getElementById('chk-anchor').checked;
+    labState.obs = document.getElementById('chk-obs').checked;
+    labState.add = document.getElementById('chk-add').checked;
+    labState.titleMode = document.getElementById('rad-exp').checked ? 'explanatory' : 'descriptive';
+    renderSvgChart();
+  }
+
+  function setDeuteranopia(active) {
+    labState.deuteranopia = active;
+    document.getElementById('btn-vis-normal').classList.toggle('active', !active);
+    document.getElementById('btn-vis-deut').classList.toggle('active', active);
+    const root = document.getElementById('svg-layer-root');
+    if (active) {
+      root.setAttribute('filter', 'url(#deut-filter)');
+    } else {
+      root.removeAttribute('filter');
+    }
+  }
+
+  // =========================================================================
+  // RENDERIZADO SVG DE ALTA PRECISIÓN (VIEWBOX 760x430)
+  // =========================================================================
+  function renderSvgChart() {
+    const stageEl = document.getElementById('viz-stage');
+    const headerBox = document.getElementById('viz-header-box');
+    const titleEl = document.getElementById('svg-title');
+    const subEl = document.getElementById('svg-subtitle');
+    const sourceEl = document.getElementById('svg-footer-source');
+    const layerLabelEl = document.getElementById('svg-footer-layer');
+    const root = document.getElementById('svg-layer-root');
+
+    const isRaw = labState.stage === 'raw' && !labState.clean;
+    stageEl.className = isRaw ? 'viz-stage spaghetti-mode' : 'viz-stage polished-mode';
+
+    // Encabezados dinámicos según capa y selector
+    if (labState.titleMode === 'explanatory') {
+      headerBox.className = 'viz-header-box explanatory';
+      if (labState.stage === 'layer1') {
+        titleEl.textContent = 'Capa 1: La campaña de Semana 6 disparó un +85% los inicios de registro (de 50% a 92%)';
+        subEl.textContent = 'Porcentaje de visitantes calificados que inician registro semanal (S1–S12) • Tracción comercial validada';
+      } else if (labState.stage === 'layer2') {
+        titleEl.textContent = 'Capa 2: El flujo se estrangula en Verificación Legal (cae de 32% a 20% tras Semana 6)';
+        subEl.textContent = 'Comparación de etapas intermedias del embudo (S1–S12) • El abandono ocurre antes de la activación';
+      } else {
+        titleEl.textContent = 'Campaña Fallida: La captación récord en Semana 6 colapsó la activación por burocracia en la verificación legal';
+        subEl.textContent = 'Evolución semanal del embudo B2B NovaCloud (S1–S12) • Contraste entre registros iniciales y clientes activos';
+      }
+    } else {
+      headerBox.className = 'viz-header-box';
+      titleEl.textContent = labState.stage === 'raw' ? 'TASAS DE CONVERSIÓN B2B (Q3)' : 'Tasas de conversión B2B por etapa (S1–S12)';
+      subEl.textContent = 'Porcentaje sobre visitantes calificados (%) • Seguimiento trimestral';
+    }
+
+    sourceEl.textContent = labState.clean
+      ? 'Fuente: Auditoría CRM y Legal NovaCloud Solutions (Visualización refinada — Cap. 8)'
+      : 'Fuente: BI NovaCloud Solutions (Reporte crudo sin curaduría visual)';
+
+    const stageNames = {
+      raw: 'Estado Basal (Gráfico Crudo BI)',
+      layer1: 'Lámina 1 · Capa 1 (Línea Base)',
+      layer2: 'Lámina 2 · Capa 2 (Cuello de Botella)',
+      layer3: 'Lámina 3 · Capa 3 (Clímax y Decisión)'
+    };
+    layerLabelEl.textContent = 'Vista actual: ' + stageNames[labState.stage];
+
+    // Geometría del área de trazado
+    const x0 = 58, x1 = 605, yTop = 32, yBot = 375;
+    const xStep = (x1 - x0) / (B2B_DATA.length - 1);
+    const getX = (idx) => x0 + idx * xStep;
+    const getY = (val) => yBot - (val / 100) * (yBot - yTop);
+
+    let svg = '';
+
+    // 1. Fondo y Cuadrícula (Principio 4: Poda de ruido)
+    if (!labState.clean) {
+      svg += `<rect x="${x0}" y="${yTop}" width="${x1 - x0}" height="${yBot - yTop}" fill="#94a3b8" stroke="#0f172a" stroke-width="2.5"/>`;
+      for (let v = 0; v <= 100; v += 5) {
+        const y = getY(v);
+        svg += `<line x1="${x0}" y1="${y}" x2="${x1}" y2="${y}" stroke="#1e293b" stroke-width="${v % 20 === 0 ? 1.6 : 0.9}"/>`;
+        if (v % 20 === 0) {
+          svg += `<text x="${x0 - 8}" y="${y + 4}" text-anchor="end" font-size="11" font-weight="700" fill="#0f172a">${v}%</text>`;
+        }
+      }
+      B2B_DATA.forEach((d, i) => {
+        const x = getX(i);
+        svg += `<line x1="${x}" y1="${yTop}" x2="${x}" y2="${yBot}" stroke="#1e293b" stroke-width="0.9"/>`;
+        svg += `<text x="${x}" y="${yBot + 18}" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">${d.sShort}</text>`;
+      });
+    } else {
+      // Lienzo limpio estilo Dona Wong
+      svg += `<rect x="${x0}" y="${yTop}" width="${x1 - x0}" height="${yBot - yTop}" fill="#ffffff"/>`;
+      [0, 25, 50, 75, 100].forEach(v => {
+        const y = getY(v);
+        svg += `<line x1="${x0}" y1="${y}" x2="${x1}" y2="${y}" stroke="${v === 0 ? '#64748b' : '#e2e8f0'}" stroke-width="${v === 0 ? 1.5 : 1}" ${v > 0 ? 'stroke-dasharray="4 4"' : ''}/>`;
+        svg += `<text x="${x0 - 10}" y="${y + 4}" text-anchor="end" font-size="11" font-weight="600" fill="#64748b">${v}%</text>`;
+      });
+      B2B_DATA.forEach((d, i) => {
+        const x = getX(i);
+        const isS6 = i === 5;
+        svg += `<text x="${x}" y="${yBot + 20}" text-anchor="middle" font-size="11.5" font-weight="${isS6 ? '800' : '600'}" fill="${isS6 ? '#1e40af' : '#475569'}">${d.sShort}</text>`;
+      });
+    }
+
+    // 2. Zona Sombreada de Fricción (Sem 6 a Sem 8) y Línea de Anclaje Semana 6
+    if (labState.anchor) {
+      const xS6 = getX(5);
+      const xS8 = getX(7);
+      svg += `<rect x="${xS6}" y="${yTop}" width="${xS8 - xS6}" height="${yBot - yTop}" fill="#fef3c7" fill-opacity="0.65"/>`;
+      svg += `<text x="${(xS6 + xS8) / 2}" y="${yTop + 14}" text-anchor="middle" font-size="10" font-weight="800" fill="#92400e">VENTANA DE FRICCIÓN</text>`;
+      svg += `<line x1="${xS6}" y1="${yTop}" x2="${xS6}" y2="${yBot}" stroke="#0f2942" stroke-width="2" stroke-dasharray="5 4"/>`;
+      svg += `<rect x="${xS6 - 46}" y="${yBot + 26}" width="92" height="19" rx="4" fill="#0f2942"/>`;
+      svg += `<text x="${xS6}" y="${yBot + 39}" text-anchor="middle" font-size="10" font-weight="800" fill="#ffffff">HITO SEMANA 6</text>`;
+    }
+
+    // 3. Meta Corporativa 25% en Lámina 3 limpia
+    if (labState.stage === 'layer3' && labState.clean) {
+      const yMeta = getY(25);
+      svg += `<line x1="${x0}" y1="${yMeta}" x2="${x1}" y2="${yMeta}" stroke="#059669" stroke-width="1.3" stroke-dasharray="3 3"/>`;
+      svg += `<text x="${x0 + 6}" y="${yMeta - 5}" font-size="10" font-weight="700" fill="#059669">Meta anual: 25% activación</text>`;
+    }
+
+    // Helper para trazar polilínea y nodos
+    const drawSeries = (key, color, width, showDots, dotRadius, highlightS6 = false, highlightS8 = false) => {
+      const pts = B2B_DATA.map((d, i) => `${getX(i).toFixed(1)},${getY(d[key]).toFixed(1)}`).join(' ');
+      svg += `<polyline points="${pts}" fill="none" stroke="${color}" stroke-width="${width}" stroke-linecap="round" stroke-linejoin="round"/>`;
+      if (showDots) {
+        B2B_DATA.forEach((d, i) => {
+          const cx = getX(i);
+          const cy = getY(d[key]);
+          const isSpecial = (highlightS6 && i === 5) || (highlightS8 && i === 7);
+          const r = isSpecial ? dotRadius + 2.5 : dotRadius;
+          svg += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${isSpecial ? '#ffffff' : color}" stroke="${color}" stroke-width="${isSpecial ? 3 : 1.5}"/>`;
+        });
+      }
+    };
+
+    // 4. Renderizado según la Capa Activa
+    if (labState.stage === 'raw') {
+      // Estado Basal: 4 líneas neón estridentes (#FF00FF, #00FFFF, #FFFF00, #FF4500)
+      drawSeries('reg',  '#FF00FF', 3, true, 4.5);
+      drawSeries('prof', '#00FFFF', 3, true, 4.5);
+      drawSeries('leg',  '#FFFF00', 3, true, 4.5);
+      drawSeries('act',  '#FF4500', 3, true, 4.5);
+
+      if (!labState.clean) {
+        // Leyenda flotante en la esquina superior derecha
+        svg += `
+          <rect x="615" y="34" width="136" height="118" rx="6" fill="#1e293b" stroke="#0f172a" stroke-width="1.5"/>
+          <text x="625" y="52" font-size="10.5" font-weight="800" fill="#ffffff">LEYENDA</text>
+          <line x1="625" y1="68" x2="643" y2="68" stroke="#FF00FF" stroke-width="3"/><text x="649" y="72" font-size="10.5" fill="#f8fafc">Inicio Registro</text>
+          <line x1="625" y1="88" x2="643" y2="88" stroke="#00FFFF" stroke-width="3"/><text x="649" y="92" font-size="10.5" fill="#f8fafc">Perfil Completo</text>
+          <line x1="625" y1="108" x2="643" y2="108" stroke="#FFFF00" stroke-width="3"/><text x="649" y="112" font-size="10.5" fill="#f8fafc">Verif. Legal</text>
+          <line x1="625" y1="128" x2="643" y2="128" stroke="#FF4500" stroke-width="3"/><text x="649" y="132" font-size="10.5" fill="#f8fafc">Activación Final</text>
+        `;
+      } else {
+        svg += `<text x="${x1 + 8}" y="${getY(47) + 4}" font-size="11" font-weight="700" fill="#FF00FF">Inicio Reg. (47%)</text>`;
+        svg += `<text x="${x1 + 8}" y="${getY(39) + 4}" font-size="11" font-weight="700" fill="#0284c7">Perfil Comp. (39%)</text>`;
+        svg += `<text x="${x1 + 8}" y="${getY(24) + 4}" font-size="11" font-weight="700" fill="#b45309">Verif. Legal (24%)</text>`;
+        svg += `<text x="${x1 + 8}" y="${getY(18) + 4}" font-size="11" font-weight="700" fill="#FF4500">Activación (18%)</text>`;
+      }
+    } else if (labState.stage === 'layer1') {
+      // LÁMINA 1: Solo Inicio de Registro resaltando pico Semana 6
+      drawSeries('reg', '#0284c7', 3.5, true, 4, true, false);
+      // Etiquetas clave
+      svg += `<text x="${getX(0)}" y="${getY(45) - 10}" text-anchor="middle" font-size="11.5" font-weight="700" fill="#475569">45%</text>`;
+      svg += `<text x="${getX(4)}" y="${getY(50) - 10}" text-anchor="middle" font-size="11.5" font-weight="700" fill="#475569">50%</text>`;
+      svg += `<rect x="${getX(5) - 42}" y="${getY(92) - 28}" width="84" height="20" rx="5" fill="#0284c7"/>`;
+      svg += `<text x="${getX(5)}" y="${getY(92) - 14}" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">92% (+85%)</text>`;
+      if (labState.clean) {
+        svg += `<text x="${x1 + 10}" y="${getY(47) + 4}" font-size="12" font-weight="800" fill="#0284c7">1. Inicio Registro (47%)</text>`;
+      }
+    } else if (labState.stage === 'layer2') {
+      // LÁMINA 2: Contexto en gris + Perfil Completo y Verificación Legal
+      drawSeries('reg',  '#cbd5e1', 2, false, 0);
+      drawSeries('prof', '#64748b', 2.5, true, 3.5, true, false);
+      drawSeries('leg',  '#d97706', 3.5, true, 4, true, true);
+
+      svg += `<text x="${getX(5)}" y="${getY(68) - 10}" text-anchor="middle" font-size="11" font-weight="700" fill="#475569">68% perfil</text>`;
+      svg += `<text x="${getX(5) - 8}" y="${getY(30) - 10}" text-anchor="end" font-size="11" font-weight="800" fill="#b45309">30%</text>`;
+      svg += `<text x="${getX(7)}" y="${getY(20) + 18}" text-anchor="middle" font-size="11.5" font-weight="800" fill="#b45309">20% (-12 pts)</text>`;
+
+      if (labState.clean) {
+        svg += `<text x="${x1 + 10}" y="${getY(47) + 4}" font-size="11.5" font-weight="600" fill="#94a3b8">1. Inicio Reg. (47%)</text>`;
+        svg += `<text x="${x1 + 10}" y="${getY(39) + 4}" font-size="11.5" font-weight="700" fill="#475569">2. Perfil Comp. (39%)</text>`;
+        svg += `<text x="${x1 + 10}" y="${getY(24) + 4}" font-size="12" font-weight="800" fill="#d97706">3. Verif. Legal (24%)</text>`;
+      }
+    } else if (labState.stage === 'layer3') {
+      // LÁMINA 3: Clímax — Series de contexto en Gray-Out (#cbd5e1 / #94a3b8) + Activación Final en #1E40AF grosor 3.5px
+      drawSeries('reg',  '#cbd5e1', 1.8, false, 0);
+      drawSeries('prof', '#cbd5e1', 1.8, false, 0);
+      drawSeries('leg',  '#94a3b8', 2.2, true, 3, false, false);
+      drawSeries('act',  '#1e40af', 3.8, true, 4.5, true, true);
+
+      // Puntos clave en Activación Final
+      svg += `<text x="${getX(5) - 8}" y="${getY(28) - 9}" text-anchor="end" font-size="11.5" font-weight="800" fill="#1e40af">28% (S6)</text>`;
+      svg += `<text x="${getX(7)}" y="${getY(16) + 18}" text-anchor="middle" font-size="11.5" font-weight="800" fill="#be123c">16% (S8)</text>`;
+
+      if (labState.clean) {
+        svg += `<text x="${x1 + 10}" y="${getY(47) + 4}" font-size="11" font-weight="600" fill="#94a3b8">1. Inicio Reg. (47%)</text>`;
+        svg += `<text x="${x1 + 10}" y="${getY(39) + 4}" font-size="11" font-weight="600" fill="#94a3b8">2. Perfil Comp. (39%)</text>`;
+        svg += `<text x="${x1 + 10}" y="${getY(24) + 2}" font-size="11.5" font-weight="700" fill="#64748b">3. Verif. Legal (24%)</text>`;
+        svg += `<text x="${x1 + 10}" y="${getY(18) + 6}" font-size="12.5" font-weight="800" fill="#1e40af">4. Activación (18%)</text>`;
+      } else {
+        // Si apaga la poda de ruido en Lámina 3, reaparece leyenda flotante
+        svg += `
+          <rect x="615" y="34" width="136" height="96" rx="6" fill="#f8fafc" stroke="#64748b"/>
+          <text x="625" y="54" font-size="11" fill="#64748b">— Contexto (S1–S3)</text>
+          <text x="625" y="76" font-size="11" font-weight="800" fill="#1e40af">— Activación Final</text>
+        `;
+      }
+    }
+
+    // 5. Anotación Aditiva (Contexto de Negocio junto a Semana 6)
+    if (labState.add) {
+      const boxX = getX(5) + 14;
+      const boxY = 58;
+      svg += `
+        <g>
+          <line x1="${getX(5)}" y1="88" x2="${boxX}" y2="${boxY + 26}" stroke="#0f2942" stroke-width="1.5"/>
+          <rect x="${boxX}" y="${boxY}" width="252" height="58" rx="7" fill="#ffffff" stroke="#0f2942" stroke-width="1.8"/>
+          <text x="${boxX + 10}" y="${boxY + 17}" font-size="10.5" font-weight="800" fill="#0f2942">📌 ANOTACIÓN ADITIVA (Causa Raíz):</text>
+          <text x="${boxX + 10}" y="${boxY + 33}" font-size="10.5" fill="#1e293b">Se exigieron 5 formularios notariales</text>
+          <text x="${boxX + 10}" y="${boxY + 47}" font-size="10.5" fill="#1e293b">adicionales sin aviso previo al usuario.</text>
+        </g>
+      `;
+    }
+
+    // 6. Anotación Observacional (El Dato: Flecha a Semana 8)
+    if (labState.obs) {
+      const targetX = getX(7);
+      const targetY = getY(16);
+      const callX = 365;
+      const callY = 188;
+      svg += `
+        <g>
+          <line x1="${callX + 75}" y1="${callY + 52}" x2="${targetX + 3}" y2="${targetY - 7}" stroke="#be123c" stroke-width="2"/>
+          <polygon points="${targetX + 3},${targetY - 7} ${targetX + 11},${targetY - 12} ${targetX + 5},${targetY - 17}" fill="#be123c"/>
+          <rect x="${callX}" y="${callY}" width="232" height="52" rx="7" fill="#fff1f2" stroke="#be123c" stroke-width="1.8"/>
+          <text x="${callX + 10}" y="${callY + 17}" font-size="10.5" font-weight="800" fill="#9f1239">📉 ANOTACIÓN OBSERVACIONAL:</text>
+          <text x="${callX + 10}" y="${callY + 33}" font-size="10.5" font-weight="700" fill="#881337">Caída del 40% en clientes activos</text>
+          <text x="${callX + 10}" y="${callY + 46}" font-size="10.5" fill="#881337">(de 28% en Sem 6 a 16% en Sem 8).</text>
+        </g>
+      `;
+    }
+
+    root.innerHTML = svg;
+    updateLiveDiagnosis();
+    updateReviewSheet();
+  }
+
+  // =========================================================================
+  // DIAGNÓSTICO TÉCNICO EN VIVO
+  // =========================================================================
+  function updateLiveDiagnosis() {
+    const panel = document.getElementById('live-diagnosis-panel');
+    const list = document.getElementById('diagnosis-list');
+    const badge = document.getElementById('stage-badge-status');
+
+    const isClimaxReady = labState.stage === 'layer3' &&
+                          labState.clean &&
+                          labState.anchor &&
+                          labState.obs &&
+                          labState.add &&
+                          labState.titleMode === 'explanatory';
+
+    if (labState.stage === 'raw' && !labState.clean) {
+      panel.className = 'diag-panel';
+      badge.textContent = 'Deficiencia Crítica: Overplotting + Ruido';
+      badge.style.background = 'var(--crimson-soft)';
+      badge.style.color = '#9f1239';
+      panel.querySelector('h4').textContent = '⚠️ Diagnóstico Técnico: Gráfico Spaghetti Enfermo (3 Deficiencias del Cap. 8)';
+      list.innerHTML = `
+        <li>❌ <strong>Sobrecarga Cognitiva (Overplotting):</strong> 4 líneas neón de igual jerarquía se cruzan caóticamente entre las semanas 6 y 8.</li>
+        <li>❌ <strong>Violación de la Ley de Proximidad:</strong> La leyenda flotante en la esquina obliga a continuos viajes sacádicos para decodificar cada color.</li>
+        <li>❌ <strong>Falsificación por Omisión de Contexto:</strong> Muestra la caída de activación, pero oculta los 5 requisitos notariales introducidos en Semana 6.</li>
+      `;
+    } else if (isClimaxReady) {
+      panel.className = 'diag-panel healthy';
+      badge.textContent = 'Estándar DSTPC Cap. 8 Completado (5/5)';
+      badge.style.background = 'var(--emerald-soft)';
+      badge.style.color = '#065f46';
+      panel.querySelector('h4').textContent = '✅ Diagnóstico Técnico: Lámina 3 Refinada (Lista para el Comité Directivo)';
+      list.innerHTML = `
+        <li>✅ <strong>Overplotting resuelto:</strong> Series secundarias atenuadas en gris (<em>Gray-Out</em>) y Activación Final resaltada en azul cobalto (#1E40AF, 3.8px).</li>
+        <li>✅ <strong>Ley de Proximidad aplicada:</strong> Cuadrícula pesada eliminada y etiquetas directas alineadas al cierre de Semana 12.</li>
+        <li>✅ <strong>Contexto y Causalidad anclados:</strong> Línea de hito en Semana 6 + Anotación Observacional (-40%) + Anotación Aditiva (5 formularios notariales) + Titular Explicativo.</li>
+      `;
+    } else {
+      panel.className = 'diag-panel progress';
+      badge.textContent = 'Refinamiento en Progreso';
+      badge.style.background = 'var(--cyan-soft)';
+      badge.style.color = '#075985';
+      panel.querySelector('h4').textContent = '🔎 Diagnóstico Técnico: Construcción Progresiva de Capas Narrativas';
+      list.innerHTML = `
+        <li>${labState.clean ? '✅' : '⬜'} <strong>Poda de ruido y etiquetado directo:</strong> ${labState.clean ? 'Activo (alta relación Data-to-Ink).' : 'Pendiente activar en consola derecha.'}</li>
+        <li>${labState.anchor ? '✅' : '⬜'} <strong>Anclaje temporal Semana 6:</strong> ${labState.anchor ? 'Línea punteada y ventana de fricción visibles.' : 'Pendiente activar línea de hito.'}</li>
+        <li>${labState.obs && labState.add ? '✅' : '⬜'} <strong>Doble anotación (Observacional + Aditiva):</strong> ${labState.obs && labState.add ? 'Ambas capas explicativas activas.' : 'Activa ambas anotaciones en la Lámina 3 para evitar omisión de contexto.'}</li>
+        <li>${labState.titleMode === 'explanatory' ? '✅' : '⬜'} <strong>Titular explicativo:</strong> ${labState.titleMode === 'explanatory' ? 'Verbaliza la conclusión ejecutiva.' : 'Cambia el titular descriptivo a explicativo.'}</li>
+      `;
+    }
+  }
+
+  // =========================================================================
+  // FICHA DE ENTREGA Y EXPORTACIONES (PESTAÑA 3)
+  // =========================================================================
+  function updateReviewSheet() {
+    const stu = document.getElementById('stu-name').value.trim() || 'No especificado';
+    const today = new Date().toLocaleDateString('es-CR', { year: 'numeric', month: 'long', day: 'numeric' });
+    const stageMap = {
+      raw: 'Estado Basal (Gráfico Crudo BI)',
+      layer1: 'Lámina 1 · Capa 1 (Línea Base)',
+      layer2: 'Lámina 2 · Capa 2 (Cuello de Botella)',
+      layer3: 'Lámina 3 · Capa 3 (Clímax Refinado)'
+    };
+    const checks = [
+      labState.clean ? 'Poda+Proximidad' : null,
+      labState.anchor ? 'Anclaje S6' : null,
+      labState.obs ? 'Anot. Observacional' : null,
+      labState.add ? 'Anot. Aditiva' : null,
+      labState.titleMode === 'explanatory' ? 'Titular Explicativo' : null
+    ].filter(Boolean);
+
+    document.getElementById('out-student').textContent = stu;
+    document.getElementById('out-date').textContent = today;
+    document.getElementById('out-lab-status').textContent = `${stageMap[labState.stage]} — Elementos activos (${checks.length}/5): ${checks.length ? checks.join(', ') : 'Ninguno'}`;
+
+    const rec = document.getElementById('exec-recommendation').value.trim();
+    const outRec = document.getElementById('out-rec');
+    outRec.textContent = rec || '(Sin redactar aún en Paso 2)';
+    outRec.style.color = rec ? '#0f172a' : '#64748b';
+
+    for (let i = 1; i <= 5; i++) {
+      const val = document.getElementById('q-ans-' + i).value.trim();
+      const el = document.getElementById('out-q' + i);
+      el.textContent = val || '(Sin responder)';
+      el.style.color = val ? '#0f172a' : '#64748b';
+    }
+  }
+
+  function copyAllMoodle() {
+    updateReviewSheet();
+    const lines = [
+      'TALLER APLICADO SEMANA 6: LA PARADOJA DEL REGISTRO B2B — REFINAMIENTO Y CAPAS NARRATIVAS (CERTIPROF DSTPC CAP. 8)',
+      '• Estudiante / Equipo: ' + document.getElementById('out-student').textContent,
+      '• Estado Laboratorio (Paso 2): ' + document.getElementById('out-lab-status').textContent,
+      '• Recomendación Ejecutiva al Comité Directivo: ' + document.getElementById('out-rec').textContent,
+      '',
+      '1. Diagnóstico del Gráfico Spaghetti y Ley de Proximidad: ' + document.getElementById('out-q1').textContent,
+      '2. Justificación de la Revelación Progresiva en 3 Capas: ' + document.getElementById('out-q2').textContent,
+      '3. Anotación Observacional vs. Anotación Aditiva (Lámina 3): ' + document.getElementById('out-q3').textContent,
+      '4. Prevención de la Falsificación por Omisión de Contexto: ' + document.getElementById('out-q4').textContent,
+      '5. Decisión Estratégica para Recuperar la Activación (>25%): ' + document.getElementById('out-q5').textContent
+    ].join('\n');
+
+    const tmp = document.createElement('textarea');
+    tmp.value = lines;
+    document.body.appendChild(tmp);
+    tmp.select();
+    document.execCommand('copy');
+    document.body.removeChild(tmp);
+    showToast('📋 ¡Ficha completa copiada! Lista para pegar en Moodle.');
+  }
+
+  function downloadHtmlRepaso() {
+    updateReviewSheet();
+    const stu = document.getElementById('out-student').textContent;
+    const date = document.getElementById('out-date').textContent;
+    const status = document.getElementById('out-lab-status').textContent;
+    const rec = document.getElementById('out-rec').textContent;
+
+    let qBlocks = '';
+    for (let i = 1; i <= 5; i++) {
+      const qTitle = document.querySelector(`label[for="q-ans-${i}"]`).textContent;
+      const ans = document.getElementById('q-ans-' + i).value.trim() || '(Sin responder)';
+      const key = document.getElementById('q-key-' + i).innerHTML;
+      qBlocks += `
+        <div style="border:1px solid #cbd5e1; border-left:5px solid #0f2942; border-radius:8px; padding:15px; margin-bottom:15px; background:#ffffff;">
+          <h3 style="color:#0f2942; font-size:15px; margin-bottom:8px;">${qTitle}</h3>
+          <p style="background:#f8fafc; padding:10px; border-radius:6px; font-size:14px;"><strong>Respuesta del estudiante:</strong><br>${ans.replace(/\n/g, '<br>')}</p>
+          <p style="background:#ecfdf5; padding:10px; border-radius:6px; font-size:13px; color:#064e3b; margin-top:8px;">${key}</p>
+        </div>
+      `;
+    }
+
+    const htmlDoc = `<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Repaso Semana 6 DSTPC Cap. 8 - ${stu}</title>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; background:#f1f5f9; color:#1e293b; padding:24px; line-height:1.6; }
+  .box { max-width:920px; margin:0 auto; background:#ffffff; padding:28px; border-radius:12px; border:1px solid #cbd5e1; }
+  .hdr { background:#0f2942; color:#ffffff; padding:20px; border-radius:8px; margin-bottom:20px; border-bottom:4px solid #0284c7; }
+</style>
+</head>
+<body>
+  <div class="box">
+    <div class="hdr">
+      <div style="font-size:12px; font-weight:700; color:#38bdf8;">SEMANA 6 · CAPÍTULO 8 (EL PULIDO, pp. 224–270) · CERTIPROF DSTPC</div>
+      <h1 style="margin:6px 0; font-size:21px;">Repaso: La Paradoja del Registro B2B — Refinamiento y Capas Narrativas</h1>
+      <p style="margin:0; font-size:13.5px; color:#cbd5e1;"><strong>Estudiante:</strong> ${stu} | <strong>Fecha:</strong> ${date}</p>
+    </div>
+    <p style="background:#eff6ff; border-left:4px solid #1e40af; padding:12px; border-radius:6px; font-size:14px;">
+      <strong>Estado Laboratorio:</strong> ${status}<br>
+      <strong>Recomendación Ejecutiva:</strong> ${rec}
+    </p>
+    <h2 style="color:#0f2942; font-size:17px; margin:18px 0 12px 0;">Preguntas Generadoras y Claves de Certificación</h2>
+    ${qBlocks}
+  </div>
+</body>
+</html>`;
+
+    triggerDownload(htmlDoc, 'Repaso_Paradoja_Registro_B2B_DSTPC_Cap8.html', 'text/html;charset=utf-8');
+    showToast('📥 Archivo de repaso (.HTML) descargado.');
+  }
+
+  function downloadDocRepaso() {
+    updateReviewSheet();
+    const stu = document.getElementById('out-student').textContent;
+    const date = document.getElementById('out-date').textContent;
+    const status = document.getElementById('out-lab-status').textContent;
+    const rec = document.getElementById('out-rec').textContent;
+
+    let docBody = `
+      <html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
+      <head><meta charset='utf-8'><title>Entrega Semana 6 DSTPC Cap. 8</title></head>
+      <body style="font-family: Arial, sans-serif; line-height: 1.5; color: #1e293b;">
+        <h2 style="color: #0f2942;">TALLER APLICADO SEMANA 6: LA PARADOJA DEL REGISTRO B2B (CERTIPROF DSTPC CAP. 8)</h2>
+        <p><strong>Estudiante / Equipo:</strong> ${stu}<br>
+        <strong>Fecha:</strong> ${date}<br>
+        <strong>Refinamiento en Laboratorio:</strong> ${status}<br>
+        <strong>Recomendación Ejecutiva al Comité Directivo:</strong> ${rec}</p>
+        <hr>
+    `;
+
+    for (let i = 1; i <= 5; i++) {
+      const qLabel = document.querySelector(`label[for="q-ans-${i}"]`).textContent;
+      const ans = document.getElementById('q-ans-' + i).value.trim() || '(Sin responder)';
+      docBody += `
+        <p><strong>${qLabel}</strong></p>
+        <p style="background:#f1f5f9; padding:8px;">${ans.replace(/\n/g, '<br>')}</p>
+      `;
+    }
+    docBody += `</body></html>`;
+
+    triggerDownload(docBody, 'Entrega_Paradoja_Registro_B2B_DSTPC_Cap8.doc', 'application/msword;charset=utf-8');
+    showToast('📄 Documento de Word (.DOC) descargado.');
+  }
+
+  function triggerDownload(content, filename, mimeType) {
+    const blob = new Blob([content], { type: mimeType });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  }
+
+  window.onload = function() {
+    renderDatasetTable();
+    renderSvgChart();
+    updateReviewSheet();
+  };
+</script>
+</body>
+</html>
