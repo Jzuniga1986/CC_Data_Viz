@@ -1,0 +1,1827 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Taller Aplicado: Jerarquía Visual, Contraste y Calibración de Gráficos (CertiProf DSTPC Cap. 7)</title>
+<style>
+  :root {
+    --navy: #0f2942;
+    --navy-light: #1e3a5f;
+    --cyan: #0284c7;
+    --cyan-soft: #e0f2fe;
+    --emerald: #059669;
+    --emerald-soft: #d1fae5;
+    --amber: #d97706;
+    --amber-soft: #fef3c7;
+    --crimson: #be123c;
+    --crimson-soft: #ffe4e6;
+    --cobalt: #1e40af;
+    --bg: #f1f5f9;
+    --card: #ffffff;
+    --text: #1e293b;
+    --muted: #475569;
+    --border: #cbd5e1;
+    --radius: 12px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+  }
+
+  /* Encabezado Institucional */
+  header {
+    background: linear-gradient(135deg, var(--navy) 0%, #163a5f 100%);
+    color: #ffffff;
+    padding: 22px 20px;
+    border-bottom: 4px solid var(--cyan);
+  }
+  .wrap { max-width: 1180px; margin: 0 auto; }
+  .header-flex {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+  }
+  .badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.16);
+    border: 1px solid rgba(255,255,255,0.32);
+    padding: 3px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    margin-bottom: 6px;
+  }
+  header h1 { font-size: clamp(1.25rem, 2.3vw, 1.72rem); font-weight: 800; line-height: 1.25; }
+  header p { font-size: 14px; color: #cbd5e1; margin-top: 4px; max-width: 760px; }
+
+  .meta-box {
+    background: rgba(15, 23, 42, 0.45);
+    border: 1px solid rgba(255,255,255,0.22);
+    border-radius: 10px;
+    padding: 10px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 265px;
+  }
+  .meta-box label { font-size: 11px; text-transform: uppercase; color: #94a3b8; font-weight: 700; letter-spacing: 0.4px; }
+  .meta-box input {
+    background: #ffffff;
+    border: none;
+    border-radius: 6px;
+    padding: 7px 10px;
+    font-size: 13.5px;
+    color: var(--navy);
+    font-weight: 600;
+  }
+
+  /* Barra de Navegación Sticky 1 -> 2 -> 3 */
+  .nav-bar {
+    background: #ffffff;
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    box-shadow: 0 2px 8px rgba(15,23,42,0.05);
+  }
+  .nav-inner {
+    max-width: 1180px;
+    margin: 0 auto;
+    display: flex;
+    overflow-x: auto;
+    padding: 0 12px;
+  }
+  .tab-btn {
+    flex: 1;
+    appearance: none;
+    border: none;
+    background: transparent;
+    padding: 14px 16px;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--muted);
+    cursor: pointer;
+    border-bottom: 4px solid transparent;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    white-space: nowrap;
+    transition: all 0.2s;
+  }
+  .tab-btn:hover { background: #f8fafc; color: var(--navy); }
+  .tab-btn.active {
+    color: var(--cyan);
+    border-bottom-color: var(--cyan);
+    background: #f0f9ff;
+  }
+  .step-dot {
+    width: 25px;
+    height: 25px;
+    border-radius: 50%;
+    background: #e2e8f0;
+    color: #334155;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12.5px;
+    font-weight: 800;
+  }
+  .tab-btn.active .step-dot { background: var(--cyan); color: #ffffff; }
+
+  main { max-width: 1180px; margin: 24px auto 54px auto; padding: 0 16px; }
+  .panel { display: none; }
+  .panel.active { display: block; animation: fadeIn 0.25s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* Tarjetas Institucionales */
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px;
+    margin-bottom: 22px;
+    box-shadow: 0 2px 6px rgba(15,23,42,0.03);
+  }
+  .card h2 { font-size: 19px; color: var(--navy); margin-bottom: 8px; font-weight: 800; }
+  .card h3 { font-size: 16px; color: var(--navy); margin-bottom: 8px; font-weight: 700; }
+
+  /* Provocación Inicial */
+  .provocation {
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+    border-left: 5px solid var(--cyan);
+    border-radius: 10px;
+    padding: 18px 20px;
+    margin-bottom: 22px;
+  }
+  .provocation strong.title { display: block; font-size: 15.5px; color: var(--navy); margin-bottom: 6px; }
+  .quote-box {
+    margin-top: 10px;
+    background: #ffffff;
+    border-left: 4px solid var(--navy);
+    padding: 10px 14px;
+    border-radius: 0 8px 8px 0;
+    font-size: 13.5px;
+    color: #0f172a;
+    font-style: italic;
+  }
+
+  /* Layouts en Grid */
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1.12fr 0.88fr;
+    gap: 22px;
+    align-items: start;
+  }
+  .grid-2-equal {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+    align-items: stretch;
+  }
+  @media (max-width: 920px) {
+    .grid-2, .grid-2-equal { grid-template-columns: 1fr; }
+  }
+
+  /* Bloques Setup vs Pulido (Paso 1) */
+  .pillar-box {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 18px;
+    background: #ffffff;
+  }
+  .pillar-box.setup { border-top: 5px solid var(--cyan); background: #f8fafc; }
+  .pillar-box.polish { border-top: 5px solid var(--emerald); background: #f8fafc; }
+  .pillar-badge {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    padding: 3px 9px;
+    border-radius: 5px;
+    margin-bottom: 8px;
+  }
+  .setup .pillar-badge { background: var(--cyan-soft); color: #075985; }
+  .polish .pillar-badge { background: var(--emerald-soft); color: #065f46; }
+
+  .principle-item {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 12px 14px;
+    margin-top: 10px;
+  }
+  .principle-num {
+    display: inline-block;
+    font-weight: 800;
+    font-size: 12px;
+    color: #ffffff;
+    background: var(--navy);
+    padding: 1px 7px;
+    border-radius: 4px;
+    margin-right: 6px;
+  }
+  .principle-item strong { color: var(--navy); font-size: 14px; }
+  .principle-item p { font-size: 13.5px; color: var(--muted); margin-top: 4px; }
+
+  /* Tarjetas de Matriz Datos vs Narrativa */
+  .matrix-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 14px;
+    margin-top: 14px;
+  }
+  .m-card {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 15px;
+    background: #f8fafc;
+    border-left: 4px solid var(--amber);
+  }
+  .m-card h4 { font-size: 14.5px; color: var(--navy); margin-bottom: 5px; }
+  .m-card p { font-size: 13.5px; color: var(--muted); }
+
+  /* Tablas Institucionales */
+  .data-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 12px;
+    font-size: 13.5px;
+  }
+  .data-table th {
+    background: var(--navy);
+    color: #ffffff;
+    text-align: left;
+    padding: 10px 12px;
+    font-weight: 700;
+  }
+  .data-table td {
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  .data-table tr:nth-child(even) td { background: #f8fafc; }
+
+  /* Botones Institucionales */
+  .btn {
+    appearance: none;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 16px;
+    font-size: 13.5px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    transition: all 0.15s;
+  }
+  .btn-primary { background: var(--cyan); color: #ffffff; }
+  .btn-primary:hover { background: #0369a1; }
+  .btn-navy { background: var(--navy); color: #ffffff; }
+  .btn-navy:hover { background: var(--navy-light); }
+  .btn-green { background: var(--emerald); color: #ffffff; }
+  .btn-green:hover { background: #047857; }
+  .btn-outline { background: #ffffff; color: var(--navy); border: 1.5px solid var(--border); }
+  .btn-outline:hover { border-color: var(--cyan); background: #f0f9ff; }
+  .btn-sm { padding: 6px 11px; font-size: 12.5px; }
+
+  /* Selector de Casos en Paso 2 */
+  .case-selector-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-bottom: 18px;
+  }
+  @media (max-width: 720px) { .case-selector-grid { grid-template-columns: 1fr; } }
+  .case-card-btn {
+    text-align: left;
+    background: #ffffff;
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 16px;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .case-card-btn:hover { border-color: var(--cyan); background: #f0f9ff; }
+  .case-card-btn.selected { border-color: var(--cyan); background: #e0f2fe; }
+  .case-card-btn .tag-case {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    color: var(--cyan);
+    margin-bottom: 3px;
+  }
+  .case-card-btn strong { display: block; font-size: 15px; color: var(--navy); margin-bottom: 4px; }
+  .case-card-btn span { font-size: 13px; color: var(--muted); }
+
+  /* Lienzo del Gráfico SVG en Paso 2 */
+  .viz-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding-bottom: 12px;
+    margin-bottom: 14px;
+    border-bottom: 1px solid #e2e8f0;
+  }
+  .vision-switch {
+    display: inline-flex;
+    background: #f1f5f9;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 3px;
+  }
+  .vision-switch button {
+    appearance: none;
+    border: none;
+    background: transparent;
+    padding: 5px 10px;
+    border-radius: 6px;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .vision-switch button.active {
+    background: var(--navy);
+    color: #ffffff;
+  }
+
+  .viz-stage {
+    border-radius: 10px;
+    padding: 18px;
+    transition: all 0.3s ease;
+    position: relative;
+  }
+  .viz-stage.raw-mode {
+    background: #e2e8f0;
+    border: 3px solid #64748b;
+  }
+  .viz-stage.clean-mode {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+  }
+
+  .viz-title-area { margin-bottom: 10px; transition: all 0.25s; }
+  .viz-title-area h3 {
+    font-size: 16.5px;
+    color: #1e293b;
+    margin-bottom: 2px;
+    transition: all 0.25s;
+  }
+  .viz-title-area.explanatory h3 {
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--navy);
+  }
+  .viz-subtitle { font-size: 12.5px; color: var(--muted); }
+
+  /* Controles de Calibración en Columna Derecha */
+  .control-group {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 13px 15px;
+    margin-bottom: 12px;
+  }
+  .control-group-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 6px;
+  }
+  .principle-tag {
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    color: var(--cyan);
+    letter-spacing: 0.3px;
+  }
+  .control-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    cursor: pointer;
+  }
+  .control-row input[type="checkbox"] {
+    margin-top: 3px;
+    width: 17px;
+    height: 17px;
+    accent-color: var(--cyan);
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .control-row strong { display: block; font-size: 14px; color: var(--navy); }
+  .control-row span { display: block; font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+
+  .chart-type-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 8px;
+  }
+  .type-pill {
+    appearance: none;
+    border: 1.5px solid var(--border);
+    background: #ffffff;
+    color: var(--navy);
+    padding: 6px 11px;
+    border-radius: 7px;
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .type-pill:hover { border-color: var(--cyan); background: #f0f9ff; }
+  .type-pill.active { background: var(--cyan); color: #ffffff; border-color: var(--cyan); }
+
+  /* Ficha de Diagnóstico Técnico */
+  .diag-box {
+    background: #f0f9ff;
+    border: 1px solid #bae6fd;
+    border-left: 5px solid var(--cyan);
+    border-radius: 10px;
+    padding: 15px 16px;
+    margin-top: 14px;
+  }
+  .diag-box h4 { font-size: 14px; color: var(--navy); margin-bottom: 5px; }
+  .diag-box p { font-size: 13px; color: #1e293b; }
+
+  /* Acordeón de Datos Subyacentes */
+  .accordion-btn {
+    width: 100%;
+    text-align: left;
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--navy);
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 14px;
+  }
+  .accordion-btn:hover { background: #f1f5f9; }
+  .accordion-body { display: none; margin-top: 8px; overflow-x: auto; }
+  .accordion-body.open { display: block; }
+
+  /* Paso 3: Preguntas Generadoras y Ficha de Repaso */
+  .question-block {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-left: 5px solid var(--navy);
+    border-radius: 10px;
+    padding: 18px;
+    margin-bottom: 16px;
+  }
+  .q-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+  .q-tag {
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    background: var(--cyan-soft);
+    color: #075985;
+    padding: 2px 9px;
+    border-radius: 4px;
+  }
+  .question-block label {
+    display: block;
+    font-weight: 800;
+    font-size: 15px;
+    color: var(--navy);
+    margin-bottom: 10px;
+  }
+  textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #94a3b8;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 14px;
+    background: #ffffff;
+    color: var(--text);
+    line-height: 1.5;
+  }
+  textarea:focus {
+    outline: none;
+    border-color: var(--cyan);
+    box-shadow: 0 0 0 3px rgba(2,132,199,0.15);
+  }
+  .guide-answer {
+    display: none;
+    margin-top: 10px;
+    background: #ecfdf5;
+    border: 1px solid #a7f3d0;
+    border-radius: 8px;
+    padding: 11px 14px;
+    font-size: 13.5px;
+    color: #064e3b;
+  }
+  .guide-answer.visible { display: block; }
+
+  .review-sheet {
+    background: #ffffff;
+    border: 2px solid var(--navy);
+    border-radius: 12px;
+    padding: 22px;
+    margin-top: 14px;
+  }
+  .sheet-item {
+    padding: 10px 0;
+    border-bottom: 1px solid #e2e8f0;
+    font-size: 14px;
+  }
+  .sheet-item:last-child { border-bottom: none; }
+
+  #toast {
+    position: fixed;
+    bottom: 22px;
+    right: 22px;
+    background: var(--navy);
+    color: #ffffff;
+    padding: 12px 18px;
+    border-radius: 8px;
+    font-size: 13.5px;
+    font-weight: 600;
+    border-left: 4px solid var(--emerald);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.18);
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(10px);
+    transition: all 0.25s;
+    z-index: 999;
+  }
+  #toast.show { opacity: 1; transform: translateY(0); }
+
+  @media print {
+    .nav-bar, .no-print, #toast, .accordion-btn { display: none !important; }
+    body { background: #ffffff; }
+    .panel { display: block !important; }
+    #step-1, #step-2 { display: none !important; }
+    .card { border: none; box-shadow: none; padding: 0; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap header-flex">
+    <div>
+      <span class="badge">SEMANA 5 · CERTIPROF DSTPC · UNIVERSIDAD CASTRO CARAZO</span>
+      <h1>Taller Aplicado: Jerarquía Visual, Contraste y Calibración de Gráficos</h1>
+      <p>De visualizaciones exploratorias saturadas a gráficos explicativos calibrados al mensaje ejecutivo (Capítulo 7: El Setup y El Pulido, pp. 193–255).</p>
+    </div>
+    <div class="meta-box">
+      <label for="stu-name">Estudiante o Equipo Expositor</label>
+      <input type="text" id="stu-name" placeholder="Escribe tu nombre o mesa..." oninput="updateReviewSheet()" />
+    </div>
+  </div>
+</header>
+
+<nav class="nav-bar" aria-label="Navegación del taller">
+  <div class="nav-inner">
+    <button type="button" class="tab-btn active" onclick="goStep(1)">
+      <span class="step-dot">1</span> 1. Fundamentos Teóricos (Cap. 7)
+    </button>
+    <button type="button" class="tab-btn" onclick="goStep(2)">
+      <span class="step-dot">2</span> 2. Taller de Calibración Visual
+    </button>
+    <button type="button" class="tab-btn" onclick="goStep(3)">
+      <span class="step-dot">3</span> 3. Preguntas Generadoras y Descarga
+    </button>
+  </div>
+</nav>
+
+<main>
+  <!-- =================================================================== -->
+  <!-- PESTAÑA 1: FUNDAMENTOS TEÓRICOS (CAPÍTULO 7)                        -->
+  <!-- =================================================================== -->
+  <section id="step-1" class="panel active">
+
+    <!-- 1. Provocación Inicial -->
+    <div class="provocation">
+      <strong class="title">1. Provocación Inicial: ¿Por qué fallan las visualizaciones analíticas ante una audiencia ejecutiva?</strong>
+      <p style="font-size: 14px; color: var(--text);">
+        Un error frecuente en la práctica analítica consiste en proyectar directamente en una reunión ejecutiva los mismos gráficos creados durante el análisis exploratorio. Mientras el <strong>Data Framing</strong> busca <em>explorar</em> los datos para descubrir hallazgos, el <strong>Data Storytelling</strong> tiene como propósito <em>explicar</em> e iluminar un insight accionable para guiar la toma de decisiones.
+      </p>
+      <div class="quote-box">
+        «El mal uso de visualizaciones ocurre cuando utilizamos gráficos de exploración como gráficos de explicación sin haberlos modificado. La habilidad de pivotear de lo exploratorio a lo explicativo es lo que separa a un data storyteller efectivo.»
+        <div style="font-style: normal; font-weight: 700; font-size: 12.5px; color: var(--navy); margin-top: 4px;">
+          — Brent Dykes (2019), Effective Data Storytelling (CertiProf DSTPC Study Guide, p. 204).
+        </div>
+      </div>
+    </div>
+
+    <!-- Diagrama SVG de los 3 Círculos: Datos, Narrativa, Visualización -->
+    <div class="card">
+      <h2>El Ecosistema del Data Storytelling: Datos, Narrativa y Visualización</h2>
+      <p style="font-size: 14px; color: var(--muted); margin-bottom: 14px;">
+        Según el marco conceptual de Brent Dykes (2019), la historia de datos emerge de la intersección equilibrada de tres dominios operativos que transforman la información cruda en compromiso directivo:
+      </p>
+
+      <div class="grid-2" style="align-items: center;">
+        <div style="text-align: center; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 14px;">
+          <svg viewBox="0 0 460 360" style="width: 100%; max-width: 410px; height: auto;" role="img" aria-label="Diagrama de los tres círculos del Data Storytelling: Datos, Narrativa y Visualización">
+            <!-- Círculo Narrativa (Izquierda Arriba) -->
+            <circle cx="175" cy="135" r="95" fill="#d97706" fill-opacity="0.18" stroke="#d97706" stroke-width="2.5"/>
+            <text x="132" y="102" text-anchor="middle" font-weight="800" font-size="14" fill="#92400e">NARRATIVA</text>
+            <text x="132" y="120" text-anchor="middle" font-size="11" fill="#78350f">Contexto y arco</text>
+
+            <!-- Círculo Visualización (Derecha Arriba) -->
+            <circle cx="285" cy="135" r="95" fill="#0284c7" fill-opacity="0.18" stroke="#0284c7" stroke-width="2.5"/>
+            <text x="328" y="102" text-anchor="middle" font-weight="800" font-size="14" fill="#075985">VISUALIZACIÓN</text>
+            <text x="328" y="120" text-anchor="middle" font-size="11" fill="#0c4a6e">Jerarquía visual</text>
+
+            <!-- Círculo Datos (Abajo Centro) -->
+            <circle cx="230" cy="228" r="95" fill="#059669" fill-opacity="0.18" stroke="#059669" stroke-width="2.5"/>
+            <text x="230" y="282" text-anchor="middle" font-weight="800" font-size="14" fill="#065f46">DATOS</text>
+            <text x="230" y="298" text-anchor="middle" font-size="11" fill="#064e3b">Evidencia empírica</text>
+
+            <!-- Intersecciones pares -->
+            <rect x="195" y="92" width="70" height="22" rx="6" fill="#0f2942"/>
+            <text x="230" y="107" text-anchor="middle" font-weight="700" font-size="10.5" fill="#ffffff">Compromiso</text>
+
+            <rect x="132" y="176" width="62" height="22" rx="6" fill="#0f2942"/>
+            <text x="163" y="191" text-anchor="middle" font-weight="700" font-size="10.5" fill="#ffffff">Explicar</text>
+
+            <rect x="266" y="176" width="62" height="22" rx="6" fill="#0f2942"/>
+            <text x="297" y="191" text-anchor="middle" font-weight="700" font-size="10.5" fill="#ffffff">Aclarar</text>
+
+            <!-- Centro: Data Storytelling -->
+            <circle cx="230" cy="166" r="34" fill="#0f2942" stroke="#ffffff" stroke-width="2.5"/>
+            <text x="230" y="162" text-anchor="middle" font-weight="800" font-size="10" fill="#ffffff">DATA</text>
+            <text x="230" y="175" text-anchor="middle" font-weight="800" font-size="9.5" fill="#38bdf8">STORYTELLING</text>
+          </svg>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 11px;">
+          <div class="principle-item" style="margin-top: 0; border-left: 4px solid var(--amber);">
+            <strong>1. Datos + Narrativa = Explicar</strong>
+            <p>La narrativa aporta el porqué y el contexto detrás de los números, clarificando causas que las tablas por sí solas no comunican.</p>
+          </div>
+          <div class="principle-item" style="margin-top: 0; border-left: 4px solid var(--cyan);">
+            <strong>2. Datos + Visualización = Aclarar (Iluminar)</strong>
+            <p>Una visualización bien calibrada revela patrones, comparaciones y anomalías ocultas en las filas de una base de datos.</p>
+          </div>
+          <div class="principle-item" style="margin-top: 0; border-left: 4px solid var(--emerald);">
+            <strong>3. Narrativa + Visualización = Compromiso</strong>
+            <p>Unir el diseño visual con una historia estructurada captura la atención ejecutiva, facilita el recuerdo y moviliza a la acción.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. Los 7 Principios para una Mejor Visualización (Setup vs Pulido) -->
+    <div class="card">
+      <h2>2. Los 7 Principios para una Mejor Visualización en Data Storytelling (Dykes, pp. 206–255)</h2>
+      <p style="font-size: 14px; color: var(--muted); margin-bottom: 16px;">
+        Para transformar un gráfico exploratorio en una pieza de comunicación ejecutiva, el Capítulo 7 organiza la intervención en dos etapas secuenciales: <strong>El Setup (Preparación)</strong> y <strong>El Pulido (Refinamiento)</strong>.
+      </p>
+
+      <div class="grid-2-equal">
+        <!-- BLOQUE A: EL SETUP -->
+        <div class="pillar-box setup">
+          <span class="pillar-badge">Parte 1 · El Setup (Preparación Estructural)</span>
+          <h3>Construir la base correcta antes de decorar</h3>
+
+          <div class="principle-item">
+            <span class="principle-num">01</span><strong>Datos correctos</strong>
+            <p>Seleccionar únicamente las métricas alineadas con el hallazgo central (<em>Momento Aha</em>), filtrando variables accesorias que diluyen el mensaje.</p>
+          </div>
+
+          <div class="principle-item">
+            <span class="principle-num">02</span><strong>Visualizaciones correctas (Figura 7.15, p. 214)</strong>
+            <p>Elegir la familia gráfica según la relación analítica: <em>Comparación, Tendencia, Composición, Relación, Distribución, Espacial o Flujo</em>. Evitar gráficos de pastel sin valores (reemplazar por barras ordenadas) y equilibrar <strong>familiaridad vs. novedad</strong> empleando gráficos de pendiente (<em>Slopegraph</em>), mancuerna (<em>Dumbbell / Tadpole</em>), puntos o piruleta (<em>Lollipop</em>).</p>
+          </div>
+
+          <div class="principle-item">
+            <span class="principle-num">03</span><strong>Configuración correcta</strong>
+            <p>Calibrar la visualización al mensaje: evitar ejes truncados o desalineamientos, incluir contexto histórico o líneas base de referencia, y presentar métricas derivadas (variaciones porcentuales o brechas) cuando aportan claridad.</p>
+          </div>
+        </div>
+
+        <!-- BLOQUE B: EL PULIDO -->
+        <div class="pillar-box polish">
+          <span class="pillar-badge">Parte 2 · El Pulido (Jerarquía y Percepción)</span>
+          <h3>Optimizar la decodificación cognitiva</h3>
+
+          <div class="principle-item">
+            <span class="principle-num">04</span><strong>Remover ruido innecesario</strong>
+            <p>Eliminar <em>chartjunk</em>, fondos oscuros, bordes pesados, efectos 3D y cuadrículas densas. No arrastrar controles ni filtros exploratorios a la presentación final.</p>
+          </div>
+
+          <div class="principle-item">
+            <span class="principle-num">05</span><strong>Centrar la atención (Atributos Pre-atentivos y Gestalt)</strong>
+            <p>Aplicar atributos pre-atentivos (longitud, ancho/grosor, alineamiento, forma, encerrar, agregar marcas y contraste de color). Usar la técnica <strong>Gray-Out</strong> (llevar el contexto a gris neutro y destacar el insight en color intenso) bajo la <strong>Ley de Figura-Fondo</strong> y la <strong>Ley de Proximidad</strong> (etiquetado directo en lugar de leyendas distantes).</p>
+          </div>
+
+          <div class="principle-item">
+            <span class="principle-num">06</span><strong>Hacer accesible</strong>
+            <p>Diseñar considerando el daltonismo (8 % de hombres y 0.5 % de mujeres). Preferir escalas de un solo tono frente a paletas arcoíris multi-tono y apoyar el color con redundancia perceptual (grosor, forma, etiquetas).</p>
+          </div>
+
+          <div class="principle-item">
+            <span class="principle-num">07</span><strong>Infundir confianza</strong>
+            <p>Documentar fuentes oficiales, periodos de corte y definiciones metodológicas de manera limpia y transparente.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. Matriz de Datos vs Narrativa y Anclas Visuales -->
+    <div class="card">
+      <h2>3. Matriz de Datos vs. Narrativa y Anclas Visuales (Elemento 6, p. 200)</h2>
+      <p style="font-size: 14px; color: var(--muted);">
+        Brent Dykes sintetiza la disciplina visual en una premisa rectora: <strong>«Claridad, no simplicidad, es la meta»</strong>. No se trata de borrar el contexto comparativo, sino de ordenarlo jerárquicamente:
+      </p>
+
+      <div class="matrix-cards">
+        <div class="m-card" style="border-left-color: var(--cobalt);">
+          <h4>Jerarquización Atencional Empírica</h4>
+          <p>No todos los datos tienen el mismo peso narrativo. Los puntos que respaldan la conclusión ocupan el <strong>primer plano visual</strong>, mientras los datos de referencia permanecen en un segundo plano atenuado.</p>
+        </div>
+        <div class="m-card" style="border-left-color: var(--cyan);">
+          <h4>El Arco mediante Anotaciones</h4>
+          <p>Inyectar <strong>titulares explicativos</strong> y <strong>anotaciones observacionales o aditivas</strong> evita interpretaciones ambiguas y guía la mirada ejecutiva exactamente hacia el punto de inflexión.</p>
+        </div>
+        <div class="m-card" style="border-left-color: var(--emerald);">
+          <h4>Conexión Relacional (Humanización)</h4>
+          <p>Complementar las visualizaciones con íconos, rostros o anclas visuales concretas facilita la memoria a largo plazo, ya que el cerebro procesa referencias visuales humanas más rápido que texto denso.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. Tabla de los 9 Tipos Comunes de Narrativa (Ben Jones) -->
+    <div class="card">
+      <h2>4. Los 9 Tipos Comunes de Narrativa con Puntos de Historia (Adaptado de Ben Jones)</h2>
+      <p style="font-size: 14px; color: var(--muted);">
+        Antes de elegir la geometría de un gráfico, identifica qué tipo de punto de historia necesitas comunicar:
+      </p>
+
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th style="width: 24%;">Tipo de Punto de Historia</th>
+            <th style="width: 44%;">Propósito Analítico en la Narrativa</th>
+            <th style="width: 32%;">Visualizaciones Recomendadas</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>1. Cambio en el tiempo</strong></td>
+            <td>Demostrar evolución, aceleración o caída sostenida a lo largo de periodos.</td>
+            <td>Líneas, pendiente (<em>Slopegraph</em>), columnas.</td>
+          </tr>
+          <tr>
+            <td><strong>2. Relaciones</strong></td>
+            <td>Visualizar correlaciones o asociaciones entre variables sin forzar causalidad.</td>
+            <td>Dispersión (<em>Scatterplot</em>), burbujas.</td>
+          </tr>
+          <tr>
+            <td><strong>3. Intersección</strong></td>
+            <td>Señalar el momento exacto en que una métrica supera o cae por debajo de otra.</td>
+            <td>Líneas cruzadas, gráfico de pendiente.</td>
+          </tr>
+          <tr>
+            <td><strong>4. Avance de proyecto</strong></td>
+            <td>Contrastar desempeño real frente a metas, hitos o proyecciones futuras.</td>
+            <td>Barras con referencia, bala (<em>Bullet</em>).</td>
+          </tr>
+          <tr>
+            <td><strong>5. Compara y contrasta</strong></td>
+            <td>Evidenciar brechas, similitudes o varianzas entre categorías o periodos pares.</td>
+            <td>Barras ordenadas, <em>Dumbbell</em>, <em>Lollipop</em>.</td>
+          </tr>
+          <tr>
+            <td><strong>6. Drill Down</strong></td>
+            <td>Descender desde un indicador macro agregado hacia el segmento específico que explica el problema.</td>
+            <td>Cascada (<em>Waterfall</em>), barras desglosadas.</td>
+          </tr>
+          <tr>
+            <td><strong>7. Zoom Out</strong></td>
+            <td>Ampliar la escala desde un dato puntual hacia el panorama general («la foto grande»).</td>
+            <td>Barras apiladas 100 %, <em>Treemap</em>.</td>
+          </tr>
+          <tr>
+            <td><strong>8. Cluster</strong></td>
+            <td>Revelar agrupaciones o segmentos naturales concentrados en el conjunto de datos.</td>
+            <td>Dispersión agrupada, mapa de calor.</td>
+          </tr>
+          <tr>
+            <td><strong>9. Outliers (Valores extremos)</strong></td>
+            <td>Aislar anomalías críticas que se desvían drásticamente del comportamiento estándar.</td>
+            <td><em>Box plot</em>, <em>Dumbbell</em> con resaltado.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div style="margin-top: 20px; display: flex; justify-content: flex-end;">
+        <button type="button" class="btn btn-primary" onclick="goStep(2)">
+          Continuar al Paso 2: Taller de Calibración Visual &rarr;
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- =================================================================== -->
+  <!-- PESTAÑA 2: TALLER DE CALIBRACIÓN VISUAL (APLICACIÓN PRÁCTICA)       -->
+  <!-- =================================================================== -->
+  <section id="step-2" class="panel">
+    <div class="card">
+      <h2>Paso 2: Taller de Calibración Visual — Del Gráfico Exploratorio al Explicativo</h2>
+      <p style="font-size: 14px; color: var(--muted); margin-bottom: 14px;">
+        Selecciona uno de los dos casos de negocio y aplica progresivamente los principios de <strong>El Setup</strong> y <strong>El Pulido</strong> para transformar un gráfico exploratorio saturado en una visualización ejecutiva clara y accesible:
+      </p>
+
+      <!-- Selector de 2 Casos Prácticos (NO gráficos de líneas) -->
+      <div class="case-selector-grid">
+        <button type="button" class="case-card-btn selected" id="btn-case-A" onclick="selectCase('A')">
+          <span class="tag-case">Caso A · Comparación de Varianza (2025 vs. 2026)</span>
+          <strong>Desempeño por Sucursal Regional (7 Sucursales)</strong>
+          <span>Punto de historia: <em>Outlier y Compara/Contrasta</em>. La Sucursal Pacífico cayó <strong>-38 %</strong> tras el cierre vial mientras las otras 6 sucursales crecieron entre +8 % y +15 %.</span>
+        </button>
+
+        <button type="button" class="case-card-btn" id="btn-case-B" onclick="selectCase('B')">
+          <span class="tag-case">Caso B · Composición y Ranking de Causas</span>
+          <strong>Motivos de Cancelación de Clientes Corporativos</strong>
+          <span>Punto de historia: <em>Drill Down y Ranking</em>. El <strong>Tiempo de respuesta &gt;24h (41 %)</strong> concentra casi la mitad de las bajas, oculto en un gráfico de pastel saturado.</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <!-- COLUMNA IZQUIERDA: LIENZO DE VISUALIZACIÓN SVG -->
+      <div class="card" style="margin-bottom: 0;">
+        <div class="viz-toolbar">
+          <div style="display: flex; align-items: center; gap: 8px;">
+            <span style="font-size: 12.5px; font-weight: 700; color: var(--navy);">Simulación de Visión (Principio 6):</span>
+            <div class="vision-switch" role="group" aria-label="Simulador de accesibilidad visual">
+              <button type="button" id="vis-standard" class="active" onclick="setDeuteranopia(false)">Visión Estándar</button>
+              <button type="button" id="vis-deuteranopia" onclick="setDeuteranopia(true)">Deuteranopía (Rojo-Verde)</button>
+            </div>
+          </div>
+          <span id="calibration-status-pill" style="font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 6px; background: var(--amber-soft); color: #92400e;">
+            Estado: Exploratorio sin calibrar
+          </span>
+        </div>
+
+        <div id="deuteranopia-note" style="display: none; background: #fffbeb; border: 1px solid #fcd34d; border-radius: 8px; padding: 9px 12px; font-size: 12.5px; color: #78350f; margin-bottom: 12px;">
+          <strong>Auditoría de Accesibilidad (Principio 6):</strong> Filtro de deuteranopía activo. Observa cómo las paletas multi-tono se vuelven confusas, mientras que el aislamiento <em>Gray-Out</em> + contraste de luminosidad y etiquetas directas mantienen la lectura intacta.
+        </div>
+
+        <!-- Lienzo SVG Blanco / Crudo -->
+        <div id="viz-stage" class="viz-stage raw-mode">
+          <div id="viz-title-area" class="viz-title-area">
+            <h3 id="viz-main-title">Ingresos por Sucursal Regional (2025 vs. 2026)</h3>
+            <div id="viz-sub-title" class="viz-subtitle">Cifras en millones de dólares ($M USD) • Reporte exploratorio por defecto</div>
+          </div>
+
+          <svg id="workshop-svg" viewBox="0 0 680 390" style="width: 100%; height: auto; display: block;" role="img" aria-label="Visualización interactiva calibrable">
+            <defs>
+              <filter id="deuteranopia-filter">
+                <feColorMatrix type="matrix" values="0.625 0.375 0 0 0  0.70 0.30 0 0 0  0 0.30 0.70 0 0  0 0 0 1 0"/>
+              </filter>
+            </defs>
+            <g id="svg-render-root"></g>
+          </svg>
+
+          <div id="viz-source-footer" style="margin-top: 8px; font-size: 11.5px; color: #475569; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px;">
+            <span id="viz-source-text">Fuente: Sistema BI Corporativo (Sin depuración visual)</span>
+            <span id="viz-principles-count" style="font-weight: 700; color: var(--navy);">0 / 5 calibraciones aplicadas</span>
+          </div>
+        </div>
+
+        <!-- Acordeón colapsable de Datos Subyacentes -->
+        <button type="button" class="accordion-btn" onclick="toggleDataAccordion()">
+          <span>📊 Ver Tabla de Datos Subyacentes del Caso Seleccionado</span>
+          <span id="acc-indicator">+ Mostrar tabla</span>
+        </button>
+        <div id="data-accordion-body" class="accordion-body">
+          <table class="data-table" id="underlying-data-table"></table>
+        </div>
+      </div>
+
+      <!-- COLUMNA DERECHA: PANEL DE DECISIONES DE DISEÑO (EL SETUP Y EL PULIDO) -->
+      <div>
+        <div class="card" style="margin-bottom: 0;">
+          <h3>Panel de Decisiones de Diseño (Setup y Pulido)</h3>
+          <p style="font-size: 13px; color: var(--muted); margin-bottom: 12px;">
+            Activa cada intervención metodológica y observa su efecto inmediato sobre la jerarquía visual:
+          </p>
+
+          <!-- 1. Principio 2: Selección del Tipo de Gráfico -->
+          <div class="control-group">
+            <div class="control-group-header">
+              <span class="principle-tag">Principio 2 · Setup (Visualización Correcta)</span>
+            </div>
+            <strong style="font-size: 13.5px; color: var(--navy); display: block;">1. Geometría del Gráfico (Familiaridad vs. Precisión):</strong>
+            <span style="font-size: 12.5px; color: var(--muted); display: block; margin-top: 2px;" id="chart-type-hint">
+              Cambia de barras agrupadas saturadas a un Gráfico de Pendiente (Slopegraph) o Dumbbell para evidenciar la varianza.
+            </span>
+            <div class="chart-type-pills" id="chart-type-selector">
+              <!-- Botones dinámicos según Caso A o Caso B -->
+            </div>
+          </div>
+
+          <!-- 2. Principio 4: Poda de Ruido -->
+          <div class="control-group">
+            <div class="control-group-header">
+              <span class="principle-tag">Principio 4 · Pulido (Remover Ruido)</span>
+            </div>
+            <label class="control-row">
+              <input type="checkbox" id="ctrl-noise" onchange="toggleCalibration('noise')">
+              <div>
+                <strong>2. Poda de Chartjunk y Ordenamiento Lógico</strong>
+                <span>Elimina fondo gris, bordes pesados y cuadrícula saturada; ordena las categorías por magnitud para facilitar el escaneo.</span>
+              </div>
+            </label>
+          </div>
+
+          <!-- 3. Principio 5: Gray-Out y Figura-Fondo -->
+          <div class="control-group">
+            <div class="control-group-header">
+              <span class="principle-tag">Principio 5 · Pulido (Centrar la Atención)</span>
+            </div>
+            <label class="control-row">
+              <input type="checkbox" id="ctrl-grayout" onchange="toggleCalibration('grayout')">
+              <div>
+                <strong>3. Jerarquía Figura-Fondo y Técnica Gray-Out</strong>
+                <span>Atenúa las categorías de contexto a gris neutro (#cbd5e1) y destaca el hallazgo crítico en contraste intenso (azul cobalto / carmesí).</span>
+              </div>
+            </label>
+          </div>
+
+          <!-- 4. Principio 5: Ley de Proximidad (Gestalt) -->
+          <div class="control-group">
+            <div class="control-group-header">
+              <span class="principle-tag">Principio 5 · Leyes de Gestalt (Proximidad)</span>
+            </div>
+            <label class="control-row">
+              <input type="checkbox" id="ctrl-proximity" onchange="toggleCalibration('proximity')">
+              <div>
+                <strong>4. Etiquetado Directo (Eliminar Leyenda Flotante)</strong>
+                <span>Suprime la caja de leyenda externa y coloca los valores directamente junto a cada marca de datos para evitar viajes visuales.</span>
+              </div>
+            </label>
+          </div>
+
+          <!-- 5. Principio 3 y Elemento 6: Anclaje Narrativo y Titular Explicativo -->
+          <div class="control-group">
+            <div class="control-group-header">
+              <span class="principle-tag">Principio 3 y Elemento 6 · Anclas Visuales</span>
+            </div>
+            <label class="control-row">
+              <input type="checkbox" id="ctrl-anchor" onchange="toggleCalibration('anchor')">
+              <div>
+                <strong>5. Titular Explicativo y Anotación de Hito</strong>
+                <span>Reemplaza el encabezado neutro por un titular explicativo con jerarquía y añade una anotación causal directamente en el gráfico.</span>
+              </div>
+            </label>
+          </div>
+
+          <!-- Botones de Acción Rápida -->
+          <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px;">
+            <button type="button" class="btn btn-primary btn-sm" onclick="applyFullCalibration()">
+              ✓ Aplicar calibración completa (Referencia DSTPC)
+            </button>
+            <button type="button" class="btn btn-outline btn-sm" onclick="resetCalibration()">
+              ↺ Restaurar estado exploratorio
+            </button>
+          </div>
+
+          <!-- Ficha de Diagnóstico Técnico Dinámica -->
+          <div class="diag-box" id="technical-diagnosis">
+            <h4>📋 Diagnóstico Técnico: Estado Exploratorio por Defecto</h4>
+            <p>El gráfico muestra todas las series con colores saturados de igual peso y una leyenda externa. La audiencia debe calcular mentalmente las diferencias y buscar qué categoría es relevante.</p>
+          </div>
+
+          <div style="margin-top: 16px; display: flex; justify-content: flex-end;">
+            <button type="button" class="btn btn-green" onclick="goStep(3)">
+              Ir al Paso 3: Preguntas Generadoras y Descarga &rarr;
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =================================================================== -->
+  <!-- PESTAÑA 3: PREGUNTAS GENERADORAS Y DESCARGA DE REPASO               -->
+  <!-- =================================================================== -->
+  <section id="step-3" class="panel">
+    <div class="card">
+      <h2>Paso 3: Preguntas Generadoras de Transferencia Conceptual y Descarga</h2>
+      <p style="font-size: 14px; color: var(--muted);">
+        Responde con tus propias palabras las siguientes <strong>5 preguntas generadoras</strong> basadas en el Capítulo 7 de CertiProf DSTPC. Al finalizar, descarga tu guía completa en formato <strong>HTML</strong> o <strong>Word/Texto</strong> para tu estudio previo a la certificación.
+      </p>
+    </div>
+
+    <!-- Pregunta 1 -->
+    <div class="question-block">
+      <div class="q-meta">
+        <span class="q-tag">Pregunta 1 · Pivoteo Exploratorio a Explicativo (Setup)</span>
+        <button type="button" class="btn btn-outline btn-sm" onclick="toggleGuide(1)">💡 Ver guía de respuesta esperada</button>
+      </div>
+      <label for="ans-1">1. ¿Por qué Brent Dykes afirma que utilizar un gráfico de exploración directamente en una presentación ejecutiva constituye un error de comunicación, y qué significa que «claridad, no simplicidad, es la meta»?</label>
+      <textarea id="ans-1" rows="3" placeholder="Redacta aquí tu análisis argumentado..." oninput="updateReviewSheet()"></textarea>
+      <div id="guide-1" class="guide-answer">
+        <strong>Guía esperada (p. 204):</strong> Los gráficos de exploración están diseñados para que el analista busque patrones sin jerarquía previa; mostrarlos crudos traslada el esfuerzo de decodificación al ejecutivo. «Claridad, no simplicidad» significa que no debemos eliminar el contexto necesario para comprender el hallazgo (como las otras sucursales o categorías), sino organizarlo visualmente (primer plano vs. segundo plano) para que el insight sea inequívoco.
+      </div>
+    </div>
+
+    <!-- Pregunta 2 -->
+    <div class="question-block">
+      <div class="q-meta">
+        <span class="q-tag">Pregunta 2 · Elección de Tipo de Gráfico (Principio 2)</span>
+        <button type="button" class="btn btn-outline btn-sm" onclick="toggleGuide(2)">💡 Ver guía de respuesta esperada</button>
+      </div>
+      <label for="ans-2">2. En el Caso A y el Caso B del taller, ¿qué ventajas perceptuales ofrecen un Gráfico de Pendiente (Slopegraph), un Gráfico Dumbbell o un Gráfico de Barras/Lollipop frente a un Gráfico de Pastel o una tabla saturada?</label>
+      <textarea id="ans-2" rows="3" placeholder="Redacta aquí tu análisis argumentado..." oninput="updateReviewSheet()"></textarea>
+      <div id="guide-2" class="guide-answer">
+        <strong>Guía esperada (pp. 214–218, 251):</strong> El ojo humano estima con mucha mayor precisión longitudes y posiciones sobre una escala común que ángulos o áreas de un gráfico de pastel. El <em>Slopegraph</em> y el <em>Dumbbell</em> codifican directamente la dirección y magnitud del cambio entre dos periodos (la caída de -38 % en Pacífico frente al crecimiento del resto), mientras que las barras horizontales y el <em>Lollipop</em> ordenados permiten comparar rankings al instante.
+      </div>
+    </div>
+
+    <!-- Pregunta 3 -->
+    <div class="question-block">
+      <div class="q-meta">
+        <span class="q-tag">Pregunta 3 · Jerarquía Visual, Gray-Out y Leyes de Gestalt (Principio 5)</span>
+        <button type="button" class="btn btn-outline btn-sm" onclick="toggleGuide(3)">💡 Ver guía de respuesta esperada</button>
+      </div>
+      <label for="ans-3">3. ¿Por qué atenuamos las series secundarias en gris neutro en lugar de eliminarlas por completo del gráfico, y cómo actúa la Ley de Proximidad al sustituir la leyenda externa por etiquetado directo?</label>
+      <textarea id="ans-3" rows="3" placeholder="Redacta aquí tu análisis argumentado..." oninput="updateReviewSheet()"></textarea>
+      <div id="guide-3" class="guide-answer">
+        <strong>Guía esperada (pp. 202 y 243):</strong> Atenuar en gris neutro (<em>Gray-Out</em>) crea una relación de <strong>Figura-Fondo</strong>: el gris mantiene la referencia comparativa (demostrando que el resto del negocio crece o que las demás causas son menores) sin competir por atención. Por su parte, la <strong>Ley de Proximidad</strong> establece que percibimos como asociados los elementos cercanos; al colocar las etiquetas junto a los datos eliminamos los viajes visuales hacia la leyenda y reducimos la carga en la memoria de trabajo.
+      </div>
+    </div>
+
+    <!-- Pregunta 4 -->
+    <div class="question-block">
+      <div class="q-meta">
+        <span class="q-tag">Pregunta 4 · Calibración al Mensaje y Anclas Visuales (Principio 3 y Elemento 6)</span>
+        <button type="button" class="btn btn-outline btn-sm" onclick="toggleGuide(4)">💡 Ver guía de respuesta esperada</button>
+      </div>
+      <label for="ans-4">4. ¿De qué manera un título explicativo y una anotación observacional transforman la lectura que hace un directivo de una misma serie de datos?</label>
+      <textarea id="ans-4" rows="3" placeholder="Redacta aquí tu análisis argumentado..." oninput="updateReviewSheet()"></textarea>
+      <div id="guide-4" class="guide-answer">
+        <strong>Guía esperada (p. 200):</strong> Un título descriptivo («Ventas por sucursal») deja abierta la interpretación y obliga al directivo a deducir qué ocurre. Un título explicativo verbaliza el <em>Momento Aha</em> desde el primer segundo, mientras que las anotaciones observacionales o aditivas explican la causa raíz en el punto exacto del gráfico, asegurando que toda la audiencia extraiga la misma conclusión accionable.
+      </div>
+    </div>
+
+    <!-- Pregunta 5 -->
+    <div class="question-block">
+      <div class="q-meta">
+        <span class="q-tag">Pregunta 5 · Accesibilidad Visual y Redundancia Perceptual (Principio 6)</span>
+        <button type="button" class="btn btn-outline btn-sm" onclick="toggleGuide(5)">💡 Ver guía de respuesta esperada</button>
+      </div>
+      <label for="ans-5">5. Al activar el filtro de deuteranopía en el taller, ¿qué atributos pre-atentivos adicionales al tono de color garantizan que el mensaje siga siendo legible para personas con daltonismo?</label>
+      <textarea id="ans-5" rows="3" placeholder="Redacta aquí tu análisis argumentado..." oninput="updateReviewSheet()"></textarea>
+      <div id="guide-5" class="guide-answer">
+        <strong>Guía esperada (Principio 6):</strong> Dado que el daltonismo afecta aproximadamente al 8 % de los hombres y al 0.5 % de las mujeres, no se debe depender exclusivamente del matiz rojo-verde. La redundancia perceptual mediante <strong>contraste de luminosidad</strong> (tono oscuro saturado frente a gris claro), <strong>grosor de trazo</strong>, <strong>ordenamiento espacial</strong> y <strong>etiquetas directas con porcentajes</strong> garantiza que la jerarquía visual permanezca intacta.
+      </div>
+    </div>
+
+    <!-- Vista Previa y Botones de Descarga / Exportación -->
+    <div class="card" style="border-top: 4px solid var(--emerald);">
+      <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 12px;">
+        <div>
+          <h3 style="margin: 0;">📄 Ficha de Respuestas y Repaso del Estudiante</h3>
+          <p style="font-size: 13px; color: var(--muted);">Se actualiza automáticamente con tu nombre, tu progreso en el Paso 2 y tus 5 respuestas.</p>
+        </div>
+        <div class="no-print" style="display: flex; flex-wrap: wrap; gap: 8px;">
+          <button type="button" class="btn btn-primary btn-sm" onclick="downloadHtmlGuide()">📥 Descargar Guía de Repaso (.html)</button>
+          <button type="button" class="btn btn-green btn-sm" onclick="downloadDocGuide()">📄 Descargar Respuestas (.doc)</button>
+          <button type="button" class="btn btn-outline btn-sm" onclick="copyToMoodle()">📋 Copiar para Moodle</button>
+          <button type="button" class="btn btn-navy btn-sm" onclick="window.print()">🖨️ Imprimir / Guardar PDF</button>
+        </div>
+      </div>
+
+      <div class="review-sheet" id="review-sheet-box">
+        <div class="sheet-item"><strong>Estudiante / Equipo Expositor:</strong> <span id="out-student">No especificado</span></div>
+        <div class="sheet-item"><strong>Fecha de Elaboración:</strong> <span id="out-date"></span></div>
+        <div class="sheet-item"><strong>Estado de Calibración en el Taller (Paso 2):</strong> <span id="out-workshop-status">Caso A (0/5 calibraciones aplicadas)</span></div>
+        <div class="sheet-item"><strong>1. Pivoteo Exploratorio a Explicativo (Setup):</strong> <div id="out-ans-1" style="color: #64748b; margin-top: 4px;">(Sin responder aún)</div></div>
+        <div class="sheet-item"><strong>2. Elección de Tipo de Gráfico (Principio 2):</strong> <div id="out-ans-2" style="color: #64748b; margin-top: 4px;">(Sin responder aún)</div></div>
+        <div class="sheet-item"><strong>3. Jerarquía Visual, Gray-Out y Leyes de Gestalt (Principio 5):</strong> <div id="out-ans-3" style="color: #64748b; margin-top: 4px;">(Sin responder aún)</div></div>
+        <div class="sheet-item"><strong>4. Calibración al Mensaje y Anclas Visuales (Principio 3 y Elemento 6):</strong> <div id="out-ans-4" style="color: #64748b; margin-top: 4px;">(Sin responder aún)</div></div>
+        <div class="sheet-item"><strong>5. Accesibilidad Visual y Redundancia Perceptual (Principio 6):</strong> <div id="out-ans-5" style="color: #64748b; margin-top: 4px;">(Sin responder aún)</div></div>
+      </div>
+
+      <div class="no-print" style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; justify-content: flex-end;">
+        <button type="button" class="btn btn-primary btn-sm" onclick="downloadHtmlGuide()">📥 Descargar Guía de Repaso (.html)</button>
+        <button type="button" class="btn btn-green btn-sm" onclick="downloadDocGuide()">📄 Descargar Respuestas (.doc)</button>
+        <button type="button" class="btn btn-outline btn-sm" onclick="copyToMoodle()">📋 Copiar para Moodle</button>
+        <button type="button" class="btn btn-navy btn-sm" onclick="window.print()">🖨️ Imprimir / Guardar PDF</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+  // =========================================================================
+  // DATASETS DE LOS 2 CASOS PRÁCTICOS (SIN GRÁFICOS DE LÍNEAS)
+  // =========================================================================
+  const CASE_A_DATA = [
+    { name: 'Sucursal Norte',    y2025: 14.2, y2026: 16.3, delta: '+14.8%', isFocus: false, note: 'Expansión logística' },
+    { name: 'Sucursal Central',  y2025: 18.5, y2026: 20.7, delta: '+11.9%', isFocus: false, note: 'Crecimiento orgánico' },
+    { name: 'Sucursal Atlántico',y2025: 11.4, y2026: 12.8, delta: '+12.3%', isFocus: false, note: 'Nuevos contratos B2B' },
+    { name: 'Sucursal Pacífico', y2025: 16.8, y2026: 10.4, delta: '-38.1%', isFocus: true,  note: 'Cierre vial Ruta 27 (6 semanas)' },
+    { name: 'Sucursal Valle',    y2025: 13.0, y2026: 14.4, delta: '+10.8%', isFocus: false, note: 'Operación estable' },
+    { name: 'Sucursal Sur',      y2025: 9.6,  y2026: 10.5, delta: '+9.4%',  isFocus: false, note: 'Recuperación Q3' },
+    { name: 'Sucursal Frontera', y2025: 10.2, y2026: 11.0, delta: '+7.8%',  isFocus: false, note: 'Crecimiento moderado' }
+  ];
+
+  const CASE_B_DATA = [
+    { name: 'Respuesta soporte >24h',   pct: 41, cases: 328, isFocus: true,  color: '#e11d48', note: 'Cuello de botella en mesa nivel 1' },
+    { name: 'Ajuste de tarifas',        pct: 19, cases: 152, isFocus: false, color: '#f59e0b', note: 'Renovación anual estándar' },
+    { name: 'Falta de capacitación',    pct: 15, cases: 120, isFocus: false, color: '#10b981', note: 'Onboarding incompleto' },
+    { name: 'Cambio de proveedor',      pct: 11, cases: 88,  isFocus: false, color: '#0284c7', note: 'Consolidación corporativa' },
+    { name: 'Cierre de operación',      pct: 8,  cases: 64,  isFocus: false, color: '#8b5cf6', note: 'Factor externo macro' },
+    { name: 'Otros motivos menores',    pct: 6,  cases: 48,  isFocus: false, color: '#64748b', note: 'Causas diversas' }
+  ];
+
+  // =========================================================================
+  // ESTADO GLOBAL DEL TALLER
+  // =========================================================================
+  const state = {
+    currentCase: 'A',
+    chartType: 'grouped', // Caso A: 'grouped' | 'slope' | 'dumbbell' ; Caso B: 'pie' | 'bars' | 'lollipop'
+    noise: false,
+    grayout: false,
+    proximity: false,
+    anchor: false,
+    deuteranopia: false
+  };
+
+  // =========================================================================
+  // NAVEGACIÓN Y UTILIDADES
+  // =========================================================================
+  function goStep(stepNum) {
+    [1, 2, 3].forEach(n => {
+      document.getElementById('step-' + n).classList.toggle('active', n === stepNum);
+      document.querySelectorAll('.tab-btn')[n - 1].classList.toggle('active', n === stepNum);
+    });
+    updateReviewSheet();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 3200);
+  }
+
+  function toggleGuide(num) {
+    const el = document.getElementById('guide-' + num);
+    el.classList.toggle('visible');
+  }
+
+  function toggleDataAccordion() {
+    const body = document.getElementById('data-accordion-body');
+    const ind = document.getElementById('acc-indicator');
+    const open = body.classList.toggle('open');
+    ind.textContent = open ? '− Ocultar tabla' : '+ Mostrar tabla';
+  }
+
+  // =========================================================================
+  // CONTROL DE CASOS Y CALIBRACIÓN EN PASO 2
+  // =========================================================================
+  function selectCase(caseId) {
+    state.currentCase = caseId;
+    state.chartType = caseId === 'A' ? 'grouped' : 'pie';
+
+    document.getElementById('btn-case-A').classList.toggle('selected', caseId === 'A');
+    document.getElementById('btn-case-B').classList.toggle('selected', caseId === 'B');
+
+    renderChartTypeButtons();
+    renderUnderlyingTable();
+    renderWorkshop();
+  }
+
+  function renderChartTypeButtons() {
+    const container = document.getElementById('chart-type-selector');
+    const hint = document.getElementById('chart-type-hint');
+
+    if (state.currentCase === 'A') {
+      hint.textContent = 'Cambia de barras agrupadas saturadas a un Gráfico de Pendiente (Slopegraph) o Dumbbell para evidenciar la varianza entre 2025 y 2026.';
+      container.innerHTML = `
+        <button type="button" class="type-pill ${state.chartType === 'grouped' ? 'active' : ''}" onclick="setChartType('grouped')">Barras Agrupadas (Defecto)</button>
+        <button type="button" class="type-pill ${state.chartType === 'slope' ? 'active' : ''}" onclick="setChartType('slope')">Gráfico de Pendiente (Slopegraph)</button>
+        <button type="button" class="type-pill ${state.chartType === 'dumbbell' ? 'active' : ''}" onclick="setChartType('dumbbell')">Gráfico Dumbbell (Mancuerna)</button>
+      `;
+    } else {
+      hint.textContent = 'Reemplaza el Gráfico de Pastel (difícil de comparar sin ángulos exactos) por Barras Horizontales o Lollipop ordenados.';
+      container.innerHTML = `
+        <button type="button" class="type-pill ${state.chartType === 'pie' ? 'active' : ''}" onclick="setChartType('pie')">Gráfico de Pastel (Defecto)</button>
+        <button type="button" class="type-pill ${state.chartType === 'bars' ? 'active' : ''}" onclick="setChartType('bars')">Barras Horizontales</button>
+        <button type="button" class="type-pill ${state.chartType === 'lollipop' ? 'active' : ''}" onclick="setChartType('lollipop')">Gráfico Lollipop (Piruleta)</button>
+      `;
+    }
+  }
+
+  function setChartType(type) {
+    state.chartType = type;
+    renderChartTypeButtons();
+    renderWorkshop();
+  }
+
+  function toggleCalibration(key) {
+    state[key] = document.getElementById('ctrl-' + key).checked;
+    renderWorkshop();
+  }
+
+  function setDeuteranopia(active) {
+    state.deuteranopia = active;
+    document.getElementById('vis-standard').classList.toggle('active', !active);
+    document.getElementById('vis-deuteranopia').classList.toggle('active', active);
+    document.getElementById('deuteranopia-note').style.display = active ? 'block' : 'none';
+    const root = document.getElementById('svg-render-root');
+    if (active) {
+      root.setAttribute('filter', 'url(#deuteranopia-filter)');
+    } else {
+      root.removeAttribute('filter');
+    }
+  }
+
+  function applyFullCalibration() {
+    state.chartType = state.currentCase === 'A' ? 'dumbbell' : 'lollipop';
+    state.noise = true;
+    state.grayout = true;
+    state.proximity = true;
+    state.anchor = true;
+
+    ['noise', 'grayout', 'proximity', 'anchor'].forEach(k => {
+      document.getElementById('ctrl-' + k).checked = true;
+    });
+    renderChartTypeButtons();
+    renderWorkshop();
+    showToast('✓ Calibración completa aplicada según el Capítulo 7 de CertiProf DSTPC.');
+  }
+
+  function resetCalibration() {
+    state.chartType = state.currentCase === 'A' ? 'grouped' : 'pie';
+    state.noise = false;
+    state.grayout = false;
+    state.proximity = false;
+    state.anchor = false;
+
+    ['noise', 'grayout', 'proximity', 'anchor'].forEach(k => {
+      document.getElementById('ctrl-' + k).checked = false;
+    });
+    renderChartTypeButtons();
+    renderWorkshop();
+  }
+
+  function getCalibrationCount() {
+    let count = 0;
+    const isUpgradedType = (state.currentCase === 'A' && state.chartType !== 'grouped') ||
+                           (state.currentCase === 'B' && state.chartType !== 'pie');
+    if (isUpgradedType) count++;
+    if (state.noise) count++;
+    if (state.grayout) count++;
+    if (state.proximity) count++;
+    if (state.anchor) count++;
+    return count;
+  }
+
+  function renderUnderlyingTable() {
+    const tbl = document.getElementById('underlying-data-table');
+    if (state.currentCase === 'A') {
+      tbl.innerHTML = `
+        <thead>
+          <tr>
+            <th>Sucursal Regional</th>
+            <th>Ingresos 2025 ($M)</th>
+            <th>Ingresos 2026 ($M)</th>
+            <th>Variación Anual</th>
+            <th>Contexto Operativo</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${CASE_A_DATA.map(d => `
+            <tr style="${d.isFocus ? 'background:#ffe4e6; font-weight:700; color:#881337;' : ''}">
+              <td>${d.name}</td>
+              <td>$${d.y2025.toFixed(1)}M</td>
+              <td>$${d.y2026.toFixed(1)}M</td>
+              <td>${d.delta}</td>
+              <td>${d.note}</td>
+            </tr>
+          `).join('')}
+        </tbody>
+      `;
+    } else {
+      tbl.innerHTML = `
+        <thead>
+          <tr>
+            <th>Motivo de Cancelación</th>
+            <th>Participación (%)</th>
+            <th>Cuentas Perdidas</th>
+            <th>Diagnóstico Operativo</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${CASE_B_DATA.map(d => `
+            <tr style="${d.isFocus ? 'background:#ffe4e6; font-weight:700; color:#881337;' : ''}">
+              <td>${d.name}</td>
+              <td>${d.pct}%</td>
+              <td>${d.cases} cuentas</td>
+              <td>${d.note}</td>
+            </tr>
+          `).join('')}
+        </tbody>
+      `;
+    }
+  }
+
+  // =========================================================================
+  // RENDERIZADO PRINCIPAL DEL LIENZO SVG Y DIAGNÓSTICO TÉCNICO
+  // =========================================================================
+  function renderWorkshop() {
+    const stage = document.getElementById('viz-stage');
+    const titleArea = document.getElementById('viz-title-area');
+    const mainTitle = document.getElementById('viz-main-title');
+    const subTitle = document.getElementById('viz-sub-title');
+    const sourceText = document.getElementById('viz-source-text');
+    const root = document.getElementById('svg-render-root');
+
+    // Fondo y bordes según Principio 4 (noise)
+    stage.className = state.noise ? 'viz-stage clean-mode' : 'viz-stage raw-mode';
+
+    // Titular Explicativo vs Descriptivo según Principio 3 / Elemento 6 (anchor)
+    if (state.anchor) {
+      titleArea.className = 'viz-title-area explanatory';
+      if (state.currentCase === 'A') {
+        mainTitle.textContent = 'Cierre vial desplomó 38% a Sucursal Pacífico ($16.8M → $10.4M), mientras las otras 6 regiones crecieron';
+        subTitle.textContent = 'Comparación de ingresos anuales ($M USD, 2025 vs. 2026) • Anomalía aislada en corredor Pacífico';
+      } else {
+        mainTitle.textContent = 'Demoras de soporte >24h explican el 41% de las cancelaciones (más que los dos siguientes motivos juntos)';
+        subTitle.textContent = 'Distribución de 800 bajas corporativas auditadas (Q1–Q3) • Prioridad de intervención nivel 1';
+      }
+      sourceText.textContent = 'Fuente: Auditoría ERP y CRM Corporativo (Datos verificados • Principio 7)';
+    } else {
+      titleArea.className = 'viz-title-area';
+      if (state.currentCase === 'A') {
+        mainTitle.textContent = 'Ingresos por Sucursal Regional (2025 vs. 2026)';
+        subTitle.textContent = 'Cifras en millones de dólares ($M USD) • Reporte exploratorio por defecto';
+      } else {
+        mainTitle.textContent = 'Distribución de Motivos de Cancelación de Clientes';
+        subTitle.textContent = 'Porcentaje sobre el total de bajas registradas • Gráfico exploratorio';
+      }
+      sourceText.textContent = 'Fuente: Sistema BI Corporativo (Sin depuración visual)';
+    }
+
+    // Dibujar SVG según Caso A o Caso B
+    if (state.currentCase === 'A') {
+      root.innerHTML = buildCaseASvg();
+    } else {
+      root.innerHTML = buildCaseBSvg();
+    }
+
+    // Actualizar contadores y diagnóstico
+    const count = getCalibrationCount();
+    document.getElementById('viz-principles-count').textContent = `${count} / 5 calibraciones aplicadas`;
+    const pill = document.getElementById('calibration-status-pill');
+    if (count === 5) {
+      pill.textContent = 'Estado: Calibrado al Mensaje Ejecutivo (Óptimo)';
+      pill.style.background = 'var(--emerald-soft)';
+      pill.style.color = '#065f46';
+    } else if (count >= 2) {
+      pill.textContent = `Estado: En proceso de calibración (${count}/5)`;
+      pill.style.background = 'var(--cyan-soft)';
+      pill.style.color = '#075985';
+    } else {
+      pill.textContent = 'Estado: Exploratorio sin calibrar';
+      pill.style.background = 'var(--amber-soft)';
+      pill.style.color = '#92400e';
+    }
+
+    updateTechnicalDiagnosis(count);
+    updateReviewSheet();
+  }
+
+  // -------------------------------------------------------------------------
+  // CONSTRUCCIÓN SVG CASO A: Barras Agrupadas vs. Slopegraph vs. Dumbbell
+  // -------------------------------------------------------------------------
+  function buildCaseASvg() {
+    // Ordenar datos si Principio 4 (noise) está activo: primero Pacífico (foco) y luego de mayor a menor 2026
+    const data = state.noise
+      ? [...CASE_A_DATA].sort((a, b) => (b.isFocus - a.isFocus) || (b.y2026 - a.y2026))
+      : [...CASE_A_DATA];
+
+    let svg = '';
+    const bgPlot = state.noise ? '#ffffff' : '#cbd5e1';
+    const borderPlot = state.noise ? 'none' : '#475569';
+    svg += `<rect x="135" y="25" width="430" height="315" fill="${bgPlot}" stroke="${borderPlot}" stroke-width="${state.noise ? 0 : 2}"/>`;
+
+    // Cuadrícula vertical de escala ($0M a $24M)
+    const xStart = 145, xEnd = 550, maxVal = 24;
+    const scaleX = (v) => xStart + (v / maxVal) * (xEnd - xStart);
+
+    const gridSteps = state.noise ? [0, 10, 20] : [0, 4, 8, 12, 16, 20, 24];
+    gridSteps.forEach(val => {
+      const x = scaleX(val);
+      const lineCol = state.noise ? '#e2e8f0' : '#475569';
+      const lineW = state.noise ? 1 : 1.5;
+      svg += `<line x1="${x}" y1="25" x2="${x}" y2="340" stroke="${lineCol}" stroke-width="${lineW}" ${state.noise && val > 0 ? 'stroke-dasharray="3 3"' : ''}/>`;
+      svg += `<text x="${x}" y="358" text-anchor="middle" font-size="11" fill="#475569" font-weight="600">$${val}M</text>`;
+    });
+
+    if (state.chartType === 'grouped') {
+      // MODO 1: Barras Agrupadas Horizontales
+      data.forEach((d, i) => {
+        const yCenter = 52 + i * 43;
+        const c2025 = state.grayout ? (d.isFocus ? '#fca5a5' : '#cbd5e1') : '#f59e0b';
+        const c2026 = state.grayout ? (d.isFocus ? '#be123c' : '#94a3b8') : '#0284c7';
+
+        svg += `<text x="135" y="${yCenter + 4}" text-anchor="end" font-size="12" font-weight="${d.isFocus && state.grayout ? '800' : '600'}" fill="${d.isFocus && state.grayout ? '#9f1239' : '#1e293b'}">${d.name.replace('Sucursal ', '')}</text>`;
+        svg += `<rect x="${xStart}" y="${yCenter - 13}" width="${scaleX(d.y2025) - xStart}" height="11" rx="2" fill="${c2025}"/>`;
+        svg += `<rect x="${xStart}" y="${yCenter + 1}" width="${scaleX(d.y2026) - xStart}" height="12" rx="2" fill="${c2026}"/>`;
+
+        if (state.proximity) {
+          svg += `<text x="${scaleX(Math.max(d.y2025, d.y2026)) + 8}" y="${yCenter + 5}" font-size="11.5" font-weight="${d.isFocus ? '800' : '600'}" fill="${d.isFocus ? '#be123c' : '#475569'}">$${d.y2025}M → $${d.y2026}M (${d.delta})</text>`;
+        }
+      });
+
+      if (!state.proximity) {
+        svg += `
+          <rect x="572" y="34" width="98" height="62" rx="6" fill="#f8fafc" stroke="#94a3b8"/>
+          <rect x="580" y="46" width="12" height="12" fill="${state.grayout ? '#cbd5e1' : '#f59e0b'}"/>
+          <text x="598" y="56" font-size="11.5" font-weight="700" fill="#1e293b">2025</text>
+          <rect x="580" y="68" width="12" height="12" fill="${state.grayout ? '#be123c' : '#0284c7'}"/>
+          <text x="598" y="78" font-size="11.5" font-weight="700" fill="#1e293b">2026</text>
+        `;
+      }
+    } else if (state.chartType === 'slope') {
+      // MODO 2: Gráfico de Pendiente (Slopegraph)
+      const x1 = 230, x2 = 455;
+      const yScale = (v) => 325 - ((v - 7) / 16) * 280;
+
+      svg += `<line x1="${x1}" y1="30" x2="${x1}" y2="335" stroke="#94a3b8" stroke-width="1.5"/>`;
+      svg += `<line x1="${x2}" y1="30" x2="${x2}" y2="335" stroke="#94a3b8" stroke-width="1.5"/>`;
+      svg += `<text x="${x1}" y="20" text-anchor="middle" font-size="12.5" font-weight="800" fill="#0f2942">2025</text>`;
+      svg += `<text x="${x2}" y="20" text-anchor="middle" font-size="12.5" font-weight="800" fill="#0f2942">2026</text>`;
+
+      // Dibujar primero las secundarias y al final Pacífico
+      const ordered = [...data].sort((a, b) => a.isFocus - b.isFocus);
+      ordered.forEach((d, idx) => {
+        const yA = yScale(d.y2025);
+        const yB = yScale(d.y2026);
+        const palette = ['#0284c7', '#059669', '#d97706', '#7c3aed', '#0d9488', '#4f46e5', '#be123c'];
+        const col = state.grayout ? (d.isFocus ? '#be123c' : '#cbd5e1') : palette[idx % palette.length];
+        const sw = d.isFocus && state.grayout ? 4 : 2;
+
+        svg += `<line x1="${x1}" y1="${yA}" x2="${x2}" y2="${yB}" stroke="${col}" stroke-width="${sw}" stroke-linecap="round"/>`;
+        svg += `<circle cx="${x1}" cy="${yA}" r="${d.isFocus ? 5 : 3.5}" fill="${col}"/>`;
+        svg += `<circle cx="${x2}" cy="${yB}" r="${d.isFocus ? 5.5 : 3.5}" fill="${col}"/>`;
+
+        if (state.proximity || d.isFocus) {
+          const labelCol = d.isFocus ? '#9f1239' : '#475569';
+          const fw = d.isFocus ? '800' : '600';
+          svg += `<text x="${x1 - 10}" y="${yA + 4}" text-anchor="end" font-size="11" font-weight="${fw}" fill="${labelCol}">${d.name.replace('Sucursal ', '')} ($${d.y2025}M)</text>`;
+          svg += `<text x="${x2 + 10}" y="${yB + 4}" text-anchor="start" font-size="11" font-weight="${fw}" fill="${labelCol}">$${d.y2026}M (${d.delta})</text>`;
+        }
+      });
+    } else {
+      // MODO 3: Gráfico Dumbbell (Mancuerna de Varianza)
+      data.forEach((d, i) => {
+        const y = 52 + i * 43;
+        const px25 = scaleX(d.y2025);
+        const px26 = scaleX(d.y2026);
+        const lineCol = state.grayout ? (d.isFocus ? '#be123c' : '#cbd5e1') : (d.isFocus ? '#e11d48' : '#0284c7');
+        const dot25Col = state.grayout ? (d.isFocus ? '#fda4af' : '#94a3b8') : '#94a3b8';
+        const dot26Col = state.grayout ? (d.isFocus ? '#be123c' : '#64748b') : '#0f2942';
+
+        svg += `<text x="135" y="${y + 4}" text-anchor="end" font-size="12.5" font-weight="${d.isFocus ? '800' : '600'}" fill="${d.isFocus && state.grayout ? '#9f1239' : '#1e293b'}">${d.name.replace('Sucursal ', '')}</text>`;
+        svg += `<line x1="${px25}" y1="${y}" x2="${px26}" y2="${y}" stroke="${lineCol}" stroke-width="${d.isFocus ? 4.5 : 2.5}"/>`;
+        svg += `<circle cx="${px25}" cy="${y}" r="5" fill="#ffffff" stroke="${dot25Col}" stroke-width="2.5"/>`;
+        svg += `<circle cx="${px26}" cy="${y}" r="${d.isFocus ? 6.5 : 5}" fill="${dot26Col}"/>`;
+
+        if (state.proximity) {
+          const rightMost = Math.max(px25, px26);
+          svg += `<text x="${rightMost + 11}" y="${y + 4}" font-size="11.5" font-weight="${d.isFocus ? '800' : '600'}" fill="${d.isFocus ? '#be123c' : '#475569'}">$${d.y2025}M → $${d.y2026}M (${d.delta})</text>`;
+        }
+      });
+
+      if (!state.proximity) {
+        svg += `
+          <rect x="565" y="34" width="106" height="62" rx="6" fill="#f8fafc" stroke="#94a3b8"/>
+          <circle cx="578" cy="52" r="4.5" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+          <text x="590" y="56" font-size="11.5" font-weight="700" fill="#1e293b">2025</text>
+          <circle cx="578" cy="74" r="4.5" fill="#0f2942"/>
+          <text x="590" y="78" font-size="11.5" font-weight="700" fill="#1e293b">2026</text>
+        `;
+      }
+    }
+
+    // Anclaje Narrativo (Anotación observacional en Sucursal Pacífico)
+    if (state.anchor) {
+      svg += `
+        <g transform="translate(365, 195)">
+          <rect x="0" y="0" width="295" height="54" rx="8" fill="#fff1f2" stroke="#be123c" stroke-width="1.5"/>
+          <text x="12" y="19" font-size="11.5" font-weight="800" fill="#9f1239">⚠️ Anomalía Pacífico (-38.1% | -$6.4M)</text>
+          <text x="12" y="36" font-size="11" fill="#881337">Cierre vial de 6 semanas en Ruta 27 interrumpió</text>
+          <text x="12" y="48" font-size="11" fill="#881337">entregas; el resto del país creció +11.4% promedio.</text>
+        </g>
+      `;
+    }
+
+    return svg;
+  }
+
+  // -------------------------------------------------------------------------
+  // CONSTRUCCIÓN SVG CASO B: Pastel vs. Barras Horizontales vs. Lollipop
+  // -------------------------------------------------------------------------
+  function buildCaseBSvg() {
+    const data = state.noise
+      ? [...CASE_B_DATA].sort((a, b) => b.pct - a.pct)
+      : [CASE_B_DATA[2], CASE_B_DATA[0], CASE_B_DATA[4], CASE_B_DATA[1], CASE_B_DATA[5], CASE_B_DATA[3]];
+
+    let svg = '';
+
+    if (state.chartType === 'pie') {
+      // MODO 1: Gráfico de Pastel (Difícil de comparar ángulos sin valores)
+      const cx = 235, cy = 195, r = 135;
+      let startAngle = -Math.PI / 2;
+
+      data.forEach(d => {
+        const sliceAngle = (d.pct / 100) * Math.PI * 2;
+        const endAngle = startAngle + sliceAngle;
+        const x1 = cx + r * Math.cos(startAngle);
+        const y1 = cy + r * Math.sin(startAngle);
+        const x2 = cx + r * Math.cos(endAngle);
+        const y2 = cy + r * Math.sin(endAngle);
+        const largeArc = sliceAngle > Math.PI ? 1 : 0;
+
+        const fillCol = state.grayout ? (d.isFocus ? '#1e40af' : '#cbd5e1') : d.color;
+        svg += `<path d="M ${cx} ${cy} L ${x1.toFixed(1)} ${y1.toFixed(1)} A ${r} ${r} 0 ${largeArc} 1 ${x2.toFixed(1)} ${y2.toFixed(1)} Z" fill="${fillCol}" stroke="#ffffff" stroke-width="2"/>`;
+
+        if (state.proximity) {
+          const mid = startAngle + sliceAngle / 2;
+          const lx = cx + (r * 0.65) * Math.cos(mid);
+          const ly = cy + (r * 0.65) * Math.sin(mid);
+          svg += `<text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="middle" font-size="11.5" font-weight="800" fill="${d.isFocus || !state.grayout ? '#ffffff' : '#1e293b'}">${d.pct}%</text>`;
+        }
+        startAngle = endAngle;
+      });
+
+      // Leyenda lateral externa (si proximity no está activo)
+      if (!state.proximity) {
+        svg += `<rect x="405" y="45" width="255" height="245" rx="8" fill="#f8fafc" stroke="#94a3b8"/>`;
+        data.forEach((d, idx) => {
+          const ly = 75 + idx * 36;
+          const fillCol = state.grayout ? (d.isFocus ? '#1e40af' : '#cbd5e1') : d.color;
+          svg += `<rect x="420" y="${ly - 10}" width="14" height="14" rx="3" fill="${fillCol}"/>`;
+          svg += `<text x="442" y="${ly + 1}" font-size="12" font-weight="${d.isFocus ? '800' : '600'}" fill="#1e293b">${d.name}</text>`;
+        });
+      } else {
+        svg += `<text x="405" y="95" font-size="12" font-weight="700" fill="#475569">Nota (Principio 2, p. 216): Incluso con valores,</text>`;
+        svg += `<text x="405" y="113" font-size="12" fill="#475569">el pastel dificulta comparar sectores de 19% vs 15%.</text>`;
+      }
+    } else {
+      // MODO 2 y 3: Barras Horizontales o Lollipop (Piruleta)
+      const xStart = 195, xEnd = 560, maxPct = 50;
+      const scaleX = (v) => xStart + (v / maxPct) * (xEnd - xStart);
+
+      const bgPlot = state.noise ? '#ffffff' : '#cbd5e1';
+      svg += `<rect x="${xStart}" y="25" width="${xEnd - xStart}" height="310" fill="${bgPlot}" stroke="${state.noise ? 'none' : '#475569'}"/>`;
+
+      const steps = state.noise ? [0, 20, 40] : [0, 10, 20, 30, 40, 50];
+      steps.forEach(s => {
+        const x = scaleX(s);
+        svg += `<line x1="${x}" y1="25" x2="${x}" y2="335" stroke="${state.noise ? '#e2e8f0' : '#475569'}" stroke-width="1" ${state.noise && s > 0 ? 'stroke-dasharray="3 3"' : ''}/>`;
+        svg += `<text x="${x}" y="355" text-anchor="middle" font-size="11" fill="#475569" font-weight="600">${s}%</text>`;
+      });
+
+      data.forEach((d, idx) => {
+        const y = 55 + idx * 48;
+        const barW = scaleX(d.pct) - xStart;
+        const fillCol = state.grayout ? (d.isFocus ? '#1e40af' : '#cbd5e1') : d.color;
+
+        svg += `<text x="${xStart - 10}" y="${y + 4}" text-anchor="end" font-size="12" font-weight="${d.isFocus ? '800' : '600'}" fill="${d.isFocus && state.grayout ? '#1e40af' : '#1e293b'}">${d.name}</text>`;
+
+        if (state.chartType === 'bars') {
+          svg += `<rect x="${xStart}" y="${y - 12}" width="${barW}" height="24" rx="4" fill="${fillCol}"/>`;
+        } else {
+          // Lollipop
+          svg += `<line x1="${xStart}" y1="${y}" x2="${scaleX(d.pct)}" y2="${y}" stroke="${fillCol}" stroke-width="${d.isFocus ? 4 : 2.5}"/>`;
+          svg += `<circle cx="${scaleX(d.pct)}" cy="${y}" r="${d.isFocus ? 7.5 : 5.5}" fill="${fillCol}"/>`;
+        }
+
+        if (state.proximity) {
+          svg += `<text x="${scaleX(d.pct) + 12}" y="${y + 4}" font-size="12" font-weight="${d.isFocus ? '800' : '600'}" fill="${d.isFocus ? '#1e40af' : '#475569'}">${d.pct}% (${d.cases} bajas)</text>`;
+        }
+      });
+    }
+
+    // Anclaje Narrativo
+    if (state.anchor) {
+      svg += `
+        <g transform="translate(365, 225)">
+          <rect x="0" y="0" width="295" height="54" rx="8" fill="#eff6ff" stroke="#1e40af" stroke-width="1.5"/>
+          <text x="12" y="19" font-size="11.5" font-weight="800" fill="#1e3a8a">🎯 Foco Estratégico: 41% (328 cuentas)</text>
+          <text x="12" y="36" font-size="11" fill="#1e40af">Reducir el tiempo de primera respuesta a &lt;12h</text>
+          <text x="12" y="48" font-size="11" fill="#1e40af">ataca la causa principal de deserción.</text>
+        </g>
+      `;
+    }
+
+    return svg;
+  }
+
+  function updateTechnicalDiagnosis(count) {
+    const box = document.getElementById('technical-diagnosis');
+    if (count === 0) {
+      box.innerHTML = `
+        <h4>📋 Diagnóstico Técnico: Estado Exploratorio por Defecto</h4>
+        <p>El gráfico conserva características exploratorias: colores saturados sin jerarquía, leyenda externa distante y titular descriptivo neutro. El receptor debe esforzarse para identificar la anomalía principal.</p>
+      `;
+    } else if (count < 5) {
+      box.innerHTML = `
+        <h4>🔎 Diagnóstico Técnico: Calibración Parcial (${count} de 5 principios aplicados)</h4>
+        <p>Has reducido la fricción visual, pero aún quedan oportunidades de mejora. Verifica si ya eliminaste la leyenda externa (<em>Ley de Proximidad</em>), aplicaste <em>Gray-Out</em> al contexto e incluiste un <em>titular explicativo</em>.</p>
+      `;
+    } else {
+      box.innerHTML = `
+        <h4>✅ Diagnóstico Técnico: Visualización Explicativa Calibrada (Estándar DSTPC)</h4>
+        <p>Excelente calibración: se reemplazó la geometría por defecto (Principio 2), se eliminó el ruido de fondo y se ordenaron los datos (Principio 4), se aplicó <em>Gray-Out</em> y etiquetado directo por proximidad (Principio 5), y se ancló el mensaje con un titular explicativo (Elemento 6).</p>
+      `;
+    }
+  }
+
+  // =========================================================================
+  // PASO 3: ACTUALIZACIÓN DE FICHA Y DESCARGAS (HTML, DOC, MOODLE, PDF)
+  // =========================================================================
+  function updateReviewSheet() {
+    const stuName = document.getElementById('stu-name').value.trim() || 'No especificado';
+    const today = new Date().toLocaleDateString('es-CR', { year: 'numeric', month: 'long', day: 'numeric' });
+    const count = getCalibrationCount();
+    const caseLabel = state.currentCase === 'A' ? 'Caso A (Sucursal Pacífico)' : 'Caso B (Causas de Cancelación)';
+
+    document.getElementById('out-student').textContent = stuName;
+    document.getElementById('out-date').textContent = today;
+    document.getElementById('out-workshop-status').textContent = `${caseLabel} — ${count}/5 calibraciones aplicadas (${state.chartType.toUpperCase()})`;
+
+    for (let i = 1; i <= 5; i++) {
+      const val = document.getElementById('ans-' + i).value.trim();
+      const outEl = document.getElementById('out-ans-' + i);
+      outEl.textContent = val || '(Sin responder aún)';
+      outEl.style.color = val ? '#0f172a' : '#64748b';
+    }
+  }
+
+  function downloadHtmlGuide() {
+    updateReviewSheet();
+    const stu = document.getElementById('out-student').textContent;
+    const date = document.getElementById('out-date').textContent;
+    const status = document.getElementById('out-workshop-status').textContent;
+
+    const questions = [
+      '1. Pivoteo Exploratorio a Explicativo (Setup): ¿Por qué Brent Dykes afirma que utilizar un gráfico de exploración directamente en una presentación ejecutiva constituye un error de comunicación, y qué significa que «claridad, no simplicidad, es la meta»?',
+      '2. Elección de Tipo de Gráfico (Principio 2): En el Caso A y el Caso B del taller, ¿qué ventajas perceptuales ofrecen un Gráfico de Pendiente (Slopegraph), un Gráfico Dumbbell o un Gráfico de Barras/Lollipop frente a un Gráfico de Pastel o una tabla saturada?',
+      '3. Jerarquía Visual, Gray-Out y Leyes de Gestalt (Principio 5): ¿Por qué atenuamos las series secundarias en gris neutro en lugar de eliminarlas por completo del gráfico, y cómo actúa la Ley de Proximidad al sustituir la leyenda externa por etiquetado directo?',
+      '4. Calibración al Mensaje y Anclas Visuales (Principio 3 y Elemento 6): ¿De qué manera un título explicativo y una anotación observacional transforman la lectura que hace un directivo de una misma serie de datos?',
+      '5. Accesibilidad Visual y Redundancia Perceptual (Principio 6): Al activar el filtro de deuteranopía en el taller, ¿qué atributos pre-atentivos adicionales al tono de color garantizan que el mensaje siga siendo legible para personas con daltonismo?'
+    ];
+
+    let qHtml = '';
+    for (let i = 1; i <= 5; i++) {
+      const ans = document.getElementById('ans-' + i).value.trim() || '(Sin respuesta redactada)';
+      const guide = document.getElementById('guide-' + i).innerHTML;
+      qHtml += `
+        <div style="border:1px solid #cbd5e1; border-left:5px solid #0f2942; border-radius:8px; padding:16px; margin-bottom:16px; background:#ffffff;">
+          <h3 style="color:#0f2942; font-size:15px; margin-bottom:8px;">${questions[i - 1]}</h3>
+          <p style="background:#f8fafc; padding:10px; border-radius:6px; color:#1e293b; font-size:14px;"><strong>Respuesta del estudiante:</strong><br>${ans.replace(/\n/g, '<br>')}</p>
+          <p style="background:#ecfdf5; padding:10px; border-radius:6px; color:#064e3b; font-size:13px; margin-top:8px;">${guide}</p>
+        </div>
+      `;
+    }
+
+    const htmlContent = `<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Guía de Repaso DSTPC Cap. 7 - ${stu}</title>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; background:#f1f5f9; color:#1e293b; padding:24px; line-height:1.6; }
+  .container { max-width:900px; margin:0 auto; background:#ffffff; padding:28px; border-radius:12px; border:1px solid #cbd5e1; }
+  .header { background:#0f2942; color:#ffffff; padding:20px; border-radius:8px; margin-bottom:20px; border-bottom:4px solid #0284c7; }
+</style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div style="font-size:12px; font-weight:700; color:#38bdf8;">CERTIPROF DSTPC · CAPÍTULO 7 (EL SETUP Y EL PULIDO, pp. 193–255)</div>
+      <h1 style="margin:6px 0; font-size:22px;">Guía de Repaso: Jerarquía Visual, Contraste y Calibración</h1>
+      <p style="margin:0; font-size:13.5px; color:#cbd5e1;"><strong>Estudiante:</strong> ${stu} | <strong>Fecha:</strong> ${date} | <strong>Práctica:</strong> ${status}</p>
+    </div>
+    <h2 style="color:#0f2942; font-size:17px;">Síntesis de Preguntas Generadoras y Claves de Certificación</h2>
+    ${qHtml}
+  </div>
+</body>
+</html>`;
+
+    triggerDownload(htmlContent, 'Guia_Repaso_Jerarquia_Visual_DSTPC.html', 'text/html;charset=utf-8');
+    showToast('📥 Guía de Repaso (.html) descargada correctamente.');
+  }
+
+  function downloadDocGuide() {
+    updateReviewSheet();
+    const stu = document.getElementById('out-student').textContent;
+    const date = document.getElementById('out-date').textContent;
+    const status = document.getElementById('out-workshop-status').textContent;
+
+    let body = `
+      <html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
+      <head><meta charset='utf-8'><title>Respuestas Taller Jerarquía Visual DSTPC</title></head>
+      <body style="font-family: Arial, sans-serif; line-height: 1.5; color: #1e293b;">
+        <h2 style="color: #0f2942;">TALLER APLICADO: JERARQUÍA VISUAL, CONTRASTE Y CALIBRACIÓN (CERTIPROF DSTPC CAP. 7)</h2>
+        <p><strong>Estudiante / Equipo:</strong> ${stu}<br>
+        <strong>Fecha:</strong> ${date}<br>
+        <strong>Calibración completada:</strong> ${status}</p>
+        <hr>
+    `;
+
+    for (let i = 1; i <= 5; i++) {
+      const qLabel = document.querySelector(`label[for="ans-${i}"]`).textContent;
+      const ans = document.getElementById('ans-' + i).value.trim() || '(Sin responder aún)';
+      body += `
+        <p><strong>${qLabel}</strong></p>
+        <p style="background:#f1f5f9; padding:8px;">${ans.replace(/\n/g, '<br>')}</p>
+      `;
+    }
+    body += `</body></html>`;
+
+    triggerDownload(body, 'Respuestas_Jerarquia_Visual_DSTPC.doc', 'application/msword;charset=utf-8');
+    showToast('📄 Documento de respuestas (.doc) descargado.');
+  }
+
+  function triggerDownload(content, filename, mimeType) {
+    const blob = new Blob([content], { type: mimeType });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  }
+
+  function copyToMoodle() {
+    updateReviewSheet();
+    const lines = [
+      'TALLER APLICADO: JERARQUÍA VISUAL, CONTRASTE Y CALIBRACIÓN DE GRÁFICOS (CERTIPROF DSTPC CAP. 7)',
+      '• Estudiante / Equipo: ' + document.getElementById('out-student').textContent,
+      '• Calibración Paso 2: ' + document.getElementById('out-workshop-status').textContent,
+      '',
+      '1. Pivoteo Exploratorio a Explicativo: ' + document.getElementById('out-ans-1').textContent,
+      '2. Elección de Tipo de Gráfico (Principio 2): ' + document.getElementById('out-ans-2').textContent,
+      '3. Jerarquía Visual, Gray-Out y Gestalt (Principio 5): ' + document.getElementById('out-ans-3').textContent,
+      '4. Calibración al Mensaje y Anclas Visuales: ' + document.getElementById('out-ans-4').textContent,
+      '5. Accesibilidad Visual y Deuteranopía (Principio 6): ' + document.getElementById('out-ans-5').textContent
+    ].join('\n');
+
+    const temp = document.createElement('textarea');
+    temp.value = lines;
+    document.body.appendChild(temp);
+    temp.select();
+    document.execCommand('copy');
+    document.body.removeChild(temp);
+    showToast('📋 ¡Respuestas copiadas! Listas para pegar en Moodle.');
+  }
+
+  window.onload = function() {
+    renderChartTypeButtons();
+    renderUnderlyingTable();
+    renderWorkshop();
+    updateReviewSheet();
+  };
+</script>
+</body>
+</html>
